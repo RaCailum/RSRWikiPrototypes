@@ -1796,22 +1796,5 @@ window.RSR_CHAPTERS = [
     "img": null,
     "url": "https://redsunrising.notion.site/368a33137432802383c4dacb3e8ec509",
     "storyOrderLabel": "#13"
-  },
-  {
-    "id": "36aa3313743280e182d9e50ed8ce5d6a",
-    "title": "rev2.5",
-    "story": "Who Templar Hunt (rev2.5)",
-    "storyGroup": 6,
-    "storySeq": 50,
-    "canon": "Non Canon",
-    "csType": null,
-    "date": null,
-    "year": null,
-    "pov": [],
-    "featured": [],
-    "locations": [],
-    "img": null,
-    "url": "https://redsunrising.notion.site/36aa3313743280e182d9e50ed8ce5d6a",
-    "storyOrderLabel": "#1"
   }
 ];
