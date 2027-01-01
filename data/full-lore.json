@@ -1,0 +1,362 @@
+{
+  "characters": [
+    {
+      "name": "Forza Ninetails",
+      "id": "3003b680727b47e5a0f005571a2f2a04",
+      "img": "assets/images/chars/3003b680727b47e5a0f005571a2f2a04.webp"
+    },
+    {
+      "name": "Kiara Quall",
+      "id": "7acae7724f394eb78149658948e2273d",
+      "img": "assets/images/chars/7acae7724f394eb78149658948e2273d.webp"
+    },
+    {
+      "name": "Rio Narro",
+      "id": "bebf79687f574d00b2af859f34375cea",
+      "img": "assets/images/chars/bebf79687f574d00b2af859f34375cea.webp"
+    },
+    {
+      "name": "Varuna",
+      "id": "51de8304f1d64be88eefb01cdea673c5",
+      "img": "assets/images/chars/51de8304f1d64be88eefb01cdea673c5.webp"
+    },
+    {
+      "name": "Shina",
+      "id": "3ffa331374328075b612ee1cfa05fd06",
+      "img": "assets/images/chars/3ffa331374328075b612ee1cfa05fd06.webp"
+    },
+    {
+      "name": "Ukatan",
+      "id": "4aef165d21c849db9ee77e1a3d994750",
+      "img": "assets/images/chars/4aef165d21c849db9ee77e1a3d994750.webp"
+    },
+    {
+      "name": "Shimon Veylan",
+      "id": "410a3313743280afaa23e7918f18238d",
+      "img": null
+    },
+    {
+      "name": "Jethro",
+      "id": "40439d9e2a2e4b068bf1626c09814caa",
+      "img": "assets/images/chars/40439d9e2a2e4b068bf1626c09814caa.webp"
+    },
+    {
+      "name": "Akima Ciberling",
+      "id": "eeabf29b0e854ee2ac09d1056df1bdfe",
+      "img": "assets/images/chars/eeabf29b0e854ee2ac09d1056df1bdfe.webp"
+    },
+    {
+      "name": "Krieg Ciberling",
+      "id": "53a3fd8de17e42858fb0225e8ecf1aaa",
+      "img": "assets/images/chars/53a3fd8de17e42858fb0225e8ecf1aaa.webp"
+    },
+    {
+      "name": "Amos",
+      "id": "abf838f9d71e40988ad995a7322c2bab",
+      "img": "assets/images/chars/abf838f9d71e40988ad995a7322c2bab.webp"
+    },
+    {
+      "name": "Anto",
+      "id": "e702ce7897c54676811e8347ecb393d6",
+      "img": null
+    },
+    {
+      "name": "Atomis Silverwolf",
+      "id": "99150394b5f441e0825de07ed7585de1",
+      "img": "assets/images/chars/99150394b5f441e0825de07ed7585de1.webp"
+    },
+    {
+      "name": "Bezekira",
+      "id": "0228371b8e80468aa5b1b5614172dd52",
+      "img": "assets/images/chars/0228371b8e80468aa5b1b5614172dd52.webp"
+    },
+    {
+      "name": "Chambers",
+      "id": "1dab4d22cfbd4bfdadca82ea0b36f1c3",
+      "img": "assets/images/chars/1dab4d22cfbd4bfdadca82ea0b36f1c3.webp"
+    },
+    {
+      "name": "Commander Trill",
+      "id": "59e46cabb7d94140a983b1814b8ea66f",
+      "img": null
+    },
+    {
+      "name": "Dare",
+      "id": "0d18b76243534ee9af52f6e49295b9f8",
+      "img": "assets/images/chars/0d18b76243534ee9af52f6e49295b9f8.webp"
+    },
+    {
+      "name": "Flarion",
+      "id": "a092ca707dba420db77b983d830c3426",
+      "img": "assets/images/chars/a092ca707dba420db77b983d830c3426.webp"
+    },
+    {
+      "name": "Hyran",
+      "id": "2d7185c6fbbc4fc6adf118496571fa65",
+      "img": null
+    },
+    {
+      "name": "Logan",
+      "id": "410a3313743280efbd5eefee3e8bf35b",
+      "img": null
+    },
+    {
+      "name": "Majora",
+      "id": "aa3b5c4d2d134d7fb524324427a578a1",
+      "img": "assets/images/chars/aa3b5c4d2d134d7fb524324427a578a1.webp"
+    },
+    {
+      "name": "Professor Denim",
+      "id": "722322c0e56b4201a8af896db6e864a2",
+      "img": "assets/images/chars/722322c0e56b4201a8af896db6e864a2.webp"
+    },
+    {
+      "name": "Rafaya",
+      "id": "028d8975b0f2422c8de44ea47bf4a26e",
+      "img": "assets/images/chars/028d8975b0f2422c8de44ea47bf4a26e.webp"
+    },
+    {
+      "name": "Sargent Nelson",
+      "id": "00ab6d2d5e3f4ed6a691e29c277ca6bc",
+      "img": null
+    },
+    {
+      "name": "Shiinx",
+      "id": "bafa7b816c3e430186e5fb9d51b0c694",
+      "img": "assets/images/chars/bafa7b816c3e430186e5fb9d51b0c694.webp"
+    },
+    {
+      "name": "Skithix",
+      "id": "b244aad555204394bc231aa6aa60195e",
+      "img": "assets/images/chars/b244aad555204394bc231aa6aa60195e.webp"
+    },
+    {
+      "name": "Sun Jin Kaisara",
+      "id": "ef59713fa8a8437293d87d031d0bc133",
+      "img": "assets/images/chars/ef59713fa8a8437293d87d031d0bc133.webp"
+    },
+    {
+      "name": "Tanuki",
+      "id": "e4020b85825b46bca338e05971e1e4d8",
+      "img": "assets/images/chars/e4020b85825b46bca338e05971e1e4d8.webp"
+    },
+    {
+      "name": "Taren",
+      "id": "410a331374328034b663ea19505cff16",
+      "img": null
+    },
+    {
+      "name": "Unknown Green Dragon",
+      "id": "369a33137432803a8722c7d6e307b3ff",
+      "img": null
+    },
+    {
+      "name": "\u201cSiamese\u201d",
+      "id": "3f2a3313743280cc906ad9f9651b745a",
+      "img": "assets/images/chars/3f2a3313743280cc906ad9f9651b745a.webp"
+    },
+    {
+      "name": "\u201cThe Passenger\u201d",
+      "id": "3f2a33137432800eae40f8c8d416940d",
+      "img": "assets/images/chars/3f2a33137432800eae40f8c8d416940d.webp"
+    }
+  ],
+  "locations": [
+    {
+      "name": "Red Ocean",
+      "type": "Other",
+      "id": "444a3313743280bfbdd7d6b4534f9a65"
+    },
+    {
+      "name": "Indigo",
+      "type": "Region",
+      "id": "3ffa3313743280e2adfbddb3af952ddd"
+    },
+    {
+      "name": "Jandakot",
+      "type": "Planet",
+      "id": "3dba3313743280e5aa7edbd2b6a2c582"
+    },
+    {
+      "name": "Kwinana",
+      "type": "City",
+      "id": "3b9a3313743280a0be63cdbf4540d7b4"
+    },
+    {
+      "name": "Tisiphone Tower",
+      "type": "Landmark",
+      "id": "372a3313743280b9ac31cc05411c3aab"
+    },
+    {
+      "name": "Madora Bay",
+      "type": "City",
+      "id": "372a3313743280499edbd3a82e2183e1"
+    },
+    {
+      "name": "Esther",
+      "type": "Ship",
+      "id": "371a331374328096bc5fc7002999d6d5"
+    },
+    {
+      "name": "Sun Jin Station",
+      "type": "Landmark",
+      "id": "370a33137432807788f6cf3e68f32155"
+    },
+    {
+      "name": "Red Sun",
+      "type": "Landmark",
+      "id": "36da3313743280c0871fed305875e315"
+    },
+    {
+      "name": "Kovar Region",
+      "type": "Region",
+      "id": "36da3313743280f181b4f5e52a10c55e"
+    },
+    {
+      "name": "Kovaru",
+      "type": "City",
+      "id": "36da33137432804eb988d8185a4cbff6"
+    },
+    {
+      "name": "Maingrove Region",
+      "type": "Region",
+      "id": "36da331374328077a13bfd5ddc132a41"
+    },
+    {
+      "name": "Asuya Co. Station",
+      "type": "Landmark",
+      "id": "36da331374328049b49afd9827436030"
+    },
+    {
+      "name": "Arken",
+      "type": "City",
+      "id": "36ca33137432800c9c0aefab04d4c649"
+    },
+    {
+      "name": "Sanctus",
+      "type": "City",
+      "id": "e096c6528e534f4686f95c121300b6f6"
+    },
+    {
+      "name": "Ezra",
+      "type": "City",
+      "id": "6feb998d0bdf4bbe8e8a087188d66960"
+    },
+    {
+      "name": "RD10-003",
+      "type": "Landmark",
+      "id": "369a3313743280fca842f7c1be1cb3c1"
+    },
+    {
+      "name": "Tier",
+      "type": "Planet",
+      "id": "369a3313743280c0ab1cd34f2121f70a"
+    },
+    {
+      "name": "Silver Slayer",
+      "type": "Ship",
+      "id": "368a33137432809586bdeb7098870367"
+    },
+    {
+      "name": "Bethany",
+      "type": "Planet",
+      "id": "368a3313743280489890e54b2ec53f1a"
+    },
+    {
+      "name": "Caisteal",
+      "type": "Planet",
+      "id": "368a3313743280199562f706905ef743"
+    },
+    {
+      "name": "Magnum",
+      "type": "Planet",
+      "id": "368a331374328079a3a9f45f8c211405"
+    },
+    {
+      "name": "Amber Krowe",
+      "type": "Planet",
+      "id": "368a3313743280808c97df80ae81d1ef"
+    },
+    {
+      "name": "Quall",
+      "type": "Planet",
+      "id": "367a3313743280e2925ee04893519868"
+    },
+    {
+      "name": "Crash Site",
+      "type": "Landmark",
+      "id": "367a33137432801b8ae7c1e4712bb1f6"
+    },
+    {
+      "name": "Birch",
+      "type": "City",
+      "id": "367a3313743280b6bb8fc5f9fce017d7"
+    },
+    {
+      "name": "Eveny",
+      "type": "Planet",
+      "id": "367a3313743280869980fb91132cee15"
+    },
+    {
+      "name": "Danje",
+      "type": "Planet",
+      "id": "367a3313743280f6a0a8c3e57e29d4c1"
+    }
+  ],
+  "species": [
+    {
+      "name": "Silver Krowen",
+      "concept": "Lapine, Feline",
+      "id": "400a33137432801caf15f474fca04332",
+      "img": "assets/images/species/400a33137432801caf15f474fca04332.webp"
+    },
+    {
+      "name": "Amber Krowen",
+      "concept": "Lapine",
+      "id": "400a33137432806b99b3c51a0438d6c7",
+      "img": "assets/images/species/400a33137432806b99b3c51a0438d6c7.webp"
+    },
+    {
+      "name": "Jandakotian",
+      "concept": "Porcine",
+      "id": "3dba331374328077a17df6677d38dce4",
+      "img": "assets/images/species/3dba331374328077a17df6677d38dce4.webp"
+    },
+    {
+      "name": "Bethian",
+      "concept": "Feline",
+      "id": "36ba33137432803aa474ebc4008d2bb1",
+      "img": "assets/images/species/36ba33137432803aa474ebc4008d2bb1.webp"
+    },
+    {
+      "name": "Caistealian",
+      "concept": "Canine",
+      "id": "368a33137432807b8a33d32c04ec8b76",
+      "img": "assets/images/species/368a33137432807b8a33d32c04ec8b76.webp"
+    },
+    {
+      "name": "Quallian",
+      "concept": "Feline",
+      "id": "368a3313743280fa8ae8f39b3df831b1",
+      "img": "assets/images/species/368a3313743280fa8ae8f39b3df831b1.webp"
+    },
+    {
+      "name": "Krowen",
+      "concept": "Lapine, Feline",
+      "id": "368a33137432804b9c71e5bc83aeebe0",
+      "img": "assets/images/species/368a33137432804b9c71e5bc83aeebe0.webp"
+    },
+    {
+      "name": "Templar Dragon",
+      "concept": "Dragon",
+      "id": "368a331374328086944fd91ed709458e",
+      "img": "assets/images/species/368a331374328086944fd91ed709458e.webp"
+    },
+    {
+      "name": "Danjian",
+      "concept": "Canine",
+      "id": "368a3313743280d5b9cac0a15872eba1",
+      "img": "assets/images/species/368a3313743280d5b9cac0a15872eba1.webp"
+    }
+  ]
+}
