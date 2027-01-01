@@ -344,19 +344,28 @@ button { font: inherit; color: inherit; background: none; border: none; cursor: 
 }
 .story-tabs { display: flex; flex-wrap: wrap; gap: 6px; }
 .story-tab {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
   padding: 6px 11px;
   border-radius: 8px;
   font-size: 12.5px;
   font-weight: 500;
   color: var(--text-secondary);
-  border: 1px solid transparent;
+  border: 1px solid rgba(255, 255, 255, 0.06);
+  background: rgba(255, 255, 255, 0.02);
   transition: all 0.15s ease;
 }
-.story-tab:hover { color: var(--text-primary); background: rgba(255, 255, 255, 0.05); }
+.story-tab:hover { color: var(--text-primary); background: rgba(255, 255, 255, 0.06); border-color: var(--border-strong); }
 .story-tab.is-active {
   color: #fff;
   background: var(--crimson-soft);
   border-color: var(--border-crimson);
+}
+.story-tab.is-all.is-active {
+  background: var(--amber-soft);
+  border-color: var(--border-amber);
+  color: var(--amber);
 }
 .tab-count { font-family: var(--font-mono); font-size: 11px; opacity: 0.72; margin-left: 3px; }
 

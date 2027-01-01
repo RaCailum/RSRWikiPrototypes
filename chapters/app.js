@@ -40,21 +40,21 @@
     'undated': 'Undated · Codices & Side Stories'
   };
 
-  const STORY_TABS = [
-    { id: 'all', label: 'All Canon' },
-    { id: 'RSR - Bloodtiger', label: 'RSR - Bloodtiger' },
+  const STORY_ITEMS = [
+    { id: 'RSR - Bloodtiger', label: 'RSR - Bloodtiger', gated: false },
     { id: 'Codex Somniantium', label: 'Codex Somniantium', gated: true },
     { id: 'Codex Lucentium', label: 'Codex Lucentium', gated: true },
-    { id: 'Short Side Stories', label: 'Side Stories' }
+    { id: 'Short Side Stories', label: 'Side Stories', gated: false }
   ];
 
   const state = {
     order: 'story',       // 'story' | 'chrono'
     view: 'grid',         // 'grid' | 'timeline'
-    story: 'all',
+    selectedStories: new Set(['RSR - Bloodtiger', 'Short Side Stories']),
     era: 'all',
-    character: 'all',
+    selectedCharacters: new Set(),
     focusScope: 'all',    // 'all' (POV + Featured) | 'pov' (POV Lead Only)
+    matchMode: 'any',     // 'any' (OR) | 'all' (AND together)
     location: 'all',
     search: '',
     unlockedCodices: {
@@ -81,6 +81,9 @@
     locationSelect: document.getElementById('locationSelect'),
     scopeAllBtn: document.getElementById('scopeAllBtn'),
     scopePovBtn: document.getElementById('scopePovBtn'),
+    matchModeSwitch: document.getElementById('matchModeSwitch'),
+    matchAnyBtn: document.getElementById('matchAnyBtn'),
+    matchTogetherBtn: document.getElementById('matchTogetherBtn'),
     characterPills: document.getElementById('characterPills'),
     resultsSummary: document.getElementById('resultsSummary'),
     resetBtn: document.getElementById('resetBtn'),
@@ -110,6 +113,15 @@
     return Object.prototype.hasOwnProperty.call(state.unlockedCodices, storyName) && !state.unlockedCodices[storyName];
   }
 
+  function unlockedStoryIds() {
+    return STORY_ITEMS.filter(s => !isCodexLocked(s.id)).map(s => s.id);
+  }
+
+  function areAllUnlockedSelected() {
+    const unlocked = unlockedStoryIds();
+    return unlocked.length > 0 && unlocked.every(id => state.selectedStories.has(id));
+  }
+
   function formatDate(d) {
     if (!d) return 'Undated';
     const [y, m, day] = d.split('-');
@@ -125,14 +137,24 @@
     return `<span class="tag-non">${canon}</span>`;
   }
 
-  function basePool() {
+  function unlockedPool() {
     return ALL.filter(ch => !isCodexLocked(ch.story));
+  }
+
+  function storyBundledPool() {
+    return ALL.filter(ch => !isCodexLocked(ch.story) && state.selectedStories.has(ch.story));
+  }
+
+  function chapterCharacterNames(ch) {
+    const list = state.focusScope === 'pov' ? ch.pov : [...ch.pov, ...ch.featured];
+    return new Set(list.map(p => p.name));
   }
 
   function getFilteredSorted() {
     const q = state.search.trim().toLowerCase();
-    let list = basePool().filter(ch => {
-      if (state.story !== 'all' && ch.story !== state.story) return false;
+    const pickedChars = [...state.selectedCharacters];
+
+    let list = storyBundledPool().filter(ch => {
       if (state.era !== 'all') {
         if (state.era === 'undated' && ch.year) return false;
         if (state.era !== 'undated' && ch.year !== state.era) return false;
@@ -140,10 +162,13 @@
       if (state.location !== 'all') {
         if (!ch.locations.some(l => l.name === state.location)) return false;
       }
-      if (state.character !== 'all') {
-        const hasPov = ch.pov.some(p => p.name === state.character);
-        const hasFeat = ch.featured.some(f => f.name === state.character);
-        if (state.focusScope === 'pov' ? !hasPov : !(hasPov || hasFeat)) return false;
+      if (pickedChars.length > 0) {
+        const names = chapterCharacterNames(ch);
+        if (state.matchMode === 'all') {
+          if (!pickedChars.every(c => names.has(c))) return false;
+        } else {
+          if (!pickedChars.some(c => names.has(c))) return false;
+        }
       }
       if (q) {
         const hay = [
@@ -194,28 +219,48 @@
   }
 
   function renderStoryTabs() {
-    const activePool = basePool();
-    els.storyTabs.innerHTML = STORY_TABS.map(t => {
+    const unlockedAll = unlockedPool();
+    const allActive = areAllUnlockedSelected();
+
+    const allHtml = `
+      <button id="storyAllBtn" class="story-tab is-all ${allActive ? 'is-active' : ''}" type="button" title="Select all unlocked canon collections">
+        All Canon<span class="tab-count">${unlockedAll.length}</span>
+      </button>
+    `;
+
+    const itemsHtml = STORY_ITEMS.map(t => {
+      const total = ALL.filter(c => c.story === t.id).length;
       if (t.gated && isCodexLocked(t.id)) {
-        const total = ALL.filter(c => c.story === t.id).length;
         return `
           <button class="story-tab is-locked" data-locked-codex="${t.id}" type="button" title="${t.label} — locked (contains potential spoilers)">
             🔒 ${t.label}<span class="tab-count">${total}</span>
           </button>
         `;
       }
-      const count = t.id === 'all' ? activePool.length : ALL.filter(c => c.story === t.id).length;
+      const on = state.selectedStories.has(t.id);
       const prefix = t.gated ? `${CODEX_INFO[t.id].icon} ` : '';
       return `
-        <button class="story-tab ${state.story === t.id ? 'is-active' : ''}" data-story="${t.id}" type="button">
-          ${prefix}${t.label}<span class="tab-count">${count}</span>
+        <button class="story-tab ${on ? 'is-active' : ''}" data-story-toggle="${t.id}" type="button" aria-pressed="${on}">
+          <span>${on ? '✓ ' : ''}${prefix}${t.label}</span><span class="tab-count">${total}</span>
         </button>
       `;
     }).join('');
 
-    els.storyTabs.querySelectorAll('[data-story]').forEach(btn => {
+    els.storyTabs.innerHTML = allHtml + itemsHtml;
+
+    document.getElementById('storyAllBtn').onclick = () => {
+      state.selectedStories = new Set(unlockedStoryIds());
+      render();
+    };
+
+    els.storyTabs.querySelectorAll('[data-story-toggle]').forEach(btn => {
       btn.onclick = () => {
-        state.story = btn.dataset.story;
+        const id = btn.dataset.storyToggle;
+        if (state.selectedStories.has(id)) {
+          state.selectedStories.delete(id);
+        } else {
+          state.selectedStories.add(id);
+        }
         render();
       };
     });
@@ -236,7 +281,7 @@
   }
 
   function renderCharacterPills() {
-    const pool = basePool().filter(ch => state.story === 'all' || ch.story === state.story);
+    const pool = storyBundledPool();
     const map = new Map();
     for (const ch of pool) {
       const list = state.focusScope === 'pov' ? ch.pov : [...ch.pov, ...ch.featured];
@@ -249,28 +294,53 @@
         map.set(person.name, cur);
       }
     }
-    const sorted = [...map.values()].sort((a, b) => b.count - a.count || a.name.localeCompare(b.name));
+    // Keep selected characters visible even if current story subset has 0 matches
+    for (const selName of state.selectedCharacters) {
+      if (!map.has(selName)) {
+        const found = ALL.flatMap(c => [...c.pov, ...c.featured]).find(p => p.name === selName);
+        map.set(selName, { name: selName, imgSrc: found ? found.imgSrc : null, count: 0 });
+      }
+    }
+
+    const sorted = [...map.values()].sort((a, b) => {
+      const aSel = state.selectedCharacters.has(a.name) ? 0 : 1;
+      const bSel = state.selectedCharacters.has(b.name) ? 0 : 1;
+      return aSel - bSel || b.count - a.count || a.name.localeCompare(b.name);
+    });
+
+    const isEveryone = state.selectedCharacters.size === 0;
     els.characterPills.innerHTML = `
-      <button class="char-pill ${state.character === 'all' ? 'is-active' : ''}" data-char="all" type="button" style="padding-left:10px;">
+      <button class="char-pill ${isEveryone ? 'is-active' : ''}" data-char-clear="1" type="button" style="padding-left:10px;">
         <span>Everyone</span>
         <span class="tab-count">${pool.length}</span>
       </button>
     ` + sorted.map(c => {
+      const active = state.selectedCharacters.has(c.name);
       const av = c.imgSrc
         ? `<img src="${c.imgSrc}" alt="${c.name}" />`
         : `<span class="char-fallback">${c.name.slice(0, 2).toUpperCase()}</span>`;
       return `
-        <button class="char-pill ${state.character === c.name ? 'is-active' : ''}" data-char="${c.name}" type="button">
+        <button class="char-pill ${active ? 'is-active' : ''}" data-char="${c.name}" type="button" aria-pressed="${active}">
           ${av}
-          <span>${c.name}</span>
+          <span>${active ? '✓ ' : ''}${c.name}</span>
           <span class="tab-count">${c.count}</span>
         </button>
       `;
     }).join('');
 
+    els.characterPills.querySelector('[data-char-clear]').onclick = () => {
+      state.selectedCharacters.clear();
+      render();
+    };
+
     els.characterPills.querySelectorAll('[data-char]').forEach(btn => {
       btn.onclick = () => {
-        state.character = btn.dataset.char;
+        const name = btn.dataset.char;
+        if (state.selectedCharacters.has(name)) {
+          state.selectedCharacters.delete(name);
+        } else {
+          state.selectedCharacters.add(name);
+        }
         render();
       };
     });
@@ -387,7 +457,7 @@
       ? ch.pov.map(p => `
           <button class="char-pill" data-modal-char="${p.name}" type="button">
             ${p.imgSrc ? `<img src="${p.imgSrc}" alt="${p.name}" />` : ''}
-            <span>${p.name}</span>
+            <span>+ ${p.name}</span>
           </button>
         `).join('')
       : `<span class="mono-dim">No single POV assigned</span>`;
@@ -396,7 +466,7 @@
       ? ch.featured.map(f => `
           <button class="char-pill" data-modal-char="${f.name}" type="button">
             ${f.imgSrc ? `<img src="${f.imgSrc}" alt="${f.name}" />` : `<span class="char-fallback">${f.name.slice(0,2).toUpperCase()}</span>`}
-            <span>${f.name}</span>
+            <span>+ ${f.name}</span>
           </button>
         `).join('')
       : `<span class="mono-dim">None tagged</span>`;
@@ -426,12 +496,12 @@
       </div>
 
       <div class="modal-box" style="margin-bottom:12px;">
-        <div class="modal-box-label">POV Lead (Click to filter)</div>
+        <div class="modal-box-label">POV Lead (Click to add to character bundle)</div>
         <div class="character-pills">${povHtml}</div>
       </div>
 
       <div class="modal-box" style="margin-bottom:12px;">
-        <div class="modal-box-label">Featured Characters (Click to filter)</div>
+        <div class="modal-box-label">Featured Characters (Click to add to character bundle)</div>
         <div class="character-pills">${featHtml}</div>
       </div>
 
@@ -447,7 +517,7 @@
 
     els.modalBody.querySelectorAll('[data-modal-char]').forEach(b => {
       b.onclick = () => {
-        state.character = b.dataset.modalChar;
+        state.selectedCharacters.add(b.dataset.modalChar);
         state.focusScope = 'all';
         closeModal();
         render();
@@ -477,7 +547,7 @@
     const info = CODEX_INFO[codexName];
     els.spoilerTitle.textContent = `Unlock ${codexName}?`;
     els.spoilerBanner.innerHTML = info ? info.banner : 'This section may contain spoilers.';
-    els.spoilerConfirmBtn.textContent = `I Understand — Enable ${codexName}`;
+    els.spoilerConfirmBtn.textContent = `I Understand — Enable & Include ${codexName}`;
     els.spoilerBackdrop.hidden = false;
     document.body.classList.add('modal-open');
   }
@@ -495,6 +565,9 @@
     els.viewTimelineBtn.classList.toggle('is-active', state.view === 'timeline');
     els.scopeAllBtn.classList.toggle('is-active', state.focusScope === 'all');
     els.scopePovBtn.classList.toggle('is-active', state.focusScope === 'pov');
+    els.matchModeSwitch.hidden = state.selectedCharacters.size < 2;
+    els.matchAnyBtn.classList.toggle('is-active', state.matchMode === 'any');
+    els.matchTogetherBtn.classList.toggle('is-active', state.matchMode === 'all');
     els.clearSearchBtn.hidden = !state.search;
 
     renderEraStrip();
@@ -502,13 +575,23 @@
     renderCharacterPills();
 
     const items = getFilteredSorted();
-    const pool = basePool();
+    const pool = unlockedPool();
     els.statCanonCount.textContent = pool.length;
     els.statShowingCount.textContent = items.length;
 
-    const hasActiveFilter = state.story !== 'all' || state.era !== 'all' || state.character !== 'all' || state.location !== 'all' || state.search.trim() !== '';
+    const hasActiveFilter = !areAllUnlockedSelected() || state.era !== 'all' || state.selectedCharacters.size > 0 || state.location !== 'all' || state.search.trim() !== '';
     els.resetBtn.hidden = !hasActiveFilter;
-    els.resultsSummary.textContent = `Showing ${items.length} of ${pool.length} unlocked entries · Ordered by ${state.order === 'story' ? 'Story Version' : 'Chronological Version'}`;
+
+    const storyLabel = state.selectedStories.size === 0
+      ? '0 stories selected'
+      : areAllUnlockedSelected()
+      ? 'All Unlocked'
+      : `${state.selectedStories.size} ${state.selectedStories.size === 1 ? 'story' : 'stories'} bundled`;
+    const charLabel = state.selectedCharacters.size === 0
+      ? ''
+      : ` · ${state.selectedCharacters.size} ${state.selectedCharacters.size === 1 ? 'character' : `characters (${state.matchMode === 'all' ? 'together' : 'any'})`}`;
+
+    els.resultsSummary.textContent = `Showing ${items.length} of ${pool.length} unlocked entries · ${storyLabel}${charLabel} · ${state.order === 'story' ? 'Story Version' : 'Chronological Version'}`;
 
     if (!items.length) {
       els.chaptersRoot.innerHTML = '';
@@ -537,10 +620,11 @@
   }
 
   function resetFilters() {
-    state.story = 'all';
+    state.selectedStories = new Set(unlockedStoryIds());
     state.era = 'all';
-    state.character = 'all';
+    state.selectedCharacters.clear();
     state.focusScope = 'all';
+    state.matchMode = 'any';
     state.location = 'all';
     state.search = '';
     els.searchInput.value = '';
@@ -554,6 +638,8 @@
   els.viewTimelineBtn.onclick = () => { state.view = 'timeline'; render(); };
   els.scopeAllBtn.onclick = () => { state.focusScope = 'all'; render(); };
   els.scopePovBtn.onclick = () => { state.focusScope = 'pov'; render(); };
+  els.matchAnyBtn.onclick = () => { state.matchMode = 'any'; render(); };
+  els.matchTogetherBtn.onclick = () => { state.matchMode = 'all'; render(); };
   els.locationSelect.onchange = e => { state.location = e.target.value; render(); };
   els.searchInput.oninput = e => { state.search = e.target.value; render(); };
   els.clearSearchBtn.onclick = () => { state.search = ''; els.searchInput.value = ''; render(); };
@@ -566,7 +652,7 @@
   els.spoilerConfirmBtn.onclick = () => {
     if (state.pendingCodex) {
       state.unlockedCodices[state.pendingCodex] = true;
-      state.story = state.pendingCodex;
+      state.selectedStories.add(state.pendingCodex);
     }
     closeSpoilerModal();
     render();
