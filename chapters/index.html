@@ -175,10 +175,6 @@
             <button id="scopeAllBtn" class="scope-btn is-active" data-scope="all" type="button">POV + Featured</button>
             <button id="scopePovBtn" class="scope-btn" data-scope="pov" type="button">POV Lead Only</button>
           </div>
-          <label class="legacy-toggle">
-            <input id="legacyCheckbox" type="checkbox" />
-            <span>Include Legacy (Who Templar Hunt 3.0)</span>
-          </label>
         </div>
         <div class="character-pills" id="characterPills"></div>
       </div>
@@ -223,6 +219,29 @@
         </div>
       </div>
       <div id="modalBody" class="modal-body"></div>
+    </div>
+  </div>
+
+  <!-- Spoiler / Legacy Warning Modal -->
+  <div id="spoilerBackdrop" class="modal-backdrop" hidden>
+    <div class="modal-dialog spoiler-dialog" role="dialog" aria-modal="true" aria-labelledby="spoilerTitle">
+      <div class="modal-topbar">
+        <span class="mono-label" style="color:#fca5a5;">⚠ SPOILER &amp; LEGACY WARNING</span>
+        <button id="spoilerCloseBtn" class="btn-ghost sm" type="button" aria-label="Close">✕</button>
+      </div>
+      <div class="modal-body">
+        <h2 id="spoilerTitle" class="modal-title" style="font-size:21px; margin-top:0;">Unlock Legacy Archive?</h2>
+        <div class="spoiler-banner">
+          <strong>Who Templar Hunt (rev3.0)</strong> is an older, non-canon revision of Part 1. It contains outdated plotlines and <strong>may contain spoilers</strong> for current <em>RSR - Bloodtiger</em> chapters.
+        </div>
+        <p style="margin:0; font-size:13px; color:var(--text-secondary);">
+          <em>All Canon</em> stays strictly limited to current versions. Enabling this only unlocks the separate <strong>Who Templar Hunt (rev3.0)</strong> tab.
+        </p>
+        <div class="spoiler-actions">
+          <button id="spoilerCancelBtn" class="btn-ghost" type="button">Keep Locked</button>
+          <button id="spoilerConfirmBtn" class="btn-primary" type="button">I Understand — Enable Legacy Tab</button>
+        </div>
+      </div>
     </div>
   </div>
 

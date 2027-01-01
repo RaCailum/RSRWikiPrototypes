@@ -440,6 +440,52 @@
       .hero-split, .bt-split, .grid-2, .grid-3, .grid-4 { grid-template-columns: 1fr; }
       .hide-mobile { display: none; }
     }
+
+    .filter-pill.is-locked {
+      opacity: 0.36;
+      color: var(--text-muted);
+      border-style: dashed;
+      cursor: not-allowed;
+    }
+    .filter-pill.is-locked:hover { opacity: 0.48; color: var(--text-muted); }
+    @keyframes nudgeShake {
+      0%, 100% { transform: translateX(0); }
+      25% { transform: translateX(-4px); }
+      50% { transform: translateX(4px); }
+      75% { transform: translateX(-2px); }
+    }
+    .shake { animation: nudgeShake 0.28s ease; }
+
+    .spoiler-backdrop {
+      position: fixed;
+      inset: 0;
+      z-index: 70;
+      background: rgba(10, 9, 12, 0.8);
+      backdrop-filter: blur(8px);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 18px;
+    }
+    .spoiler-backdrop[hidden] { display: none; }
+    .spoiler-box {
+      width: 100%;
+      max-width: 460px;
+      background: var(--bg-surface);
+      border: 1px solid var(--crimson-border);
+      border-radius: 12px;
+      padding: 18px 20px;
+      box-shadow: 0 24px 60px rgba(0, 0, 0, 0.72);
+    }
+    .spoiler-note {
+      background: var(--crimson-soft);
+      border: 1px solid var(--crimson-border);
+      border-radius: 8px;
+      padding: 11px 13px;
+      color: #fecaca;
+      font-size: 13px;
+      margin: 12px 0;
+    }
   </style>
 </head>
 <body>
@@ -582,7 +628,7 @@
           <p style="margin:6px 0 10px; font-size:12.5px; color:var(--text-secondary);">Browse alternate drafts, short side stories, and master indexes across the wiki.</p>
         </div>
         <div class="pill-row">
-          <a class="filter-pill" href="https://redsunrising.notion.site/369a3313743280879448e70f04407286" target="_blank" rel="noreferrer">🟡 Who Templar Hunt (rev3)</a>
+          <button id="legacyStoryPill" class="filter-pill is-locked" type="button" title="Legacy draft — locked">🔒 Who Templar Hunt (rev3.0)</button>
           <a class="filter-pill" href="https://redsunrising.notion.site/369a3313743280b497bddc432208bb4e" target="_blank" rel="noreferrer">📓 Short Side Stories</a>
           <a class="filter-pill" href="https://redsunrising.notion.site/369a33137432802f81ffdbfb1555d937" target="_blank" rel="noreferrer">📕 Full Story List</a>
         </div>
@@ -927,6 +973,57 @@
     renderChapters();
     renderCodices();
     renderLore();
+
+    (() => {
+      const pill = document.getElementById('legacyStoryPill');
+      const backdrop = document.getElementById('portalSpoilerBackdrop');
+      const cancelBtn = document.getElementById('portalSpoilerCancel');
+      const confirmLink = document.getElementById('portalSpoilerConfirm');
+      let clicks = 0;
+      let unlocked = false;
+
+      pill.onclick = () => {
+        if (unlocked) {
+          window.open('https://redsunrising.notion.site/369a3313743280879448e70f04407286', '_blank', 'noopener,noreferrer');
+          return;
+        }
+        clicks += 1;
+        if (clicks === 1) {
+          pill.classList.remove('shake');
+          void pill.offsetWidth;
+          pill.classList.add('shake');
+          return;
+        }
+        backdrop.hidden = false;
+      };
+
+      cancelBtn.onclick = () => { backdrop.hidden = true; };
+      backdrop.onclick = e => { if (e.target === backdrop) backdrop.hidden = true; };
+      confirmLink.onclick = () => {
+        unlocked = true;
+        pill.classList.remove('is-locked');
+        pill.textContent = '🟡 Who Templar Hunt (rev3.0) ↗';
+        pill.title = 'Legacy draft (Non-Canon)';
+        backdrop.hidden = true;
+      };
+      document.addEventListener('keydown', e => {
+        if (!backdrop.hidden && e.key === 'Escape') backdrop.hidden = true;
+      });
+    })();
   </script>
+
+  <div id="portalSpoilerBackdrop" class="spoiler-backdrop" hidden>
+    <div class="spoiler-box" role="dialog" aria-modal="true" aria-labelledby="portalSpoilerTitle">
+      <div style="font-size:11px; font-weight:700; letter-spacing:0.08em; color:#fca5a5;">⚠ SPOILER &amp; LEGACY WARNING</div>
+      <h3 id="portalSpoilerTitle" style="margin:6px 0 0; font-size:18px;">Enable Who Templar Hunt (rev3.0)?</h3>
+      <div class="spoiler-note">
+        <strong>Who Templar Hunt (rev3.0)</strong> is an older, non-canon draft of Part 1. It contains outdated plotlines and <strong>may contain spoilers</strong> for current <em>RSR - Bloodtiger</em> chapters.
+      </div>
+      <div style="display:flex; justify-content:flex-end; gap:8px;">
+        <button id="portalSpoilerCancel" class="btn-secondary" type="button">Keep Locked</button>
+        <a id="portalSpoilerConfirm" class="btn-primary" href="https://redsunrising.notion.site/369a3313743280879448e70f04407286" target="_blank" rel="noreferrer">I Understand — Enable &amp; Open ↗</a>
+      </div>
+    </div>
+  </div>
 </body>
 </html>

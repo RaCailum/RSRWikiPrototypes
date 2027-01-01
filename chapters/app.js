@@ -44,7 +44,8 @@
     focusScope: 'all',    // 'all' (POV + Featured) | 'pov' (POV Lead Only)
     location: 'all',
     search: '',
-    includeLegacy: false,
+    legacyUnlocked: false,
+    legacyClicks: 0,
     modalId: null
   };
 
@@ -60,7 +61,6 @@
     locationSelect: document.getElementById('locationSelect'),
     scopeAllBtn: document.getElementById('scopeAllBtn'),
     scopePovBtn: document.getElementById('scopePovBtn'),
-    legacyCheckbox: document.getElementById('legacyCheckbox'),
     characterPills: document.getElementById('characterPills'),
     resultsSummary: document.getElementById('resultsSummary'),
     resetBtn: document.getElementById('resetBtn'),
@@ -77,7 +77,11 @@
     modalBody: document.getElementById('modalBody'),
     modalPrevBtn: document.getElementById('modalPrevBtn'),
     modalNextBtn: document.getElementById('modalNextBtn'),
-    modalCloseBtn: document.getElementById('modalCloseBtn')
+    modalCloseBtn: document.getElementById('modalCloseBtn'),
+    spoilerBackdrop: document.getElementById('spoilerBackdrop'),
+    spoilerCloseBtn: document.getElementById('spoilerCloseBtn'),
+    spoilerCancelBtn: document.getElementById('spoilerCancelBtn'),
+    spoilerConfirmBtn: document.getElementById('spoilerConfirmBtn')
   };
 
   function isLegacy(ch) {
@@ -100,7 +104,10 @@
   }
 
   function basePool() {
-    return state.includeLegacy ? ALL : ALL.filter(ch => !isLegacy(ch));
+    if (state.story === 'Who Templar Hunt (rev3)' && state.legacyUnlocked) {
+      return ALL.filter(ch => ch.story === 'Who Templar Hunt (rev3)');
+    }
+    return ALL.filter(ch => !isLegacy(ch));
   }
 
   function getFilteredSorted() {
@@ -171,25 +178,52 @@
   }
 
   function renderStoryTabs() {
-    const pool = basePool();
-    const tabs = [...STORY_TABS];
-    if (state.includeLegacy) {
-      tabs.push({ id: 'Who Templar Hunt (rev3)', label: 'Who Templar Hunt (rev3)' });
-    }
-    els.storyTabs.innerHTML = tabs.map(t => {
-      const count = t.id === 'all' ? pool.length : pool.filter(c => c.story === t.id).length;
+    const canonPool = ALL.filter(ch => !isLegacy(ch));
+    const legacyCount = ALL.filter(ch => ch.story === 'Who Templar Hunt (rev3)').length;
+
+    const canonHtml = STORY_TABS.map(t => {
+      const count = t.id === 'all' ? canonPool.length : canonPool.filter(c => c.story === t.id).length;
       return `
         <button class="story-tab ${state.story === t.id ? 'is-active' : ''}" data-story="${t.id}" type="button">
           ${t.label}<span class="tab-count">${count}</span>
         </button>
       `;
     }).join('');
+
+    const legacyClass = state.legacyUnlocked
+      ? `story-tab is-unlocked ${state.story === 'Who Templar Hunt (rev3)' ? 'is-active' : ''}`
+      : 'story-tab is-locked';
+    const legacyIcon = state.legacyUnlocked ? '🟡' : '🔒';
+    const legacyHtml = `
+      <button id="legacyInlineTab" class="${legacyClass}" type="button" title="${state.legacyUnlocked ? 'Legacy draft (Non-Canon)' : 'Legacy draft — locked'}">
+        ${legacyIcon} Who Templar Hunt 3.0<span class="tab-count">${legacyCount}</span>
+      </button>
+    `;
+
+    els.storyTabs.innerHTML = canonHtml + legacyHtml;
     els.storyTabs.querySelectorAll('[data-story]').forEach(btn => {
       btn.onclick = () => {
         state.story = btn.dataset.story;
         render();
       };
     });
+
+    const legBtn = document.getElementById('legacyInlineTab');
+    legBtn.onclick = () => {
+      if (state.legacyUnlocked) {
+        state.story = 'Who Templar Hunt (rev3)';
+        render();
+        return;
+      }
+      state.legacyClicks += 1;
+      if (state.legacyClicks === 1) {
+        legBtn.classList.remove('shake');
+        void legBtn.offsetWidth;
+        legBtn.classList.add('shake');
+        return;
+      }
+      openSpoilerModal();
+    };
   }
 
   function renderCharacterPills() {
@@ -447,7 +481,7 @@
     els.statCanonCount.textContent = ALL.filter(c => !isLegacy(c)).length;
     els.statShowingCount.textContent = items.length;
 
-    const hasActiveFilter = state.story !== 'all' || state.era !== 'all' || state.character !== 'all' || state.location !== 'all' || state.search.trim() !== '' || state.includeLegacy;
+    const hasActiveFilter = state.story !== 'all' || state.era !== 'all' || state.character !== 'all' || state.location !== 'all' || state.search.trim() !== '';
     els.resetBtn.hidden = !hasActiveFilter;
     els.resultsSummary.textContent = `Showing ${items.length} of ${pool.length} entries · Ordered by ${state.order === 'story' ? 'Story Version' : 'Chronological Version'}`;
 
@@ -477,6 +511,16 @@
     });
   }
 
+  function openSpoilerModal() {
+    els.spoilerBackdrop.hidden = false;
+    document.body.classList.add('modal-open');
+  }
+
+  function closeSpoilerModal() {
+    els.spoilerBackdrop.hidden = true;
+    document.body.classList.remove('modal-open');
+  }
+
   function resetFilters() {
     state.story = 'all';
     state.era = 'all';
@@ -484,10 +528,8 @@
     state.focusScope = 'all';
     state.location = 'all';
     state.search = '';
-    state.includeLegacy = false;
     els.searchInput.value = '';
     els.locationSelect.value = 'all';
-    els.legacyCheckbox.checked = false;
     render();
   }
 
@@ -497,12 +539,21 @@
   els.viewTimelineBtn.onclick = () => { state.view = 'timeline'; render(); };
   els.scopeAllBtn.onclick = () => { state.focusScope = 'all'; render(); };
   els.scopePovBtn.onclick = () => { state.focusScope = 'pov'; render(); };
-  els.legacyCheckbox.onchange = e => { state.includeLegacy = e.target.checked; render(); };
   els.locationSelect.onchange = e => { state.location = e.target.value; render(); };
   els.searchInput.oninput = e => { state.search = e.target.value; render(); };
   els.clearSearchBtn.onclick = () => { state.search = ''; els.searchInput.value = ''; render(); };
   els.resetBtn.onclick = resetFilters;
   els.emptyResetBtn.onclick = resetFilters;
+
+  els.spoilerCloseBtn.onclick = closeSpoilerModal;
+  els.spoilerCancelBtn.onclick = closeSpoilerModal;
+  els.spoilerBackdrop.onclick = e => { if (e.target === els.spoilerBackdrop) closeSpoilerModal(); };
+  els.spoilerConfirmBtn.onclick = () => {
+    state.legacyUnlocked = true;
+    state.story = 'Who Templar Hunt (rev3)';
+    closeSpoilerModal();
+    render();
+  };
 
   els.guideToggleBtn.onclick = () => {
     const open = els.guideDrawer.hidden;
@@ -518,6 +569,10 @@
   els.modalCloseBtn.onclick = closeModal;
   els.modalBackdrop.onclick = e => { if (e.target === els.modalBackdrop) closeModal(); };
   document.addEventListener('keydown', e => {
+    if (!els.spoilerBackdrop.hidden && e.key === 'Escape') {
+      closeSpoilerModal();
+      return;
+    }
     if (els.modalBackdrop.hidden) return;
     if (e.key === 'Escape') closeModal();
     if (e.key === 'ArrowLeft' && !els.modalPrevBtn.disabled) els.modalPrevBtn.click();
