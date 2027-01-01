@@ -71,11 +71,11 @@
     }
 
     .emblem-mini {
-      width: 18px;
-      height: 18px;
+      width: 20px;
+      height: 20px;
       border-radius: 50%;
-      background: radial-gradient(circle at 40% 35%, #ef4444, #450a0a);
-      border: 1px solid rgba(255, 160, 120, 0.45);
+      object-fit: cover;
+      border: 1px solid rgba(255, 160, 120, 0.35);
       flex-shrink: 0;
     }
 
@@ -114,23 +114,21 @@
     }
 
     .page-header {
-      margin-top: -30px;
+      margin-top: -32px;
       position: relative;
       z-index: 2;
       margin-bottom: 20px;
     }
 
     .page-icon-lg {
-      width: 60px;
-      height: 60px;
+      width: 64px;
+      height: 64px;
       border-radius: 50%;
-      background: radial-gradient(circle at 38% 35%, #ef4444 0%, #7f1d1d 55%, #1c0a0a 100%);
+      object-fit: cover;
+      background: #140808;
       border: 3px solid var(--bg-notion);
       box-shadow: 0 8px 24px rgba(0, 0, 0, 0.55);
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      font-size: 22px;
+      display: block;
       margin-bottom: 10px;
     }
 
@@ -187,7 +185,17 @@
       display: flex;
       align-items: center;
       justify-content: center;
-      padding: 14px 8px;
+      padding: 10px;
+      overflow: hidden;
+    }
+
+    .sigil-panel img {
+      width: 100%;
+      max-width: 110px;
+      height: auto;
+      object-fit: contain;
+      opacity: 0.92;
+      border-radius: 6px;
     }
 
     .pill-row { display: flex; flex-wrap: wrap; gap: 6px; }
@@ -281,17 +289,38 @@
       overflow: hidden;
       transition: border-color 0.15s ease, transform 0.15s ease;
     }
-    .card:hover { border-color: var(--border-strong); transform: translateY(-1px); }
+    .card:hover { border-color: var(--border-strong); transform: translateY(-2px); }
 
     .card-thumb {
-      height: 84px;
-      display: flex;
-      align-items: flex-end;
-      padding: 8px 10px;
-      font-size: 11px;
-      color: rgba(255, 255, 255, 0.72);
+      aspect-ratio: 16 / 10;
+      position: relative;
+      overflow: hidden;
+      background: #141416;
       border-bottom: 1px solid var(--border-subtle);
     }
+    .card-thumb img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+      transition: transform 0.25s ease;
+    }
+    .card:hover .card-thumb img { transform: scale(1.03); }
+
+    .thumb-badge {
+      position: absolute;
+      left: 8px;
+      bottom: 8px;
+      font-size: 11px;
+      font-weight: 600;
+      padding: 2px 7px;
+      border-radius: 4px;
+      background: rgba(12, 12, 14, 0.78);
+      border: 1px solid rgba(255, 255, 255, 0.14);
+      color: rgba(255, 255, 255, 0.9);
+      backdrop-filter: blur(4px);
+    }
+
     .card-body { padding: 10px 12px; }
     .card-title { font-weight: 600; font-size: 13px; margin-bottom: 4px; }
     .card-meta { font-size: 11.5px; color: var(--text-secondary); display: flex; flex-wrap: wrap; gap: 6px; align-items: center; }
@@ -351,7 +380,7 @@
   <header class="notion-topbar">
     <div class="topbar-left">
       <a class="topbar-site-title" href="https://redsunrising.notion.site/?v=367a33137432806d98a0000c3c5623eb" target="_blank" rel="noreferrer">
-        <span class="emblem-mini"></span>
+        <img class="emblem-mini" src="assets/images/emblem.webp" alt="Red Sun Rising Emblem" />
         <span>Red Sun Rising Wiki</span>
       </a>
     </div>
@@ -380,7 +409,7 @@
 
   <main class="notion-content">
     <div class="page-header">
-      <div class="page-icon-lg">◉</div>
+      <img class="page-icon-lg" src="assets/images/emblem.webp" alt="Red Sun Rising Emblem" />
       <h1 class="page-h1">Red Sun Rising Wiki</h1>
     </div>
 
@@ -447,11 +476,7 @@
         <div class="grid-4" id="chapterGrid"></div>
       </div>
       <div class="sigil-panel">
-        <svg width="64" height="140" viewBox="0 0 64 140" fill="none" xmlns="http://www.w3.org/2000/svg">
-          <circle cx="32" cy="36" r="18" stroke="rgba(255,255,255,0.75)" stroke-width="1.5"/>
-          <path d="M32 10 L32 130 M16 54 L48 54 M20 82 L44 82 M24 108 L40 108" stroke="rgba(229,153,75,0.7)" stroke-width="1.4"/>
-          <polygon points="32,24 41,36 32,48 23,36" stroke="rgba(217,72,72,0.9)" stroke-width="1.5"/>
-        </svg>
+        <img src="assets/images/sigil.webp" alt="Red Sun Rising Sigil" />
       </div>
     </section>
 
@@ -495,51 +520,51 @@
 
   <script>
     const CHAPTERS = [
-      { title: 'Prologue - The Bore', pov: 'Ensemble', date: 'Sep 17, 30', year: '0030', id: '3dba3313743280b4929fcead6aee2d98' },
-      { title: 'BT - Chapter 1', pov: 'Forza Ninetails', date: 'Feb 27, 41', year: '0041', id: '368a33137432808694c8d93734960a7f' },
-      { title: 'BT - Chapter 2', pov: 'Forza Ninetails', date: 'Feb 28, 41', year: '0041', id: '368a331374328073a6baf89757cccdf4' },
-      { title: 'BT - Chapter 3', pov: 'Forza Ninetails', date: 'Feb 28, 41', year: '0041', id: '368a3313743280c4a114e9a73d42902a' },
-      { title: 'BT - Chapter 4', pov: 'Kiara Quall', date: 'Sep 10, 40', year: '0040', id: '368a3313743280b3a76dc27ef0b2d3c6' },
-      { title: 'BT - Chapter 5', pov: 'Kiara Quall', date: 'Sep 15, 40', year: '0040', id: '368a33137432800dbeabc0e978394dec' },
-      { title: 'BT - Chapter 6', pov: 'Forza Ninetails', date: 'Feb 28, 41', year: '0041', id: '36ba3313743280259795ef00d09b1ff0' },
-      { title: 'BT - Chapter 7', pov: 'Forza Ninetails', date: 'Feb 28, 41', year: '0041', id: '372a331374328084a9c3ee4e191288fe' },
-      { title: 'BT - Chapter 8', pov: 'Forza Ninetails', date: 'Jul 1, 31', year: '0031', id: '373a3313743280648563d8216d7039eb' },
-      { title: 'BT - Chapter 9', pov: 'Forza Ninetails', date: 'Mar 1, 41', year: '0041', id: '378a3313743280cf8bd2d8e0074051bc' },
-      { title: 'BT - Chapter 10', pov: 'Rio Narro', date: 'Apr 8, 12', year: '0012', id: '382a331374328006be88db4777d4b2c5' },
-      { title: 'BT - Chapter 11', pov: 'Rio Narro', date: 'Oct 5, 32', year: '0032', id: '388a33137432801887cbdab74e57fd58' },
-      { title: 'BT - Chapter 12', pov: 'Rio Narro', date: 'Sep 25, 40', year: '0040', id: '38ea3313743280a391a1ff23491788b2' },
-      { title: 'BT - Chapter 13', pov: 'Rio Narro', date: 'Sep 25, 40', year: '0040', id: '395a331374328056bb0fd657841760df' },
-      { title: 'BT - Chapter 14', pov: 'Rio Narro', date: 'Sep 27, 40', year: '0040', id: '39ca3313743280b48992c2269f79c8d2' },
-      { title: 'BT - Chapter 15', pov: 'Rio Narro', date: 'Sep 28, 40', year: '0040', id: '3cda3313743280da9028fe668a97c24d' }
+      { title: 'Prologue - The Bore', pov: 'Ensemble', date: 'Sep 17, 30', year: '0030', id: '3dba3313743280b4929fcead6aee2d98', img: 'assets/images/bt-00.webp' },
+      { title: 'BT - Chapter 1', pov: 'Forza Ninetails', date: 'Feb 27, 41', year: '0041', id: '368a33137432808694c8d93734960a7f', img: 'assets/images/bt-01.webp' },
+      { title: 'BT - Chapter 2', pov: 'Forza Ninetails', date: 'Feb 28, 41', year: '0041', id: '368a331374328073a6baf89757cccdf4', img: 'assets/images/bt-02.webp' },
+      { title: 'BT - Chapter 3', pov: 'Forza Ninetails', date: 'Feb 28, 41', year: '0041', id: '368a3313743280c4a114e9a73d42902a', img: 'assets/images/bt-03.webp' },
+      { title: 'BT - Chapter 4', pov: 'Kiara Quall', date: 'Sep 10, 40', year: '0040', id: '368a3313743280b3a76dc27ef0b2d3c6', img: 'assets/images/bt-04.webp' },
+      { title: 'BT - Chapter 5', pov: 'Kiara Quall', date: 'Sep 15, 40', year: '0040', id: '368a33137432800dbeabc0e978394dec', img: 'assets/images/bt-05.webp' },
+      { title: 'BT - Chapter 6', pov: 'Forza Ninetails', date: 'Feb 28, 41', year: '0041', id: '36ba3313743280259795ef00d09b1ff0', img: 'assets/images/bt-06.webp' },
+      { title: 'BT - Chapter 7', pov: 'Forza Ninetails', date: 'Feb 28, 41', year: '0041', id: '372a331374328084a9c3ee4e191288fe', img: 'assets/images/bt-07.webp' },
+      { title: 'BT - Chapter 8', pov: 'Forza Ninetails', date: 'Jul 1, 31', year: '0031', id: '373a3313743280648563d8216d7039eb', img: 'assets/images/bt-08.webp' },
+      { title: 'BT - Chapter 9', pov: 'Forza Ninetails', date: 'Mar 1, 41', year: '0041', id: '378a3313743280cf8bd2d8e0074051bc', img: 'assets/images/bt-09.webp' },
+      { title: 'BT - Chapter 10', pov: 'Rio Narro', date: 'Apr 8, 12', year: '0012', id: '382a331374328006be88db4777d4b2c5', img: 'assets/images/bt-10.webp' },
+      { title: 'BT - Chapter 11', pov: 'Rio Narro', date: 'Oct 5, 32', year: '0032', id: '388a33137432801887cbdab74e57fd58', img: 'assets/images/bt-11.webp' },
+      { title: 'BT - Chapter 12', pov: 'Rio Narro', date: 'Sep 25, 40', year: '0040', id: '38ea3313743280a391a1ff23491788b2', img: 'assets/images/bt-12.webp' },
+      { title: 'BT - Chapter 13', pov: 'Rio Narro', date: 'Sep 25, 40', year: '0040', id: '395a331374328056bb0fd657841760df', img: 'assets/images/bt-13.webp' },
+      { title: 'BT - Chapter 14', pov: 'Rio Narro', date: 'Sep 27, 40', year: '0040', id: '39ca3313743280b48992c2269f79c8d2', img: 'assets/images/bt-14.webp' },
+      { title: 'BT - Chapter 15', pov: 'Rio Narro', date: 'Sep 28, 40', year: '0040', id: '3cda3313743280da9028fe668a97c24d', img: 'assets/images/bt-15.webp' }
     ];
 
     const SOMNIANTIUM = [
-      { title: 'Reverie I // RECALL I', tag: 'Memory Recall', id: '373a33137432804a9e96c9b027c7eff1' },
-      { title: 'Reverie II // RECALL I', tag: 'Memory Recall', id: '373a3313743280199660c08c20ffbe49' },
-      { title: 'Reverie III // RECALL I', tag: 'Memory Recall', id: '374a3313743280d09a52dbea92c94290' },
-      { title: 'Reverie IV // RECALL I', tag: 'Memory Recall', id: '352cf1c711734a57babaa5151280f2c5' },
-      { title: 'Reverie V', tag: 'Standard', id: '374a3313743280a2ac41e73a8c0b04d3' },
-      { title: 'Reverie VI - Entaxis', tag: 'Taxis', id: 'c26f9bddae1b4ce18695573f3f633395' },
-      { title: 'Reverie VII', tag: 'Standard', id: '375a3313743280158499f2e5b2cbc340' },
-      { title: 'Reverie VIII', tag: 'Standard', id: '375a3313743280b685abc24774ff1991' },
-      { title: 'Reverie IX - Parataxis', tag: 'Taxis', id: '375a331374328048a37acc54823ba19d' },
-      { title: 'Reverie X', tag: 'Standard', id: 'e5d3370ad48045d2b53cac9793c3989e' },
-      { title: 'Reverie XI', tag: 'Standard', id: '90fa725d1d2e4e1c9ab9e886e1fc6a2e' },
-      { title: 'Reverie XII', tag: 'Standard', id: '70a1deaf026243c8aaf85a6cf4092b73' },
-      { title: 'Reverie XIII - Exotaxis', tag: 'Taxis', id: 'cbdd4d9652c74722a14a5f8a270955e5' },
-      { title: 'Reverie XIV', tag: 'Standard', id: 'd7a61edc433f418195f4ba9725380181' },
-      { title: 'Reverie XV - Positive Scototaxis', tag: 'Taxis', id: 'b65236ce2f924d31ba913919bb33b898' },
-      { title: 'Reverie XVI - Negative Scototaxis', tag: 'Taxis', id: 'a26286187ab04addaea725a5d5d6e2b4' },
-      { title: 'Reverie XVII', tag: 'Standard', id: 'e7ed6590960c4beaac208259c9ccdd7a' },
-      { title: 'Reverie XVIII', tag: 'Standard', id: '9dfa185afe4e44068cc2949077ad7831' },
-      { title: 'Reverie XIX', tag: 'Standard', id: '3e7a33137432802eb728cac65f577b09' },
-      { title: 'Reverie XX - Palintaxis', tag: 'Taxis', id: '3eaa3313743280e193dfcf6781a4d265' }
+      { title: 'Reverie I // RECALL I', tag: 'Memory Recall', id: '373a33137432804a9e96c9b027c7eff1', img: 'assets/images/cs-01.webp' },
+      { title: 'Reverie II // RECALL I', tag: 'Memory Recall', id: '373a3313743280199660c08c20ffbe49', img: 'assets/images/cs-02.webp' },
+      { title: 'Reverie III // RECALL I', tag: 'Memory Recall', id: '374a3313743280d09a52dbea92c94290', img: 'assets/images/cs-03.webp' },
+      { title: 'Reverie IV // RECALL I', tag: 'Memory Recall', id: '352cf1c711734a57babaa5151280f2c5', img: 'assets/images/cs-04.webp' },
+      { title: 'Reverie V', tag: 'Standard', id: '374a3313743280a2ac41e73a8c0b04d3', img: 'assets/images/cs-05.webp' },
+      { title: 'Reverie VI - Entaxis', tag: 'Taxis', id: 'c26f9bddae1b4ce18695573f3f633395', img: 'assets/images/cs-06.webp' },
+      { title: 'Reverie VII', tag: 'Standard', id: '375a3313743280158499f2e5b2cbc340', img: 'assets/images/cs-07.webp' },
+      { title: 'Reverie VIII', tag: 'Standard', id: '375a3313743280b685abc24774ff1991', img: 'assets/images/cs-08.webp' },
+      { title: 'Reverie IX - Parataxis', tag: 'Taxis', id: '375a331374328048a37acc54823ba19d', img: 'assets/images/cs-09.webp' },
+      { title: 'Reverie X', tag: 'Standard', id: 'e5d3370ad48045d2b53cac9793c3989e', img: 'assets/images/cs-10.webp' },
+      { title: 'Reverie XI', tag: 'Standard', id: '90fa725d1d2e4e1c9ab9e886e1fc6a2e', img: 'assets/images/cs-11.webp' },
+      { title: 'Reverie XII', tag: 'Standard', id: '70a1deaf026243c8aaf85a6cf4092b73', img: 'assets/images/cs-12.webp' },
+      { title: 'Reverie XIII - Exotaxis', tag: 'Taxis', id: 'cbdd4d9652c74722a14a5f8a270955e5', img: 'assets/images/cs-13.webp' },
+      { title: 'Reverie XIV', tag: 'Standard', id: 'd7a61edc433f418195f4ba9725380181', img: 'assets/images/cs-14.webp' },
+      { title: 'Reverie XV - Positive Scototaxis', tag: 'Taxis', id: 'b65236ce2f924d31ba913919bb33b898', img: 'assets/images/cs-15.webp' },
+      { title: 'Reverie XVI - Negative Scototaxis', tag: 'Taxis', id: 'a26286187ab04addaea725a5d5d6e2b4', img: 'assets/images/cs-16.webp' },
+      { title: 'Reverie XVII', tag: 'Standard', id: 'e7ed6590960c4beaac208259c9ccdd7a', img: 'assets/images/cs-17.webp' },
+      { title: 'Reverie XVIII', tag: 'Standard', id: '9dfa185afe4e44068cc2949077ad7831', img: 'assets/images/cs-18.webp' },
+      { title: 'Reverie XIX', tag: 'Standard', id: '3e7a33137432802eb728cac65f577b09', img: 'assets/images/cs-19.webp' },
+      { title: 'Reverie XX - Palintaxis', tag: 'Taxis', id: '3eaa3313743280e193dfcf6781a4d265', img: 'assets/images/cs-20.webp' }
     ];
 
     const LUCENTIUM = [
-      { title: 'Illumination III - The Bore', date: 'Sep 17, 30', id: '3daa331374328021a581c76e9f6935bc' },
-      { title: 'Illumination VIII - The Tower', date: 'Jul 1, 31', id: '372a331374328003a585e8d2fbc75fc3' },
-      { title: 'Illumination IX - The Indigo', date: 'Canon', id: '40fa331374328061bd1cf6bb167748ad' }
+      { title: 'Illumination III - The Bore', date: 'Sep 17, 30', id: '3daa331374328021a581c76e9f6935bc', img: 'assets/images/cl-01.webp' },
+      { title: 'Illumination VIII - The Tower', date: 'Jul 1, 31', id: '372a331374328003a585e8d2fbc75fc3', img: 'assets/images/cl-02.webp' },
+      { title: 'Illumination IX - The Indigo', date: 'Canon', id: '40fa331374328061bd1cf6bb167748ad', img: 'assets/images/cl-03.webp' }
     ];
 
     const LORE = {
@@ -599,16 +624,6 @@
     let codexTab = 'somniantium';
     let loreTab = 'characters';
 
-    function thumb(i, mode) {
-      const p = mode === 'lunar'
-        ? ['rgba(90,70,150,0.38)', 'rgba(20,20,28,0.96)']
-        : mode === 'solar'
-        ? ['rgba(217,72,72,0.45)', 'rgba(38,20,16,0.96)']
-        : ['rgba(180,60,30,0.45)', 'rgba(30,22,20,0.95)'];
-      const pos = (i * 23) % 80 + 10;
-      return `background: radial-gradient(circle at ${pos}% 30%, ${p[0]}, ${p[1]});`;
-    }
-
     function renderChapters() {
       const pills = ['All', 'Forza Ninetails', 'Rio Narro', 'Kiara Quall'];
       document.getElementById('povPills').innerHTML = pills.map(p =>
@@ -616,9 +631,12 @@
       ).join('');
 
       const rows = povFilter === 'All' ? CHAPTERS : CHAPTERS.filter(c => c.pov === povFilter);
-      document.getElementById('chapterGrid').innerHTML = rows.map((c, i) => `
+      document.getElementById('chapterGrid').innerHTML = rows.map(c => `
         <a class="card" href="https://redsunrising.notion.site/${c.id}" target="_blank" rel="noreferrer">
-          <div class="card-thumb" style="${thumb(i, 'amber')}"><span>${c.year}</span></div>
+          <div class="card-thumb">
+            <img src="${c.img}" alt="${c.title}" loading="lazy" />
+            <span class="thumb-badge">${c.year}</span>
+          </div>
           <div class="card-body">
             <div class="card-title" style="color:var(--amber);">${c.title}</div>
             <div class="card-meta"><span class="tag tag-muted">${c.pov}</span><span>${c.date}</span></div>
@@ -638,15 +656,21 @@
       `;
 
       document.getElementById('codexContent').innerHTML = codexTab === 'somniantium'
-        ? `<div class="grid-4">${SOMNIANTIUM.map((s, i) => `
+        ? `<div class="grid-4">${SOMNIANTIUM.map(s => `
             <a class="card" href="https://redsunrising.notion.site/${s.id}" target="_blank" rel="noreferrer">
-              <div class="card-thumb" style="${thumb(i, 'lunar')}"><span>${s.tag}</span></div>
+              <div class="card-thumb">
+                <img src="${s.img}" alt="${s.title}" loading="lazy" />
+                <span class="thumb-badge">${s.tag}</span>
+              </div>
               <div class="card-body"><div class="card-title">${s.title}</div></div>
             </a>
           `).join('')}</div>`
-        : `<div class="grid-3">${LUCENTIUM.map((l, i) => `
+        : `<div class="grid-3">${LUCENTIUM.map(l => `
             <a class="card" href="https://redsunrising.notion.site/${l.id}" target="_blank" rel="noreferrer">
-              <div class="card-thumb" style="${thumb(i, 'solar')}"><span>${l.date}</span></div>
+              <div class="card-thumb">
+                <img src="${l.img}" alt="${l.title}" loading="lazy" />
+                <span class="thumb-badge">${l.date}</span>
+              </div>
               <div class="card-body"><div class="card-title">${l.title}</div></div>
             </a>
           `).join('')}</div>`;

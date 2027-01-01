@@ -10,7 +10,6 @@
       --bg-notion: #191919;
       --bg-surface: #202020;
       --bg-surface-2: #262629;
-      --bg-hover: #2d2d31;
       --border-subtle: rgba(255, 255, 255, 0.08);
       --border-strong: rgba(255, 255, 255, 0.16);
       --text-primary: rgba(255, 255, 255, 0.90);
@@ -42,15 +41,8 @@
       -webkit-font-smoothing: antialiased;
     }
 
-    button {
-      font: inherit;
-      color: inherit;
-      background: none;
-      border: none;
-      cursor: pointer;
-    }
+    button { font: inherit; color: inherit; background: none; border: none; cursor: pointer; }
 
-    /* Studio Toolbar */
     .studio-bar {
       position: sticky;
       top: 0;
@@ -84,11 +76,7 @@
       flex-shrink: 0;
     }
 
-    .studio-tabs {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 6px;
-    }
+    .studio-tabs { display: flex; flex-wrap: wrap; gap: 6px; }
 
     .studio-tab {
       padding: 6px 11px;
@@ -99,24 +87,10 @@
       border: 1px solid transparent;
       transition: all 0.15s ease;
     }
+    .studio-tab:hover { color: var(--text-primary); background: rgba(255, 255, 255, 0.05); }
+    .studio-tab.active { color: #fff; background: var(--crimson-soft); border-color: var(--crimson-border); }
 
-    .studio-tab:hover {
-      color: var(--text-primary);
-      background: rgba(255, 255, 255, 0.05);
-    }
-
-    .studio-tab.active {
-      color: #fff;
-      background: var(--crimson-soft);
-      border-color: var(--crimson-border);
-    }
-
-    .studio-controls {
-      display: flex;
-      align-items: center;
-      gap: 8px;
-      flex-wrap: wrap;
-    }
+    .studio-controls { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
 
     .ctrl-pill {
       padding: 5px 10px;
@@ -126,25 +100,12 @@
       border: 1px solid var(--border-subtle);
       background: var(--bg-surface);
       transition: all 0.15s ease;
+      text-decoration: none;
     }
+    .ctrl-pill:hover { border-color: var(--border-strong); color: var(--text-primary); }
+    .ctrl-pill.on { color: var(--amber); border-color: var(--amber-border); background: var(--amber-soft); }
 
-    .ctrl-pill:hover {
-      border-color: var(--border-strong);
-      color: var(--text-primary);
-    }
-
-    .ctrl-pill.on {
-      color: var(--amber);
-      border-color: var(--amber-border);
-      background: var(--amber-soft);
-    }
-
-    /* Rationale Banner */
-    .rationale-strip {
-      max-width: 1120px;
-      margin: 14px auto 0;
-      padding: 0 16px;
-    }
+    .rationale-strip { max-width: 1120px; margin: 14px auto 0; padding: 0 16px; }
 
     .rationale-box {
       background: var(--bg-surface);
@@ -158,16 +119,10 @@
       gap: 12px;
       font-size: 13px;
     }
-
     .rationale-box strong { color: #fff; }
     .rationale-box span { color: var(--text-secondary); }
 
-    /* Viewport Frame */
-    .stage {
-      padding: 16px;
-      display: flex;
-      justify-content: center;
-    }
+    .stage { padding: 16px; display: flex; justify-content: center; }
 
     .notion-frame {
       width: 100%;
@@ -187,7 +142,6 @@
       border-color: rgba(255, 255, 255, 0.14);
     }
 
-    /* Simulated Notion Top Site Bar */
     .notion-topbar {
       height: 44px;
       padding: 0 16px;
@@ -199,12 +153,7 @@
       background: rgba(25, 25, 25, 0.96);
     }
 
-    .topbar-left, .topbar-right {
-      display: flex;
-      align-items: center;
-      gap: 12px;
-      min-width: 0;
-    }
+    .topbar-left, .topbar-right { display: flex; align-items: center; gap: 12px; min-width: 0; }
 
     .topbar-site-title {
       display: flex;
@@ -217,25 +166,17 @@
     }
 
     .emblem-mini {
-      width: 18px;
-      height: 18px;
+      width: 20px;
+      height: 20px;
       border-radius: 50%;
-      background: radial-gradient(circle at 40% 35%, #ef4444, #450a0a);
-      border: 1px solid rgba(255, 160, 120, 0.45);
+      object-fit: cover;
+      border: 1px solid rgba(255, 160, 120, 0.35);
       flex-shrink: 0;
     }
 
-    .topbar-link {
-      color: var(--text-secondary);
-      font-size: 12.5px;
-      white-space: nowrap;
-    }
+    .topbar-link { color: var(--text-secondary); font-size: 12.5px; white-space: nowrap; }
+    .notion-frame.mobile .topbar-right .hide-mobile { display: none; }
 
-    .notion-frame.mobile .topbar-right .hide-mobile {
-      display: none;
-    }
-
-    /* Notion Cover */
     .notion-cover {
       height: 170px;
       position: relative;
@@ -246,59 +187,30 @@
         linear-gradient(125deg, #120b0d 0%, #241013 48%, #151218 100%);
       border-bottom: 1px solid var(--border-subtle);
     }
-
     .notion-cover.tall { height: 220px; }
 
-    .cover-art-svg {
-      position: absolute;
-      inset: 0;
-      width: 100%;
-      height: 100%;
-      opacity: 0.72;
-    }
+    .cover-art-svg { position: absolute; inset: 0; width: 100%; height: 100%; opacity: 0.72; }
 
-    .notion-content {
-      max-width: 1073px;
-      margin: 0 auto;
-      padding: 0 36px 48px;
-    }
+    .notion-content { max-width: 1073px; margin: 0 auto; padding: 0 36px 48px; }
+    .notion-frame.mobile .notion-content { padding: 0 18px 32px; }
 
-    .notion-frame.mobile .notion-content {
-      padding: 0 18px 32px;
-    }
-
-    .page-header {
-      margin-top: -28px;
-      position: relative;
-      z-index: 2;
-      margin-bottom: 18px;
-    }
+    .page-header { margin-top: -30px; position: relative; z-index: 2; margin-bottom: 18px; }
 
     .page-icon-lg {
-      width: 56px;
-      height: 56px;
+      width: 60px;
+      height: 60px;
       border-radius: 50%;
-      background: radial-gradient(circle at 38% 35%, #ef4444 0%, #7f1d1d 55%, #1c0a0a 100%);
+      object-fit: cover;
+      background: #140808;
       border: 3px solid var(--bg-notion);
       box-shadow: 0 6px 20px rgba(0, 0, 0, 0.5);
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      font-size: 22px;
+      display: block;
       margin-bottom: 10px;
     }
 
-    .page-h1 {
-      font-size: 34px;
-      font-weight: 700;
-      letter-spacing: -0.02em;
-      margin: 0;
-      line-height: 1.15;
-    }
-
+    .page-h1 { font-size: 34px; font-weight: 700; letter-spacing: -0.02em; margin: 0; line-height: 1.15; }
     .notion-frame.mobile .page-h1 { font-size: 26px; }
 
-    /* Blueprint Badge Overlay */
     .bp-tag {
       display: none;
       font-family: var(--mono);
@@ -311,45 +223,15 @@
       margin-bottom: 8px;
       width: fit-content;
     }
-
     .show-bp .bp-tag { display: inline-block; }
-    .show-bp .bp-wrap {
-      outline: 1px dashed rgba(229, 153, 75, 0.25);
-      outline-offset: 4px;
-      border-radius: 8px;
-    }
+    .show-bp .bp-wrap { outline: 1px dashed rgba(229, 153, 75, 0.25); outline-offset: 4px; border-radius: 8px; }
 
-    /* Shared UI primitives */
-    .divider {
-      height: 1px;
-      background: var(--border-subtle);
-      margin: 22px 0;
-    }
+    .divider { height: 1px; background: var(--border-subtle); margin: 22px 0; }
 
-    .section-head {
-      display: flex;
-      flex-wrap: wrap;
-      align-items: center;
-      justify-content: space-between;
-      gap: 10px;
-      margin-bottom: 12px;
-    }
+    .section-head { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 10px; margin-bottom: 12px; }
+    .section-title { font-size: 16px; font-weight: 600; display: flex; align-items: center; gap: 8px; margin: 0; }
 
-    .section-title {
-      font-size: 16px;
-      font-weight: 600;
-      display: flex;
-      align-items: center;
-      gap: 8px;
-      margin: 0;
-    }
-
-    .pill-row {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 6px;
-    }
-
+    .pill-row { display: flex; flex-wrap: wrap; gap: 6px; }
     .filter-pill {
       font-size: 12px;
       padding: 4px 10px;
@@ -359,29 +241,16 @@
       color: var(--text-secondary);
       transition: all 0.15s ease;
     }
-
     .filter-pill:hover { color: var(--text-primary); border-color: var(--border-strong); }
-    .filter-pill.active {
-      background: var(--amber-soft);
-      border-color: var(--amber-border);
-      color: var(--gold);
-    }
+    .filter-pill.active { background: var(--amber-soft); border-color: var(--amber-border); color: var(--gold); }
 
-    .tag {
-      display: inline-flex;
-      align-items: center;
-      font-size: 11px;
-      padding: 2px 7px;
-      border-radius: 4px;
-      font-weight: 500;
-    }
+    .tag { display: inline-flex; align-items: center; font-size: 11px; padding: 2px 7px; border-radius: 4px; font-weight: 500; }
     .tag-canon { background: rgba(74, 222, 128, 0.14); color: #86efac; }
     .tag-adj { background: rgba(192, 132, 252, 0.14); color: #d8b4fe; }
     .tag-amber { background: var(--amber-soft); color: var(--gold); }
     .tag-crimson { background: var(--crimson-soft); color: #fca5a5; }
     .tag-muted { background: rgba(255, 255, 255, 0.07); color: var(--text-secondary); }
 
-    /* Grids */
     .grid-2 { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 14px; }
     .grid-3 { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 12px; }
     .grid-4 { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 12px; }
@@ -390,11 +259,8 @@
     .notion-frame.mobile .grid-3,
     .notion-frame.mobile .grid-4,
     .notion-frame.mobile .hero-split,
-    .notion-frame.mobile .bt-split {
-      grid-template-columns: 1fr !important;
-    }
+    .notion-frame.mobile .bt-split { grid-template-columns: 1fr !important; }
 
-    /* Cards */
     .card {
       background: var(--bg-surface);
       border: 1px solid var(--border-subtle);
@@ -402,149 +268,65 @@
       overflow: hidden;
       transition: border-color 0.15s ease, transform 0.15s ease;
     }
-
-    .card:hover {
-      border-color: var(--border-strong);
-      transform: translateY(-1px);
-    }
+    .card:hover { border-color: var(--border-strong); transform: translateY(-1px); }
 
     .card-thumb {
-      height: 84px;
+      aspect-ratio: 16 / 10;
       position: relative;
-      display: flex;
-      align-items: flex-end;
-      padding: 8px 10px;
-      font-size: 11px;
-      color: rgba(255, 255, 255, 0.72);
+      overflow: hidden;
+      background: #141416;
       border-bottom: 1px solid var(--border-subtle);
+    }
+    .card-thumb img { width: 100%; height: 100%; object-fit: cover; display: block; }
+    .thumb-badge {
+      position: absolute;
+      left: 8px;
+      bottom: 8px;
+      font-size: 11px;
+      font-weight: 600;
+      padding: 2px 7px;
+      border-radius: 4px;
+      background: rgba(12, 12, 14, 0.78);
+      border: 1px solid rgba(255, 255, 255, 0.14);
+      color: rgba(255, 255, 255, 0.9);
     }
 
     .card-body { padding: 10px 12px; }
     .card-title { font-weight: 600; font-size: 13px; margin-bottom: 4px; }
     .card-meta { font-size: 11.5px; color: var(--text-secondary); display: flex; flex-wrap: wrap; gap: 6px; align-items: center; }
 
-    /* Callouts */
-    .callout {
-      border-radius: 10px;
-      padding: 16px 18px;
-      border: 1px solid var(--border-subtle);
-      background: var(--bg-surface);
-    }
-    .callout-crimson {
-      background: linear-gradient(135deg, rgba(185, 28, 28, 0.16), rgba(32, 32, 34, 0.9));
-      border-color: var(--crimson-border);
-    }
-    .callout-amber {
-      background: transparent;
-      border-color: var(--amber-border);
-    }
-    .callout-green {
-      background: var(--green-card);
-      border-color: var(--green-border);
-    }
+    .callout { border-radius: 10px; padding: 16px 18px; border: 1px solid var(--border-subtle); background: var(--bg-surface); }
+    .callout-crimson { background: linear-gradient(135deg, rgba(185, 28, 28, 0.16), rgba(32, 32, 34, 0.9)); border-color: var(--crimson-border); }
+    .callout-amber { background: transparent; border-color: var(--amber-border); }
+    .callout-green { background: var(--green-card); border-color: var(--green-border); }
 
-    /* Notion Tabs Block */
-    .notion-tabs-bar {
-      display: flex;
-      gap: 4px;
-      border-bottom: 1px solid var(--border-subtle);
-      margin-bottom: 14px;
-      overflow-x: auto;
-      white-space: nowrap;
-    }
-
-    .notion-tab-btn {
-      padding: 8px 12px;
-      font-size: 13px;
-      font-weight: 500;
-      color: var(--text-secondary);
-      border-bottom: 2px solid transparent;
-      transition: all 0.15s ease;
-    }
-
+    .notion-tabs-bar { display: flex; gap: 4px; border-bottom: 1px solid var(--border-subtle); margin-bottom: 14px; overflow-x: auto; white-space: nowrap; }
+    .notion-tab-btn { padding: 8px 12px; font-size: 13px; font-weight: 500; color: var(--text-secondary); border-bottom: 2px solid transparent; transition: all 0.15s ease; }
     .notion-tab-btn:hover { color: var(--text-primary); }
-    .notion-tab-btn.active {
-      color: #fff;
-      border-bottom-color: var(--crimson);
-    }
+    .notion-tab-btn.active { color: #fff; border-bottom-color: var(--crimson); }
 
-    /* Hero Split */
-    .hero-split {
-      display: grid;
-      grid-template-columns: 1.7fr 1fr;
-      gap: 16px;
-      align-items: stretch;
-    }
+    .hero-split { display: grid; grid-template-columns: 1.7fr 1fr; gap: 16px; align-items: stretch; }
+    .cta-row { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 14px; }
+    .btn-primary { background: var(--crimson); color: #fff; padding: 8px 14px; border-radius: 7px; font-weight: 600; font-size: 13px; display: inline-flex; align-items: center; gap: 6px; }
+    .btn-secondary { background: rgba(255, 255, 255, 0.06); border: 1px solid var(--border-strong); color: var(--text-primary); padding: 8px 14px; border-radius: 7px; font-weight: 500; font-size: 13px; }
 
-    .cta-row {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 10px;
-      margin-top: 14px;
-    }
-
-    .btn-primary {
-      background: var(--crimson);
-      color: #fff;
-      padding: 8px 14px;
-      border-radius: 7px;
-      font-weight: 600;
-      font-size: 13px;
-      display: inline-flex;
-      align-items: center;
-      gap: 6px;
-    }
-
-    .btn-secondary {
-      background: rgba(255, 255, 255, 0.06);
-      border: 1px solid var(--border-strong);
-      color: var(--text-primary);
-      padding: 8px 14px;
-      border-radius: 7px;
-      font-weight: 500;
-      font-size: 13px;
-    }
-
-    /* Bloodtiger split with right sigil */
-    .bt-split {
-      display: grid;
-      grid-template-columns: 7fr 1fr;
-      gap: 14px;
-      align-items: stretch;
-    }
-
+    .bt-split { display: grid; grid-template-columns: 7fr 1fr; gap: 14px; align-items: stretch; }
     .sigil-panel {
       background: #0b0b0c;
       border: 1px solid var(--border-subtle);
       border-radius: 10px;
       display: flex;
-      flex-direction: column;
       align-items: center;
       justify-content: center;
-      padding: 14px 8px;
-      min-height: 120px;
+      padding: 10px;
+      overflow: hidden;
     }
+    .sigil-panel img { width: 100%; max-width: 110px; height: auto; object-fit: contain; opacity: 0.92; border-radius: 6px; }
 
-    /* List items */
-    .list-row {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 8px;
-      padding: 7px 10px;
-      border-radius: 6px;
-      border-bottom: 1px solid rgba(255, 255, 255, 0.04);
-      font-size: 13px;
-    }
+    .list-row { display: flex; align-items: center; justify-content: space-between; gap: 8px; padding: 7px 10px; border-radius: 6px; border-bottom: 1px solid rgba(255, 255, 255, 0.04); font-size: 13px; }
     .list-row:hover { background: rgba(255, 255, 255, 0.04); }
 
-    /* Audit Specific */
-    .audit-4col {
-      display: grid;
-      grid-template-columns: repeat(4, minmax(0, 1fr));
-      gap: 12px;
-      align-items: start;
-    }
+    .audit-4col { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 12px; align-items: start; }
     .notion-frame.mobile .audit-4col { grid-template-columns: 1fr; }
 
     .deadspace-callout {
@@ -563,29 +345,9 @@
       text-align: center;
     }
 
-    /* Editorial Serif accents */
-    .editorial-h2 {
-      font-family: var(--serif);
-      font-size: 22px;
-      font-weight: 600;
-      letter-spacing: -0.01em;
-      margin: 0;
-    }
-
-    /* Dossier Terminal accents */
-    .dossier-panel {
-      background: #141416;
-      border: 1px solid rgba(255, 255, 255, 0.10);
-      border-radius: 6px;
-      padding: 14px 16px;
-    }
-    .mono-label {
-      font-family: var(--mono);
-      font-size: 11px;
-      letter-spacing: 0.08em;
-      text-transform: uppercase;
-      color: var(--amber);
-    }
+    .editorial-h2 { font-family: var(--serif); font-size: 22px; font-weight: 600; letter-spacing: -0.01em; margin: 0; }
+    .dossier-panel { background: #141416; border: 1px solid rgba(255, 255, 255, 0.10); border-radius: 6px; padding: 14px 16px; }
+    .mono-label { font-family: var(--mono); font-size: 11px; letter-spacing: 0.08em; text-transform: uppercase; color: var(--amber); }
 
     .footer-bar {
       margin-top: 28px;
@@ -617,6 +379,7 @@
       <button class="ctrl-pill on" id="btnDesktop">Desktop 1073px</button>
       <button class="ctrl-pill" id="btnMobile">Mobile 390px</button>
       <button class="ctrl-pill" id="btnBlueprint">Notion Blueprint</button>
+      <a class="ctrl-pill" href="story-portal.html">Standalone Story Portal ↗</a>
     </div>
   </header>
 
@@ -629,7 +392,7 @@
       <div class="notion-topbar">
         <div class="topbar-left">
           <div class="topbar-site-title">
-            <span class="emblem-mini"></span>
+            <img class="emblem-mini" src="assets/images/emblem.webp" alt="Emblem" />
             <span>Red Sun Rising Wiki</span>
           </div>
         </div>
@@ -646,51 +409,50 @@
 
   <script>
     const DATA = {
-      description: 'Red Sun Rising is a science-fantasy project built as a connected story world: an interstellar setting of empiric, covert programs, and ancient bloodlines where “Templar” magic-power and futuristic militaries collide. Centered on Part 1: Bloodtiger (BT), the first book of a planned 3-part series.',
       chapters: [
-        { title: 'Prologue - The Bore', pov: 'Ensemble', date: 'Sep 17, 30', year: '0030' },
-        { title: 'BT - Chapter 1', pov: 'Forza Ninetails', date: 'Feb 27, 41', year: '0041' },
-        { title: 'BT - Chapter 2', pov: 'Forza Ninetails', date: 'Feb 28, 41', year: '0041' },
-        { title: 'BT - Chapter 3', pov: 'Forza Ninetails', date: 'Feb 28, 41', year: '0041' },
-        { title: 'BT - Chapter 4', pov: 'Kiara Quall', date: 'Sep 10, 40', year: '0040' },
-        { title: 'BT - Chapter 5', pov: 'Kiara Quall', date: 'Sep 15, 40', year: '0040' },
-        { title: 'BT - Chapter 6', pov: 'Forza Ninetails', date: 'Feb 28, 41', year: '0041' },
-        { title: 'BT - Chapter 7', pov: 'Forza Ninetails', date: 'Feb 28, 41', year: '0041' },
-        { title: 'BT - Chapter 8', pov: 'Forza Ninetails', date: 'Jul 1, 31', year: '0031' },
-        { title: 'BT - Chapter 9', pov: 'Forza Ninetails', date: 'Mar 1, 41', year: '0041' },
-        { title: 'BT - Chapter 10', pov: 'Rio Narro', date: 'Apr 8, 12', year: '0012' },
-        { title: 'BT - Chapter 11', pov: 'Rio Narro', date: 'Oct 5, 32', year: '0032' },
-        { title: 'BT - Chapter 12', pov: 'Rio Narro', date: 'Sep 25, 40', year: '0040' },
-        { title: 'BT - Chapter 13', pov: 'Rio Narro', date: 'Sep 25, 40', year: '0040' },
-        { title: 'BT - Chapter 14', pov: 'Rio Narro', date: 'Sep 27, 40', year: '0040' },
-        { title: 'BT - Chapter 15', pov: 'Rio Narro', date: 'Sep 28, 40', year: '0040' }
+        { title: 'Prologue - The Bore', pov: 'Ensemble', date: 'Sep 17, 30', year: '0030', img: 'assets/images/bt-00.webp' },
+        { title: 'BT - Chapter 1', pov: 'Forza Ninetails', date: 'Feb 27, 41', year: '0041', img: 'assets/images/bt-01.webp' },
+        { title: 'BT - Chapter 2', pov: 'Forza Ninetails', date: 'Feb 28, 41', year: '0041', img: 'assets/images/bt-02.webp' },
+        { title: 'BT - Chapter 3', pov: 'Forza Ninetails', date: 'Feb 28, 41', year: '0041', img: 'assets/images/bt-03.webp' },
+        { title: 'BT - Chapter 4', pov: 'Kiara Quall', date: 'Sep 10, 40', year: '0040', img: 'assets/images/bt-04.webp' },
+        { title: 'BT - Chapter 5', pov: 'Kiara Quall', date: 'Sep 15, 40', year: '0040', img: 'assets/images/bt-05.webp' },
+        { title: 'BT - Chapter 6', pov: 'Forza Ninetails', date: 'Feb 28, 41', year: '0041', img: 'assets/images/bt-06.webp' },
+        { title: 'BT - Chapter 7', pov: 'Forza Ninetails', date: 'Feb 28, 41', year: '0041', img: 'assets/images/bt-07.webp' },
+        { title: 'BT - Chapter 8', pov: 'Forza Ninetails', date: 'Jul 1, 31', year: '0031', img: 'assets/images/bt-08.webp' },
+        { title: 'BT - Chapter 9', pov: 'Forza Ninetails', date: 'Mar 1, 41', year: '0041', img: 'assets/images/bt-09.webp' },
+        { title: 'BT - Chapter 10', pov: 'Rio Narro', date: 'Apr 8, 12', year: '0012', img: 'assets/images/bt-10.webp' },
+        { title: 'BT - Chapter 11', pov: 'Rio Narro', date: 'Oct 5, 32', year: '0032', img: 'assets/images/bt-11.webp' },
+        { title: 'BT - Chapter 12', pov: 'Rio Narro', date: 'Sep 25, 40', year: '0040', img: 'assets/images/bt-12.webp' },
+        { title: 'BT - Chapter 13', pov: 'Rio Narro', date: 'Sep 25, 40', year: '0040', img: 'assets/images/bt-13.webp' },
+        { title: 'BT - Chapter 14', pov: 'Rio Narro', date: 'Sep 27, 40', year: '0040', img: 'assets/images/bt-14.webp' },
+        { title: 'BT - Chapter 15', pov: 'Rio Narro', date: 'Sep 28, 40', year: '0040', img: 'assets/images/bt-15.webp' }
       ],
       somniantium: [
-        { title: 'Reverie I // RECALL I', tag: 'Memory Recall' },
-        { title: 'Reverie II // RECALL I', tag: 'Memory Recall' },
-        { title: 'Reverie III // RECALL I', tag: 'Memory Recall' },
-        { title: 'Reverie IV // RECALL I', tag: 'Memory Recall' },
-        { title: 'Reverie V', tag: 'Standard' },
-        { title: 'Reverie VI - Entaxis', tag: 'Taxis' },
-        { title: 'Reverie VII', tag: 'Standard' },
-        { title: 'Reverie VIII', tag: 'Standard' },
-        { title: 'Reverie IX - Parataxis', tag: 'Taxis' },
-        { title: 'Reverie X', tag: 'Standard' },
-        { title: 'Reverie XI', tag: 'Standard' },
-        { title: 'Reverie XII', tag: 'Standard' },
-        { title: 'Reverie XIII - Exotaxis', tag: 'Taxis' },
-        { title: 'Reverie XIV', tag: 'Standard' },
-        { title: 'Reverie XV - Positive Scototaxis', tag: 'Taxis' },
-        { title: 'Reverie XVI - Negative Scototaxis', tag: 'Taxis' },
-        { title: 'Reverie XVII', tag: 'Standard' },
-        { title: 'Reverie XVIII', tag: 'Standard' },
-        { title: 'Reverie XIX', tag: 'Standard' },
-        { title: 'Reverie XX - Palintaxis', tag: 'Taxis' }
+        { title: 'Reverie I // RECALL I', tag: 'Memory Recall', img: 'assets/images/cs-01.webp' },
+        { title: 'Reverie II // RECALL I', tag: 'Memory Recall', img: 'assets/images/cs-02.webp' },
+        { title: 'Reverie III // RECALL I', tag: 'Memory Recall', img: 'assets/images/cs-03.webp' },
+        { title: 'Reverie IV // RECALL I', tag: 'Memory Recall', img: 'assets/images/cs-04.webp' },
+        { title: 'Reverie V', tag: 'Standard', img: 'assets/images/cs-05.webp' },
+        { title: 'Reverie VI - Entaxis', tag: 'Taxis', img: 'assets/images/cs-06.webp' },
+        { title: 'Reverie VII', tag: 'Standard', img: 'assets/images/cs-07.webp' },
+        { title: 'Reverie VIII', tag: 'Standard', img: 'assets/images/cs-08.webp' },
+        { title: 'Reverie IX - Parataxis', tag: 'Taxis', img: 'assets/images/cs-09.webp' },
+        { title: 'Reverie X', tag: 'Standard', img: 'assets/images/cs-10.webp' },
+        { title: 'Reverie XI', tag: 'Standard', img: 'assets/images/cs-11.webp' },
+        { title: 'Reverie XII', tag: 'Standard', img: 'assets/images/cs-12.webp' },
+        { title: 'Reverie XIII - Exotaxis', tag: 'Taxis', img: 'assets/images/cs-13.webp' },
+        { title: 'Reverie XIV', tag: 'Standard', img: 'assets/images/cs-14.webp' },
+        { title: 'Reverie XV - Positive Scototaxis', tag: 'Taxis', img: 'assets/images/cs-15.webp' },
+        { title: 'Reverie XVI - Negative Scototaxis', tag: 'Taxis', img: 'assets/images/cs-16.webp' },
+        { title: 'Reverie XVII', tag: 'Standard', img: 'assets/images/cs-17.webp' },
+        { title: 'Reverie XVIII', tag: 'Standard', img: 'assets/images/cs-18.webp' },
+        { title: 'Reverie XIX', tag: 'Standard', img: 'assets/images/cs-19.webp' },
+        { title: 'Reverie XX - Palintaxis', tag: 'Taxis', img: 'assets/images/cs-20.webp' }
       ],
       lucentium: [
-        { title: 'Illumination III - The Bore', date: 'Sep 17, 30' },
-        { title: 'Illumination VIII - The Tower', date: 'Jul 1, 31' },
-        { title: 'Illumination IX - The Indigo', date: 'Canon' }
+        { title: 'Illumination III - The Bore', date: 'Sep 17, 30', img: 'assets/images/cl-01.webp' },
+        { title: 'Illumination VIII - The Tower', date: 'Jul 1, 31', img: 'assets/images/cl-02.webp' },
+        { title: 'Illumination IX - The Indigo', date: 'Canon', img: 'assets/images/cl-03.webp' }
       ],
       orgs: [
         { name: 'Systems Alliance', count: '±10 Trillion' },
@@ -746,11 +508,11 @@
       },
       portal: {
         title: '01 · Story-First Reader Portal',
-        text: 'Welcomes readers with a 2-column Hero + "Start with Bloodtiger" CTA, adds a 3-Part Series Roadmap widget, preserves your Bloodtiger callout + sigil, and moves Codices + Lore into Notion <tabs>.'
+        text: 'Uses your real chapter, reverie, illumination, emblem, and sigil artwork from Notion—paired with a 2-col Hero CTA, Series Roadmap, and <tabs> for Codices & Lore.'
       },
       editorial: {
         title: '02 · Editorial Lore Codex',
-        text: 'Treats the wiki like an illustrated sci-fi/fantasy anthology: wide serif headers, 2×2 Story & Atlas portals, an interactive in-universe year timeline (0012–0041), and a unified Weekly Dispatch.'
+        text: 'Treats the wiki like an illustrated sci-fi/fantasy anthology: wide serif headers, 2×2 Story & Atlas portals, an interactive year timeline (0012–0041), and Weekly Dispatch.'
       },
       dossier: {
         title: '03 · In-Universe Tactical Dossier',
@@ -785,36 +547,16 @@
       </svg>
     `;
 
-    const sigilSvg = `
-      <svg width="64" height="140" viewBox="0 0 64 140" fill="none" xmlns="http://www.w3.org/2000/svg">
-        <circle cx="32" cy="36" r="18" stroke="rgba(255,255,255,0.75)" stroke-width="1.5"/>
-        <path d="M32 10 L32 130 M16 54 L48 54 M20 82 L44 82 M24 108 L40 108" stroke="rgba(229,153,75,0.7)" stroke-width="1.4"/>
-        <polygon points="32,24 41,36 32,48 23,36" stroke="rgba(217,72,72,0.9)" stroke-width="1.5"/>
-      </svg>
-    `;
-
-    function cardThumbGradient(idx, accent = 'amber') {
-      const palettes = {
-        amber: ['rgba(180,60,30,0.45)', 'rgba(30,22,20,0.95)'],
-        lunar: ['rgba(90,70,150,0.38)', 'rgba(20,20,28,0.96)'],
-        solar: ['rgba(217,72,72,0.45)', 'rgba(38,20,16,0.96)']
-      };
-      const [c1, c2] = palettes[accent] || palettes.amber;
-      const pos = (idx * 23) % 80 + 10;
-      return `background: radial-gradient(circle at ${pos}% 30%, ${c1}, ${c2});`;
-    }
-
-    function bp(label) {
-      return `<div class="bp-tag">${label}</div>`;
-    }
+    function bp(label) { return `<div class="bp-tag">${label}</div>`; }
 
     function renderChapterCards(chapters, cols = 4) {
       return `
         <div class="grid-${cols}">
-          ${chapters.map((c, i) => `
+          ${chapters.map(c => `
             <div class="card">
-              <div class="card-thumb" style="${cardThumbGradient(i, 'amber')}">
-                <span>${c.year}</span>
+              <div class="card-thumb">
+                <img src="${c.img}" alt="${c.title}" loading="lazy" />
+                <span class="thumb-badge">${c.year}</span>
               </div>
               <div class="card-body">
                 <div class="card-title" style="color:var(--amber);">${c.title}</div>
@@ -834,7 +576,7 @@
         <div class="notion-cover">${coverSvg}</div>
         <div class="notion-content">
           <div class="page-header">
-            <div class="page-icon-lg">◉</div>
+            <img class="page-icon-lg" src="assets/images/emblem.webp" alt="Emblem" />
             <h1 class="page-h1">Red Sun Rising Wiki</h1>
           </div>
           <p style="color:#eb5757; font-size:14.5px; margin-bottom:18px;">
@@ -857,7 +599,7 @@
               <div style="color:var(--amber); font-weight:700; font-size:13px; margin-bottom:10px;">RED SUN RISING, PART 1 - BLOODTIGER</div>
               ${renderChapterCards(DATA.chapters.slice(0, 8), 4)}
             </div>
-            <div class="sigil-panel">${sigilSvg}</div>
+            <div class="sigil-panel"><img src="assets/images/sigil.webp" alt="Sigil" /></div>
           </div>
 
           <div class="bp-wrap">
@@ -866,9 +608,9 @@
               <div>
                 <div style="font-weight:600; margin-bottom:8px;">Codex Somniantium (20 stacked)</div>
                 <div style="display:flex; flex-direction:column; gap:8px;">
-                  ${DATA.somniantium.slice(0, 6).map((s, i) => `
+                  ${DATA.somniantium.slice(0, 6).map(s => `
                     <div class="card">
-                      <div class="card-thumb" style="height:54px; ${cardThumbGradient(i, 'lunar')}"></div>
+                      <div class="card-thumb"><img src="${s.img}" alt="${s.title}" loading="lazy" /></div>
                       <div class="card-body"><div class="card-title">${s.title}</div></div>
                     </div>
                   `).join('')}
@@ -881,7 +623,7 @@
                 <div class="deadspace-callout">Empty dark void (~2,700px) beneath Col 2 while Somniantium keeps scrolling</div>
               </div>
               <div>
-                <div style="font-weight:600; margin-bottom:8px;">Organizations & Events</div>
+                <div style="font-weight:600; margin-bottom:8px;">Organizations &amp; Events</div>
                 ${DATA.orgs.slice(0, 5).map(o => `<div class="list-row"><span>${o.name}</span></div>`).join('')}
                 <div class="deadspace-callout">Empty dark void (~2,700px) beneath Col 3</div>
               </div>
@@ -912,7 +654,7 @@
         <div class="notion-cover">${coverSvg}</div>
         <div class="notion-content">
           <div class="page-header">
-            <div class="page-icon-lg">◉</div>
+            <img class="page-icon-lg" src="assets/images/emblem.webp" alt="Emblem" />
             <h1 class="page-h1">Red Sun Rising Wiki</h1>
           </div>
 
@@ -936,7 +678,7 @@
                 <div>
                   <div style="font-size:12px; color:var(--text-muted); text-transform:uppercase; letter-spacing:0.06em; margin-bottom:8px;">Canon Legend</div>
                   <div style="display:flex; flex-direction:column; gap:6px; font-size:12.5px;">
-                    <div><span class="tag tag-canon">Canon</span> Main 3-part series & Codices</div>
+                    <div><span class="tag tag-canon">Canon</span> Main 3-part series &amp; Codices</div>
                     <div><span class="tag tag-adj">Adjacent</span> Alternate drafts (<em>Who Templar Hunt</em>)</div>
                     <div><span class="tag tag-amber">Memory / Taxis</span> Non-linear Codex dives</div>
                   </div>
@@ -956,14 +698,14 @@
                   <strong style="color:var(--amber);">Part 1 · Bloodtiger</strong>
                   <span class="tag tag-canon">Active · 16 Ch</span>
                 </div>
-                <div style="font-size:12px; color:var(--text-secondary); margin-top:4px;">Prologue + Ch. 1–15 · Forza, Kiara & Rio POVs</div>
+                <div style="font-size:12px; color:var(--text-secondary); margin-top:4px;">Prologue + Ch. 1–15 · Forza, Kiara &amp; Rio POVs</div>
               </div>
               <div class="callout" style="padding:12px 14px;">
                 <div style="display:flex; justify-content:space-between; align-items:center;">
                   <strong>Part 2 · “Sunset”</strong>
                   <span class="tag tag-amber">In Development</span>
                 </div>
-                <div style="font-size:12px; color:var(--text-secondary); margin-top:4px;">Continuation arc · Re:ON & Civet vessels</div>
+                <div style="font-size:12px; color:var(--text-secondary); margin-top:4px;">Continuation arc · Re:ON &amp; Civet vessels</div>
               </div>
               <div class="callout" style="padding:12px 14px;">
                 <div style="display:flex; justify-content:space-between; align-items:center;">
@@ -989,7 +731,7 @@
                 </div>
                 ${renderChapterCards(filteredChapters, 4)}
               </div>
-              <div class="sigil-panel">${sigilSvg}</div>
+              <div class="sigil-panel"><img src="assets/images/sigil.webp" alt="Red Sun Rising Sigil" /></div>
             </div>
           </div>
 
@@ -1001,19 +743,24 @@
             </div>
             ${state.codexTab === 'somniantium' ? `
               <div class="grid-4">
-                ${DATA.somniantium.slice(0, 8).map((s, i) => `
+                ${DATA.somniantium.map(s => `
                   <div class="card">
-                    <div class="card-thumb" style="${cardThumbGradient(i, 'lunar')}"><span>${s.tag}</span></div>
+                    <div class="card-thumb">
+                      <img src="${s.img}" alt="${s.title}" loading="lazy" />
+                      <span class="thumb-badge">${s.tag}</span>
+                    </div>
                     <div class="card-body"><div class="card-title">${s.title}</div></div>
                   </div>
                 `).join('')}
               </div>
-              <div style="margin-top:8px; font-size:12px; color:var(--text-secondary);">Showing 8 of 20 Reveries in compact 4-column grid (horizontal instead of 1-column stack).</div>
             ` : `
               <div class="grid-3">
-                ${DATA.lucentium.map((l, i) => `
+                ${DATA.lucentium.map(l => `
                   <div class="card">
-                    <div class="card-thumb" style="${cardThumbGradient(i, 'solar')}"><span>${l.date}</span></div>
+                    <div class="card-thumb">
+                      <img src="${l.img}" alt="${l.title}" loading="lazy" />
+                      <span class="thumb-badge">${l.date}</span>
+                    </div>
                     <div class="card-body"><div class="card-title">${l.title}</div></div>
                   </div>
                 `).join('')}
@@ -1076,7 +823,7 @@
         <div class="notion-cover tall">${coverSvg}</div>
         <div class="notion-content">
           <div class="page-header">
-            <div class="page-icon-lg">◉</div>
+            <img class="page-icon-lg" src="assets/images/emblem.webp" alt="Emblem" />
             <h1 class="page-h1" style="font-family:var(--serif); letter-spacing:-0.01em;">Red Sun Rising</h1>
             <p style="color:var(--text-secondary); margin:6px 0 0; max-width:680px; font-size:14.5px;">
               <em>Interstellar empires, covert bloodlines, and Templar powers colliding beneath a dying red star.</em>
@@ -1094,8 +841,8 @@
               </div>
               <div class="callout">
                 <div style="font-size:11px; text-transform:uppercase; letter-spacing:0.08em; color:var(--amber);">Companion Codices</div>
-                <h2 class="editorial-h2" style="margin-top:4px;">Somniantium 🌙 & Lucentium ☀️</h2>
-                <p style="font-size:13px; color:var(--text-secondary); margin:6px 0 12px;">20 Reveries (Memory Recall & Taxis) paired with 3 Illuminations expanding key world moments.</p>
+                <h2 class="editorial-h2" style="margin-top:4px;">Somniantium 🌙 &amp; Lucentium ☀️</h2>
+                <p style="font-size:13px; color:var(--text-secondary); margin:6px 0 12px;">20 Reveries (Memory Recall &amp; Taxis) paired with 3 Illuminations expanding key world moments.</p>
                 <span class="tag tag-muted">Browse 23 Codex Entries →</span>
               </div>
             </div>
@@ -1120,21 +867,21 @@
             ${bp('Notion: <tabs> Block · Illustrated Codices & Atlas')}
             <div class="grid-3">
               <div class="card">
-                <div class="card-thumb" style="height:105px; ${cardThumbGradient(2, 'lunar')}"><span>20 Reveries</span></div>
+                <div class="card-thumb"><img src="assets/images/cs-06.webp" alt="Codex Somniantium" loading="lazy" /><span class="thumb-badge">20 Reveries</span></div>
                 <div class="card-body">
                   <div class="card-title">🌙 Codex Somniantium</div>
                   <div class="card-meta">Memory Recall I–IV · Entaxis · Palintaxis</div>
                 </div>
               </div>
               <div class="card">
-                <div class="card-thumb" style="height:105px; ${cardThumbGradient(5, 'solar')}"><span>3 Illuminations</span></div>
+                <div class="card-thumb"><img src="assets/images/cl-02.webp" alt="Codex Lucentium" loading="lazy" /><span class="thumb-badge">3 Illuminations</span></div>
                 <div class="card-body">
                   <div class="card-title">☀️ Codex Lucentium</div>
                   <div class="card-meta">The Bore · The Tower · The Indigo</div>
                 </div>
               </div>
               <div class="card">
-                <div class="card-thumb" style="height:105px; ${cardThumbGradient(1, 'amber')}"><span>Interactive Map</span></div>
+                <div class="card-thumb"><img src="assets/images/cl-03.webp" alt="Red Sun Rising Atlas" loading="lazy" /><span class="thumb-badge">Interactive Map</span></div>
                 <div class="card-body">
                   <div class="card-title">🌌 Red Sun Rising Atlas</div>
                   <div class="card-meta">Jandakot · Red Ocean · Sun Jin Station</div>
@@ -1174,7 +921,7 @@
         <div class="notion-cover" style="height:125px;">${coverSvg}</div>
         <div class="notion-content">
           <div class="page-header">
-            <div class="page-icon-lg">◉</div>
+            <img class="page-icon-lg" src="assets/images/emblem.webp" alt="Emblem" />
             <div class="mono-label" style="margin-bottom:4px;">ARCHIVE // RED SUN RISING // VERIFIED WIKI</div>
             <h1 class="page-h1">Red Sun Rising — Tactical Archive</h1>
           </div>
@@ -1236,7 +983,7 @@
             <div class="dossier-panel">
               ${bp('Notion: Styled <table fit-page-width="true"> Faction Ledger')}
               <div class="mono-label">SECTOR 03 // POWER LEDGER</div>
-              <h3 class="section-title" style="font-size:14.5px; margin:2px 0 10px;">Organizations & Scale</h3>
+              <h3 class="section-title" style="font-size:14.5px; margin:2px 0 10px;">Organizations &amp; Scale</h3>
               <div>
                 ${DATA.orgs.map(o => `
                   <div class="list-row">
