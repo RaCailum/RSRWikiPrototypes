@@ -1,0 +1,263 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Codex Somniantium — Red Sun Rising Signal Archive</title>
+  <meta name="description" content="Codex Somniantium: A catalog of 20 dream-rhythmed fragments surfacing around the edges of Red Sun Rising." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;0,700;1,400;1,600&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <div class="cosmos-backdrop" aria-hidden="true">
+    <div class="nebula nebula-violet"></div>
+    <div class="nebula nebula-crimson"></div>
+    <div class="starfield"></div>
+    <div class="scanlines"></div>
+  </div>
+
+  <!-- Top Archival Telemetry Bar -->
+  <header class="topbar">
+    <div class="topbar-inner">
+      <div class="brand-cluster">
+        <span class="signal-pulse" aria-hidden="true"></span>
+        <span class="mono-label">RED SUN RISING <span class="sep">/</span> THE SIGNAL ARCHIVE</span>
+      </div>
+      <nav class="topbar-actions" aria-label="Archive controls">
+        <a class="btn-ghost" href="../index.html" title="Back to RSR Wiki Prototypes">
+          <span class="btn-icon" aria-hidden="true">←</span>
+          <span>Prototypes</span>
+        </a>
+        <button id="randomBtn" class="btn-ghost" type="button" title="Open a random Reverie">
+          <span class="btn-icon" aria-hidden="true">✦</span>
+          <span>Random Signal</span>
+        </button>
+        <button id="taxonomyToggleBtn" class="btn-ghost" type="button" aria-expanded="false" aria-controls="taxonomyDrawer">
+          <span class="btn-icon" aria-hidden="true">◈</span>
+          <span>Taxonomy</span>
+        </button>
+        <span class="mono-label hide-sm">CODEX · SOMNIANTIUM</span>
+      </nav>
+    </div>
+  </header>
+
+  <main class="page-shell">
+    <!-- Hero Banner -->
+    <section class="hero" aria-labelledby="codexTitle">
+      <div class="hero-content">
+        <p class="eyebrow">AN ARCHIVE OF REVERIES <span class="accent-star">✦</span></p>
+        <h1 id="codexTitle" class="hero-title">
+          Codex <span class="title-accent">Somniantium</span>
+        </h1>
+        <p class="hero-subtitle">
+          Fragments gathered in the order they were received — dream-rhythmed broadcasts surfacing around the edges of <em>Part 1: Bloodtiger</em>. Events recorded here are Canon.
+        </p>
+        <div class="hero-meta">
+          <span class="meta-item"><strong id="totalCount">20</strong> REVERIES</span>
+          <span class="meta-rule" aria-hidden="true"></span>
+          <span class="meta-item">SYMBOL / MEMORY / OMEN</span>
+          <span class="meta-rule" aria-hidden="true"></span>
+          <span class="meta-item canon-badge">CANON · SIDE STORY</span>
+        </div>
+      </div>
+
+      <div class="hero-emblem" aria-hidden="true">
+        <div class="eclipse-ring ring-outer"></div>
+        <div class="eclipse-ring ring-mid"></div>
+        <div class="eclipse-ring ring-inner"></div>
+        <div class="eclipse-core">
+          <svg viewBox="0 0 64 64" class="moon-glyph">
+            <path d="M40.5 11.2A21.5 21.5 0 1 0 52.8 43.8a18.2 18.2 0 0 1-23.9-23.9A21.3 21.3 0 0 0 40.5 11.2Z" />
+          </svg>
+        </div>
+      </div>
+    </section>
+
+    <!-- Collapsible Signal Taxonomy Guide -->
+    <section id="taxonomyDrawer" class="taxonomy-drawer" hidden>
+      <div class="taxonomy-grid">
+        <article class="tax-card tax-standard">
+          <div class="tax-head">
+            <span class="tax-pill">STANDARD · 10</span>
+            <span class="mono-dim">UNMODIFIED</span>
+          </div>
+          <h3>Fragment as Received</h3>
+          <p>Numbered entries preserved in the raw sequence they were broadcast—spanning runic warnings, fractured transmissions, and deep-myth dossiers.</p>
+        </article>
+        <article class="tax-card tax-recall">
+          <div class="tax-head">
+            <span class="tax-pill">// MEMORY RECALL // · 4</span>
+            <span class="mono-dim">DUAL-LAYER</span>
+          </div>
+          <h3>Recovered Signal Layers</h3>
+          <p>Standard fragments (I–IV) that later surfaced additional decoded verse, corrupted echoes, and recovered visual records layered beneath the original broadcast.</p>
+        </article>
+        <article class="tax-card tax-taxis">
+          <div class="tax-head">
+            <span class="tax-pill">TAXIS · 6</span>
+            <span class="mono-dim">ORDERED / CINEMATIC</span>
+          </div>
+          <h3>Directed Character &amp; Turning Points</h3>
+          <p>Built on <em>-taxis</em> (arrangement, movement toward or away). Cinematic scenes anchoring pivotal hosts, refusals, and cosmic ruptures.</p>
+        </article>
+      </div>
+    </section>
+
+    <!-- Controls Toolbar -->
+    <section class="collection-controls" aria-label="Filter and search reveries">
+      <div class="controls-top">
+        <div>
+          <p class="eyebrow">THE COLLECTION</p>
+          <h2 class="section-heading">Explore the reveries</h2>
+        </div>
+
+        <div class="search-and-view">
+          <label class="search-box" for="searchInput">
+            <svg class="search-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" aria-hidden="true">
+              <circle cx="11" cy="11" r="7"></circle>
+              <path d="m20 20-3.5-3.5"></path>
+            </svg>
+            <input id="searchInput" type="search" placeholder="Search titles, prose, runes..." autocomplete="off" />
+            <button id="clearSearchBtn" class="clear-search" type="button" aria-label="Clear search" hidden>✕</button>
+          </label>
+
+          <div class="view-switch" role="group" aria-label="Display mode">
+            <button id="viewGridBtn" class="view-btn is-active" type="button" title="Archive Grid View" aria-pressed="true">
+              <svg viewBox="0 0 20 20" fill="currentColor" aria-hidden="true">
+                <rect x="2" y="2" width="7" height="7" rx="1.5"></rect>
+                <rect x="11" y="2" width="7" height="7" rx="1.5"></rect>
+                <rect x="2" y="11" width="7" height="7" rx="1.5"></rect>
+                <rect x="11" y="11" width="7" height="7" rx="1.5"></rect>
+              </svg>
+              <span>Grid</span>
+            </button>
+            <button id="viewTimelineBtn" class="view-btn" type="button" title="Signal Sequence View" aria-pressed="false">
+              <svg viewBox="0 0 20 20" fill="currentColor" aria-hidden="true">
+                <rect x="2" y="3" width="16" height="2.5" rx="1"></rect>
+                <rect x="2" y="8.75" width="16" height="2.5" rx="1"></rect>
+                <rect x="2" y="14.5" width="16" height="2.5" rx="1"></rect>
+              </svg>
+              <span>Sequence</span>
+            </button>
+          </div>
+        </div>
+      </div>
+
+      <div class="filter-row">
+        <div class="category-tabs" role="tablist" aria-label="Filter by Reverie classification">
+          <button class="filter-tab is-active" data-filter="all" role="tab" aria-selected="true">
+            All <span class="tab-count">20</span>
+          </button>
+          <button class="filter-tab" data-filter="Standard" role="tab" aria-selected="false">
+            Standard <span class="tab-count">10</span>
+          </button>
+          <button class="filter-tab" data-filter="MEMORY RECALL" role="tab" aria-selected="false">
+            Memory Recall <span class="tab-count">4</span>
+          </button>
+          <button class="filter-tab" data-filter="Taxis" role="tab" aria-selected="false">
+            TAXIS <span class="tab-count">6</span>
+          </button>
+        </div>
+
+        <div class="signal-chips" aria-label="Signal attributes">
+          <button class="chip-btn" data-trait="audio" type="button" aria-pressed="false">♪ Has Audio / Suno</button>
+          <button class="chip-btn" data-trait="anomaly" type="button" aria-pressed="false">⚠ Anomalous / Runic</button>
+          <button class="chip-btn" data-trait="character" type="button" aria-pressed="false">◈ Tagged Character</button>
+        </div>
+      </div>
+
+      <div class="results-status" aria-live="polite">
+        <span id="resultsCountText">Showing 20 of 20 fragments</span>
+      </div>
+    </section>
+
+    <!-- Archive Container (Grid or Sequence View) -->
+    <section id="archiveContainer" class="archive-grid" aria-label="Reveries Archive"></section>
+
+    <section id="emptyState" class="empty-state" hidden>
+      <p class="mono-label">SIGNAL NOT FOUND</p>
+      <h3>No fragments match this frequency.</h3>
+      <p>Try clearing your search query or switching signal filters.</p>
+      <button id="resetFiltersBtn" class="btn-primary" type="button">Reset Archive Filters</button>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="footer-inner">
+      <span>CODEX SOMNIANTIUM · RED SUN RISING WIKI</span>
+      <div class="footer-links">
+        <a href="https://app.notion.com/p/373a3313743280dd98adc5bc6fbd7f60" target="_blank" rel="noopener noreferrer">Open Source Page in Notion ↗</a>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Immersive Fragment Reader Modal -->
+  <div id="readerBackdrop" class="reader-backdrop" hidden>
+    <div id="readerDialog" class="reader-dialog" role="dialog" aria-modal="true" aria-labelledby="readerTitle">
+      <div class="reader-topbar">
+        <div class="reader-breadcrumb">
+          <span id="readerIndexBadge" class="mono-label">SIGNAL 01 / 20</span>
+          <span id="readerCategoryBadge" class="badge">MEMORY RECALL</span>
+          <span id="readerAnomalyBadge" class="badge badge-anomaly" hidden></span>
+        </div>
+        <div class="reader-tools">
+          <div class="font-size-group" role="group" aria-label="Reading text size">
+            <button class="size-btn" data-size="sm" type="button" title="Compact text">A-</button>
+            <button class="size-btn is-active" data-size="md" type="button" title="Standard text">A</button>
+            <button class="size-btn" data-size="lg" type="button" title="Large text">A+</button>
+          </div>
+          <button id="copyLinkBtn" class="icon-btn" type="button" title="Copy direct link to this Reverie">
+            <span id="copyLinkLabel">Share</span>
+          </button>
+          <a id="notionLinkBtn" class="icon-btn" href="#" target="_blank" rel="noopener noreferrer" title="Open original page in Notion">
+            Notion ↗
+          </a>
+          <button id="closeReaderBtn" class="icon-btn icon-close" type="button" aria-label="Close reader (Esc)">✕</button>
+        </div>
+      </div>
+
+      <div class="reader-scroll" id="readerScroll">
+        <header class="reader-hero">
+          <img id="readerHeroImg" class="reader-hero-bg" src="" alt="" />
+          <div class="reader-hero-scrim"></div>
+          <div class="reader-hero-content">
+            <p id="readerEyebrow" class="eyebrow"></p>
+            <h2 id="readerTitle" class="reader-title"></h2>
+            <p id="readerSubtitle" class="reader-subtitle"></p>
+            <div id="readerMetaRow" class="reader-meta-row"></div>
+          </div>
+        </header>
+
+        <!-- Interactive Mode Controls (Contextual: Runes, Clean-Read, Recall Tabs, Audio) -->
+        <div id="readerActionBar" class="reader-action-bar" hidden></div>
+
+        <!-- Body -->
+        <article id="readerBody" class="reader-body size-md"></article>
+      </div>
+
+      <footer class="reader-footer">
+        <button id="prevReverieBtn" class="nav-btn" type="button">
+          <span class="nav-arrow">←</span>
+          <span class="nav-text">
+            <small>Previous</small>
+            <strong id="prevReverieLabel">—</strong>
+          </span>
+        </button>
+        <span class="mono-dim hide-sm">USE ← / → KEYS · ESC TO CLOSE</span>
+        <button id="nextReverieBtn" class="nav-btn nav-btn-next" type="button">
+          <span class="nav-text">
+            <small>Next</small>
+            <strong id="nextReverieLabel">—</strong>
+          </span>
+          <span class="nav-arrow">→</span>
+        </button>
+      </footer>
+    </div>
+  </div>
+
+  <script src="data/reveries.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>

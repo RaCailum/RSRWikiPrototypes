@@ -16,6 +16,7 @@ An audit of the live homepage identified four high-impact opportunities to make 
 ## Repository Structure
 
 - `story-portal.html` — **Standalone Story-First Reader Portal** (with live clickable links to your Red Sun Rising Notion pages).
+- `codex-somniantium/` — **Codex Somniantium Signal Archive Browser**: Standalone interactive reader for all 20 Reveries with category filters, full-text search, Elder Futhark deciphering, Memory Recall layer switching, De-Glitch mode, and local artwork.
 - `index.html` — **Interactive Prototype Studio**: Compare the *Current Layout* side-by-side with 3 redesign concepts across Desktop (`1073px`) and Mobile (`390px`) viewports, plus a **Notion Blueprint** toggle that maps every section to real Notion blocks.
 - `data/wiki-snapshot.json` — Real content snapshot exported from the Red Sun Rising Notion databases (`Story List`, `Chapter List`, `Characters`, `Organizations`, `Locations`, `Events`, `Things`, `Species`, `Weekly Updates`).
 - `notion/homepage-blueprint.md` — Notes and Notion-flavored Markdown building blocks (`<tabs>`, `<columns>`, `<callout>`, `<toggle heading>`, HTML `<embed>` widgets) for translating the chosen prototype back into Notion.
