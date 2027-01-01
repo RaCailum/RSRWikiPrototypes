@@ -1,0 +1,705 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Red Sun Rising Wiki — Story Portal Prototype</title>
+  <style>
+    :root {
+      --bg-notion: #191919;
+      --bg-surface: #202022;
+      --bg-surface-2: #262629;
+      --border-subtle: rgba(255, 255, 255, 0.08);
+      --border-strong: rgba(255, 255, 255, 0.16);
+      --text-primary: rgba(255, 255, 255, 0.90);
+      --text-secondary: rgba(255, 255, 255, 0.62);
+      --text-muted: rgba(255, 255, 255, 0.42);
+      --crimson: #d94848;
+      --crimson-soft: rgba(217, 72, 72, 0.14);
+      --crimson-border: rgba(217, 72, 72, 0.34);
+      --amber: #e5994b;
+      --amber-soft: rgba(229, 153, 75, 0.12);
+      --amber-border: rgba(229, 153, 75, 0.36);
+      --gold: #f0c264;
+      --sans: ui-sans-serif, -apple-system, BlinkMacSystemFont, "Segoe UI Variable Display", "Segoe UI", Helvetica, Arial, sans-serif;
+    }
+
+    * { box-sizing: border-box; }
+    html, body {
+      margin: 0;
+      padding: 0;
+      background: var(--bg-notion);
+      color: var(--text-primary);
+      font-family: var(--sans);
+      font-size: 14px;
+      line-height: 1.5;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    a { color: inherit; text-decoration: none; }
+    button { font: inherit; color: inherit; background: none; border: none; cursor: pointer; }
+
+    /* Top Sticky Notion-style Header */
+    .notion-topbar {
+      position: sticky;
+      top: 0;
+      z-index: 40;
+      height: 44px;
+      padding: 0 20px;
+      border-bottom: 1px solid var(--border-subtle);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      font-size: 13px;
+      background: rgba(25, 25, 25, 0.94);
+      backdrop-filter: blur(10px);
+    }
+
+    .topbar-left, .topbar-right {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+      min-width: 0;
+    }
+
+    .topbar-site-title {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      font-weight: 600;
+      white-space: nowrap;
+    }
+
+    .emblem-mini {
+      width: 18px;
+      height: 18px;
+      border-radius: 50%;
+      background: radial-gradient(circle at 40% 35%, #ef4444, #450a0a);
+      border: 1px solid rgba(255, 160, 120, 0.45);
+      flex-shrink: 0;
+    }
+
+    .topbar-link {
+      color: var(--text-secondary);
+      font-size: 12.5px;
+      white-space: nowrap;
+      transition: color 0.15s ease;
+    }
+    .topbar-link:hover { color: var(--text-primary); }
+
+    /* Cover Banner */
+    .notion-cover {
+      height: 200px;
+      position: relative;
+      overflow: hidden;
+      background:
+        radial-gradient(circle at 74% 38%, rgba(229, 95, 55, 0.44), transparent 36%),
+        radial-gradient(circle at 26% 62%, rgba(168, 28, 28, 0.36), transparent 45%),
+        linear-gradient(125deg, #120b0d 0%, #241013 48%, #151218 100%);
+      border-bottom: 1px solid var(--border-subtle);
+    }
+
+    .cover-art-svg {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      opacity: 0.78;
+    }
+
+    .notion-content {
+      max-width: 1073px;
+      margin: 0 auto;
+      padding: 0 36px 56px;
+    }
+
+    .page-header {
+      margin-top: -30px;
+      position: relative;
+      z-index: 2;
+      margin-bottom: 20px;
+    }
+
+    .page-icon-lg {
+      width: 60px;
+      height: 60px;
+      border-radius: 50%;
+      background: radial-gradient(circle at 38% 35%, #ef4444 0%, #7f1d1d 55%, #1c0a0a 100%);
+      border: 3px solid var(--bg-notion);
+      box-shadow: 0 8px 24px rgba(0, 0, 0, 0.55);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 22px;
+      margin-bottom: 10px;
+    }
+
+    .page-h1 {
+      font-size: 36px;
+      font-weight: 700;
+      letter-spacing: -0.02em;
+      margin: 0;
+      line-height: 1.15;
+    }
+
+    /* Grids & Primitives */
+    .grid-2 { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 14px; }
+    .grid-3 { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 12px; }
+    .grid-4 { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 12px; }
+
+    .hero-split {
+      display: grid;
+      grid-template-columns: 1.7fr 1fr;
+      gap: 16px;
+      align-items: stretch;
+      margin-bottom: 20px;
+    }
+
+    .bt-split {
+      display: grid;
+      grid-template-columns: 7fr 1fr;
+      gap: 14px;
+      align-items: stretch;
+      margin-bottom: 26px;
+    }
+
+    .callout {
+      border-radius: 10px;
+      padding: 16px 18px;
+      border: 1px solid var(--border-subtle);
+      background: var(--bg-surface);
+    }
+
+    .callout-crimson {
+      background: linear-gradient(135deg, rgba(185, 28, 28, 0.17), rgba(32, 32, 34, 0.92));
+      border-color: var(--crimson-border);
+    }
+
+    .callout-amber {
+      background: transparent;
+      border-color: var(--amber-border);
+    }
+
+    .sigil-panel {
+      background: #0b0b0c;
+      border: 1px solid var(--border-subtle);
+      border-radius: 10px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 14px 8px;
+    }
+
+    .pill-row { display: flex; flex-wrap: wrap; gap: 6px; }
+
+    .tag {
+      display: inline-flex;
+      align-items: center;
+      font-size: 11px;
+      padding: 2px 7px;
+      border-radius: 4px;
+      font-weight: 500;
+    }
+    .tag-canon { background: rgba(74, 222, 128, 0.14); color: #86efac; }
+    .tag-adj { background: rgba(192, 132, 252, 0.14); color: #d8b4fe; }
+    .tag-amber { background: var(--amber-soft); color: var(--gold); }
+    .tag-crimson { background: var(--crimson-soft); color: #fca5a5; }
+    .tag-muted { background: rgba(255, 255, 255, 0.07); color: var(--text-secondary); }
+
+    .cta-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin-top: 14px;
+    }
+
+    .btn-primary {
+      background: var(--crimson);
+      color: #fff;
+      padding: 8px 14px;
+      border-radius: 7px;
+      font-weight: 600;
+      font-size: 13px;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      transition: filter 0.15s ease;
+    }
+    .btn-primary:hover { filter: brightness(1.1); }
+
+    .btn-secondary {
+      background: rgba(255, 255, 255, 0.06);
+      border: 1px solid var(--border-strong);
+      color: var(--text-primary);
+      padding: 8px 14px;
+      border-radius: 7px;
+      font-weight: 500;
+      font-size: 13px;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      transition: background 0.15s ease;
+    }
+    .btn-secondary:hover { background: rgba(255, 255, 255, 0.1); }
+
+    .section-head {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      margin-bottom: 12px;
+    }
+
+    .section-title {
+      font-size: 16px;
+      font-weight: 600;
+      margin: 0;
+    }
+
+    .filter-pill {
+      font-size: 12px;
+      padding: 4px 10px;
+      border-radius: 999px;
+      background: var(--bg-surface-2);
+      border: 1px solid var(--border-subtle);
+      color: var(--text-secondary);
+      transition: all 0.15s ease;
+    }
+    .filter-pill:hover { color: var(--text-primary); border-color: var(--border-strong); }
+    .filter-pill.active {
+      background: var(--amber-soft);
+      border-color: var(--amber-border);
+      color: var(--gold);
+    }
+
+    .card {
+      display: block;
+      background: var(--bg-surface);
+      border: 1px solid var(--border-subtle);
+      border-radius: 8px;
+      overflow: hidden;
+      transition: border-color 0.15s ease, transform 0.15s ease;
+    }
+    .card:hover { border-color: var(--border-strong); transform: translateY(-1px); }
+
+    .card-thumb {
+      height: 84px;
+      display: flex;
+      align-items: flex-end;
+      padding: 8px 10px;
+      font-size: 11px;
+      color: rgba(255, 255, 255, 0.72);
+      border-bottom: 1px solid var(--border-subtle);
+    }
+    .card-body { padding: 10px 12px; }
+    .card-title { font-weight: 600; font-size: 13px; margin-bottom: 4px; }
+    .card-meta { font-size: 11.5px; color: var(--text-secondary); display: flex; flex-wrap: wrap; gap: 6px; align-items: center; }
+
+    .notion-tabs-bar {
+      display: flex;
+      gap: 4px;
+      border-bottom: 1px solid var(--border-subtle);
+      margin-bottom: 14px;
+      overflow-x: auto;
+      white-space: nowrap;
+    }
+
+    .notion-tab-btn {
+      padding: 8px 12px;
+      font-size: 13px;
+      font-weight: 500;
+      color: var(--text-secondary);
+      border-bottom: 2px solid transparent;
+      transition: all 0.15s ease;
+    }
+    .notion-tab-btn:hover { color: var(--text-primary); }
+    .notion-tab-btn.active { color: #fff; border-bottom-color: var(--crimson); }
+
+    .list-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      padding: 9px 12px;
+    }
+
+    .footer-bar {
+      margin-top: 30px;
+      padding-top: 16px;
+      border-top: 1px solid var(--border-subtle);
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 10px;
+      color: var(--text-secondary);
+      font-size: 12.5px;
+    }
+    .footer-links { display: flex; gap: 14px; flex-wrap: wrap; }
+    .footer-links a:hover { color: var(--text-primary); text-decoration: underline; }
+
+    @media (max-width: 780px) {
+      .notion-content { padding: 0 18px 36px; }
+      .page-h1 { font-size: 26px; }
+      .hero-split, .bt-split, .grid-2, .grid-3, .grid-4 { grid-template-columns: 1fr; }
+      .hide-mobile { display: none; }
+    }
+  </style>
+</head>
+<body>
+  <header class="notion-topbar">
+    <div class="topbar-left">
+      <a class="topbar-site-title" href="https://redsunrising.notion.site/?v=367a33137432806d98a0000c3c5623eb" target="_blank" rel="noreferrer">
+        <span class="emblem-mini"></span>
+        <span>Red Sun Rising Wiki</span>
+      </a>
+    </div>
+    <nav class="topbar-right">
+      <a class="topbar-link hide-mobile" href="https://redsunrising.notion.site/369a33137432808b806cf9ae105f2f1a" target="_blank" rel="noreferrer">🟩 RSR - Bloodtiger</a>
+      <a class="topbar-link hide-mobile" href="https://redsunrising.notion.site/373a3313743280dd98adc5bc6fbd7f60" target="_blank" rel="noreferrer">Codex Somniantium 🌙</a>
+      <a class="topbar-link" href="index.html">← All Prototypes</a>
+    </nav>
+  </header>
+
+  <div class="notion-cover">
+    <svg class="cover-art-svg" viewBox="0 0 1200 320" preserveAspectRatio="xMidYMid slice" xmlns="http://www.w3.org/2000/svg">
+      <defs>
+        <radialGradient id="redSunGrad" cx="72%" cy="42%" r="32%">
+          <stop offset="0%" stop-color="#ff8a4c" stop-opacity="0.95"/>
+          <stop offset="45%" stop-color="#dc2626" stop-opacity="0.6"/>
+          <stop offset="100%" stop-color="#191919" stop-opacity="0"/>
+        </radialGradient>
+      </defs>
+      <rect width="1200" height="320" fill="url(#redSunGrad)"/>
+      <circle cx="864" cy="134" r="76" fill="none" stroke="rgba(255,190,140,0.28)" stroke-width="1.5"/>
+      <circle cx="864" cy="134" r="118" fill="none" stroke="rgba(220,38,38,0.22)" stroke-width="1" stroke-dasharray="6 8"/>
+      <path d="M0 265 Q 280 210 560 255 T 1200 230 L 1200 320 L 0 320 Z" fill="rgba(12,10,12,0.75)"/>
+    </svg>
+  </div>
+
+  <main class="notion-content">
+    <div class="page-header">
+      <div class="page-icon-lg">◉</div>
+      <h1 class="page-h1">Red Sun Rising Wiki</h1>
+    </div>
+
+    <section class="hero-split">
+      <div class="callout callout-crimson">
+        <div class="pill-row" style="margin-bottom:10px;">
+          <span class="tag tag-crimson">Science-Fantasy Universe</span>
+          <span class="tag tag-canon">Canon Hub</span>
+        </div>
+        <p style="margin:0; font-size:14.5px;">
+          An interstellar setting of empiric covert programs and ancient bloodlines where <strong>Templar</strong> magic-power and futuristic militaries collide.
+        </p>
+        <div class="cta-row">
+          <a class="btn-primary" href="https://redsunrising.notion.site/3dba3313743280b4929fcead6aee2d98" target="_blank" rel="noreferrer">▶ Start Reading: Bloodtiger (Prologue)</a>
+          <a class="btn-secondary" href="https://redsunrising.notion.site/a67a331374328399926501ca70e51b8c" target="_blank" rel="noreferrer">🌌 Explore the Atlas (WIP)</a>
+        </div>
+      </div>
+
+      <div class="callout" style="display:flex; flex-direction:column; justify-content:space-between;">
+        <div>
+          <div style="font-size:11.5px; color:var(--text-muted); text-transform:uppercase; letter-spacing:0.06em; margin-bottom:8px;">Canon Legend</div>
+          <div style="display:flex; flex-direction:column; gap:6px; font-size:12.5px;">
+            <div><span class="tag tag-canon">Canon</span> Main 3-part series &amp; Codices</div>
+            <div><span class="tag tag-adj">Adjacent</span> Alternate drafts (<em>Who Templar Hunt</em>)</div>
+            <div><span class="tag tag-amber">Memory / Taxis</span> Non-linear Codex dives</div>
+          </div>
+        </div>
+        <div style="font-size:12px; color:var(--text-secondary); margin-top:10px; border-top:1px solid var(--border-subtle); padding-top:8px;">
+          16 Main Chapters · 23 Codex Entries · 80+ Lore Pages
+        </div>
+      </div>
+    </section>
+
+    <section class="grid-3" style="margin-bottom:22px;">
+      <a class="callout" style="border-color:var(--amber-border); padding:12px 14px;" href="https://redsunrising.notion.site/369a33137432808b806cf9ae105f2f1a" target="_blank" rel="noreferrer">
+        <div style="display:flex; justify-content:space-between; align-items:center;">
+          <strong style="color:var(--amber);">Part 1 · Bloodtiger</strong>
+          <span class="tag tag-canon">Active · 16 Ch</span>
+        </div>
+        <div style="font-size:12px; color:var(--text-secondary); margin-top:4px;">Prologue + Ch. 1–15 · Forza, Kiara &amp; Rio POVs</div>
+      </a>
+      <a class="callout" style="padding:12px 14px;" href="https://redsunrising.notion.site/396a3313743280a092eefbb73421f69f" target="_blank" rel="noreferrer">
+        <div style="display:flex; justify-content:space-between; align-items:center;">
+          <strong>Part 2 · “Sunset”</strong>
+          <span class="tag tag-amber">In Development</span>
+        </div>
+        <div style="font-size:12px; color:var(--text-secondary); margin-top:4px;">Continuation arc · Re:ON &amp; Civet vessels</div>
+      </a>
+      <a class="callout" style="padding:12px 14px;" href="https://redsunrising.notion.site/396a3313743280bab822d6a097d2a349" target="_blank" rel="noreferrer">
+        <div style="display:flex; justify-content:space-between; align-items:center;">
+          <strong>Part 3 · “Mitternacht”</strong>
+          <span class="tag tag-muted">Planned</span>
+        </div>
+        <div style="font-size:12px; color:var(--text-secondary); margin-top:4px;">Series finale arc · Tie-ins queued</div>
+      </a>
+    </section>
+
+    <section class="bt-split">
+      <div class="callout callout-amber">
+        <div class="section-head">
+          <h2 class="section-title" style="color:var(--amber);">RED SUN RISING, PART 1 — BLOODTIGER</h2>
+          <div class="pill-row" id="povPills"></div>
+        </div>
+        <div class="grid-4" id="chapterGrid"></div>
+      </div>
+      <div class="sigil-panel">
+        <svg width="64" height="140" viewBox="0 0 64 140" fill="none" xmlns="http://www.w3.org/2000/svg">
+          <circle cx="32" cy="36" r="18" stroke="rgba(255,255,255,0.75)" stroke-width="1.5"/>
+          <path d="M32 10 L32 130 M16 54 L48 54 M20 82 L44 82 M24 108 L40 108" stroke="rgba(229,153,75,0.7)" stroke-width="1.4"/>
+          <polygon points="32,24 41,36 32,48 23,36" stroke="rgba(217,72,72,0.9)" stroke-width="1.5"/>
+        </svg>
+      </div>
+    </section>
+
+    <section style="margin-bottom:26px;">
+      <div class="notion-tabs-bar" id="codexTabs"></div>
+      <div id="codexContent"></div>
+    </section>
+
+    <section style="margin-bottom:26px;">
+      <div class="notion-tabs-bar" id="loreTabs"></div>
+      <div id="loreContent"></div>
+    </section>
+
+    <section class="grid-2">
+      <a class="callout" href="https://redsunrising.notion.site/5c2a331374328200824681d7cf6443be" target="_blank" rel="noreferrer">
+        <div class="section-head" style="margin-bottom:6px;">
+          <strong style="font-size:13.5px;">✍️ Latest Weekly Dispatch</strong>
+          <span class="tag tag-crimson">Dec 27, 2026</span>
+        </div>
+        <p style="margin:0 0 6px; font-size:13px;">Correction: The reported Shina, Ukatan, and Danjian lore expansions were not supported by the changes reviewed for the week.</p>
+        <p style="margin:0; font-size:12px; color:var(--text-secondary);">Dec 20: Major canon &amp; continuity revisions landed across BT Chapters 6–15 (Forza’s Bloodtiger arc, Rio’s recruitment, Akima’s motives).</p>
+      </a>
+      <a class="callout" style="display:flex; flex-direction:column; justify-content:space-between;" href="https://redsunrising.notion.site/a67a331374328399926501ca70e51b8c" target="_blank" rel="noreferrer">
+        <div>
+          <strong style="font-size:13.5px;">🌌 Red Sun Rising Atlas (WIP)</strong>
+          <p style="margin:6px 0 0; font-size:12.5px; color:var(--text-secondary);">Interactive Notion Custom Block mapping Jandakot, Red Sun, Sun Jin Station, and the Indigo.</p>
+        </div>
+        <div style="margin-top:10px;"><span class="tag tag-amber">Open Interactive Atlas →</span></div>
+      </a>
+    </section>
+
+    <footer class="footer-bar">
+      <span>Red Sun Rising Wiki · Story Portal Prototype</span>
+      <div class="footer-links">
+        <a href="https://redsunrising.notion.site/369a33137432802f81ffdbfb1555d937" target="_blank" rel="noreferrer">📕 Story List</a>
+        <a href="https://redsunrising.notion.site/367a3313743280aba385e9b8f3f2ea22" target="_blank" rel="noreferrer">📑 Chapter List</a>
+        <a href="https://redsunrising.notion.site/368a33137432800cb59fe20627f47768" target="_blank" rel="noreferrer">📄 Special Pages</a>
+      </div>
+    </footer>
+  </main>
+
+  <script>
+    const CHAPTERS = [
+      { title: 'Prologue - The Bore', pov: 'Ensemble', date: 'Sep 17, 30', year: '0030', id: '3dba3313743280b4929fcead6aee2d98' },
+      { title: 'BT - Chapter 1', pov: 'Forza Ninetails', date: 'Feb 27, 41', year: '0041', id: '368a33137432808694c8d93734960a7f' },
+      { title: 'BT - Chapter 2', pov: 'Forza Ninetails', date: 'Feb 28, 41', year: '0041', id: '368a331374328073a6baf89757cccdf4' },
+      { title: 'BT - Chapter 3', pov: 'Forza Ninetails', date: 'Feb 28, 41', year: '0041', id: '368a3313743280c4a114e9a73d42902a' },
+      { title: 'BT - Chapter 4', pov: 'Kiara Quall', date: 'Sep 10, 40', year: '0040', id: '368a3313743280b3a76dc27ef0b2d3c6' },
+      { title: 'BT - Chapter 5', pov: 'Kiara Quall', date: 'Sep 15, 40', year: '0040', id: '368a33137432800dbeabc0e978394dec' },
+      { title: 'BT - Chapter 6', pov: 'Forza Ninetails', date: 'Feb 28, 41', year: '0041', id: '36ba3313743280259795ef00d09b1ff0' },
+      { title: 'BT - Chapter 7', pov: 'Forza Ninetails', date: 'Feb 28, 41', year: '0041', id: '372a331374328084a9c3ee4e191288fe' },
+      { title: 'BT - Chapter 8', pov: 'Forza Ninetails', date: 'Jul 1, 31', year: '0031', id: '373a3313743280648563d8216d7039eb' },
+      { title: 'BT - Chapter 9', pov: 'Forza Ninetails', date: 'Mar 1, 41', year: '0041', id: '378a3313743280cf8bd2d8e0074051bc' },
+      { title: 'BT - Chapter 10', pov: 'Rio Narro', date: 'Apr 8, 12', year: '0012', id: '382a331374328006be88db4777d4b2c5' },
+      { title: 'BT - Chapter 11', pov: 'Rio Narro', date: 'Oct 5, 32', year: '0032', id: '388a33137432801887cbdab74e57fd58' },
+      { title: 'BT - Chapter 12', pov: 'Rio Narro', date: 'Sep 25, 40', year: '0040', id: '38ea3313743280a391a1ff23491788b2' },
+      { title: 'BT - Chapter 13', pov: 'Rio Narro', date: 'Sep 25, 40', year: '0040', id: '395a331374328056bb0fd657841760df' },
+      { title: 'BT - Chapter 14', pov: 'Rio Narro', date: 'Sep 27, 40', year: '0040', id: '39ca3313743280b48992c2269f79c8d2' },
+      { title: 'BT - Chapter 15', pov: 'Rio Narro', date: 'Sep 28, 40', year: '0040', id: '3cda3313743280da9028fe668a97c24d' }
+    ];
+
+    const SOMNIANTIUM = [
+      { title: 'Reverie I // RECALL I', tag: 'Memory Recall', id: '373a33137432804a9e96c9b027c7eff1' },
+      { title: 'Reverie II // RECALL I', tag: 'Memory Recall', id: '373a3313743280199660c08c20ffbe49' },
+      { title: 'Reverie III // RECALL I', tag: 'Memory Recall', id: '374a3313743280d09a52dbea92c94290' },
+      { title: 'Reverie IV // RECALL I', tag: 'Memory Recall', id: '352cf1c711734a57babaa5151280f2c5' },
+      { title: 'Reverie V', tag: 'Standard', id: '374a3313743280a2ac41e73a8c0b04d3' },
+      { title: 'Reverie VI - Entaxis', tag: 'Taxis', id: 'c26f9bddae1b4ce18695573f3f633395' },
+      { title: 'Reverie VII', tag: 'Standard', id: '375a3313743280158499f2e5b2cbc340' },
+      { title: 'Reverie VIII', tag: 'Standard', id: '375a3313743280b685abc24774ff1991' },
+      { title: 'Reverie IX - Parataxis', tag: 'Taxis', id: '375a331374328048a37acc54823ba19d' },
+      { title: 'Reverie X', tag: 'Standard', id: 'e5d3370ad48045d2b53cac9793c3989e' },
+      { title: 'Reverie XI', tag: 'Standard', id: '90fa725d1d2e4e1c9ab9e886e1fc6a2e' },
+      { title: 'Reverie XII', tag: 'Standard', id: '70a1deaf026243c8aaf85a6cf4092b73' },
+      { title: 'Reverie XIII - Exotaxis', tag: 'Taxis', id: 'cbdd4d9652c74722a14a5f8a270955e5' },
+      { title: 'Reverie XIV', tag: 'Standard', id: 'd7a61edc433f418195f4ba9725380181' },
+      { title: 'Reverie XV - Positive Scototaxis', tag: 'Taxis', id: 'b65236ce2f924d31ba913919bb33b898' },
+      { title: 'Reverie XVI - Negative Scototaxis', tag: 'Taxis', id: 'a26286187ab04addaea725a5d5d6e2b4' },
+      { title: 'Reverie XVII', tag: 'Standard', id: 'e7ed6590960c4beaac208259c9ccdd7a' },
+      { title: 'Reverie XVIII', tag: 'Standard', id: '9dfa185afe4e44068cc2949077ad7831' },
+      { title: 'Reverie XIX', tag: 'Standard', id: '3e7a33137432802eb728cac65f577b09' },
+      { title: 'Reverie XX - Palintaxis', tag: 'Taxis', id: '3eaa3313743280e193dfcf6781a4d265' }
+    ];
+
+    const LUCENTIUM = [
+      { title: 'Illumination III - The Bore', date: 'Sep 17, 30', id: '3daa331374328021a581c76e9f6935bc' },
+      { title: 'Illumination VIII - The Tower', date: 'Jul 1, 31', id: '372a331374328003a585e8d2fbc75fc3' },
+      { title: 'Illumination IX - The Indigo', date: 'Canon', id: '40fa331374328061bd1cf6bb167748ad' }
+    ];
+
+    const LORE = {
+      characters: [
+        { name: 'Forza Ninetails', url: 'https://redsunrising.notion.site/ec00d7c1d62c49be90afdaabb321906d' },
+        { name: 'Kiara Quall', url: 'https://redsunrising.notion.site/ec00d7c1d62c49be90afdaabb321906d' },
+        { name: 'Rio Narro', url: 'https://redsunrising.notion.site/bebf79687f574d00b2af859f34375cea' },
+        { name: 'Varuna', url: 'https://redsunrising.notion.site/51de8304f1d64be88eefb01cdea673c5' },
+        { name: 'Shina', url: 'https://redsunrising.notion.site/3ffa331374328075b612ee1cfa05fd06' },
+        { name: 'Ukatan', url: 'https://redsunrising.notion.site/4aef165d21c849db9ee77e1a3d994750' },
+        { name: 'Shimon Veylan', url: 'https://redsunrising.notion.site/410a3313743280afaa23e7918f18238d' },
+        { name: 'Logan', url: 'https://redsunrising.notion.site/410a3313743280efbd5eefee3e8bf35b' },
+        { name: 'Taren', url: 'https://redsunrising.notion.site/410a331374328034b663ea19505cff16' },
+        { name: 'Sun Jin Kaisara', url: 'https://redsunrising.notion.site/ef59713fa8a8437293d87d031d0bc133' },
+        { name: 'Commander Trill', url: 'https://redsunrising.notion.site/59e46cabb7d94140a983b1814b8ea66f' },
+        { name: 'Professor Denim', url: 'https://redsunrising.notion.site/722322c0e56b4201a8af896db6e864a2' }
+      ],
+      orgs: [
+        { name: 'Systems Alliance', meta: '±10 Trillion', id: '369a331374328064a217c99518644a06' },
+        { name: 'Sun Jin Empire', meta: '±1 Trillion', id: '368a331374328068b8c7ea879cff7dc9' },
+        { name: 'Neverborn Templar', meta: '±1 Million', id: '369a3313743280328933fa7d54a1df25' },
+        { name: 'Nightfall Templar', meta: '±50,000', id: '368a3313743280b890b8dea48694ea07' },
+        { name: 'Tanukian Templar', meta: '±100', id: '369a33137432800fb256ceab4638a6ff' },
+        { name: 'Asuya Co.', meta: '±100', id: '368a33137432804187f9d11763ff1c7d' },
+        { name: 'Via Nox Cabal', meta: 'CLASSIFIED', id: '369a33137432804bb023ef230c232e8e' },
+        { name: 'Shrike', meta: 'CLASSIFIED', id: '369a3313743280209bb1de327ef1c6d3' }
+      ],
+      locations: [
+        { name: 'Red Sun', meta: 'Landmark', id: '36da3313743280c0871fed305875e315' },
+        { name: 'Red Ocean', meta: 'Anomaly', id: '444a3313743280bfbdd7d6b4534f9a65' },
+        { name: 'Jandakot', meta: 'Planet', id: '3dba3313743280e5aa7edbd2b6a2c582' },
+        { name: 'Indigo', meta: 'Region', id: '3ffa3313743280e2adfbddb3af952ddd' },
+        { name: 'Sun Jin Station', meta: 'Landmark', id: '370a33137432807788f6cf3e68f32155' },
+        { name: 'Tisiphone Tower', meta: 'Landmark', id: '372a3313743280b9ac31cc05411c3aab' },
+        { name: 'Madora Bay', meta: 'City', id: '372a3313743280499edbd3a82e2183e1' },
+        { name: 'Arken', meta: 'City', id: '36ca33137432800c9c0aefab04d4c649' }
+      ],
+      events: [
+        { name: 'Sunset', meta: 'Astrological', id: '36da33137432800abab8cdf3f3a25c82' },
+        { name: 'Liberation of Bethany', meta: 'Battle', id: '388a33137432805da308d5a5fc8e1157' },
+        { name: 'Confrontation at Sun Jin Station', meta: 'Battle', id: 'f86c38151e7f4775a6e0dcfefc119829' },
+        { name: 'Esther Assault on Quall', meta: 'Battle', id: '36ca33137432808cb1cce85a69bc2ca1' },
+        { name: 'Quallian Assault on Arken', meta: 'Battle', id: '36ca3313743280779b7cd80ffde4dd67' },
+        { name: 'Encounter at Tisiphone Tower', meta: 'Battle', id: '36ca3313743280ea9d96ddf8af843a0d' }
+      ],
+      things: [
+        { name: 'Bloodtiger', meta: 'Concept', id: '886c793708eb47babf7f483beb9c4ee6' },
+        { name: 'Red Matter', meta: 'Artifact', id: '120f77d134ae4607b6510dab0774b266' },
+        { name: 'Shard of Jethro', meta: 'Concept', id: '36ca33137432809b8126c3019ba858dc' },
+        { name: 'Varunium Steel', meta: 'Concept', id: 'e59a0ea33ed448bfabcfb377fbc151db' },
+        { name: 'Himmel and Hölle', meta: 'Weapon', id: '2a2846bca1014077a36716176fb36546' },
+        { name: 'Silver Slayer', meta: 'Ship', id: 'bc2e22a11d73437b94643a91f3cd0a0f' }
+      ]
+    };
+
+    let povFilter = 'All';
+    let codexTab = 'somniantium';
+    let loreTab = 'characters';
+
+    function thumb(i, mode) {
+      const p = mode === 'lunar'
+        ? ['rgba(90,70,150,0.38)', 'rgba(20,20,28,0.96)']
+        : mode === 'solar'
+        ? ['rgba(217,72,72,0.45)', 'rgba(38,20,16,0.96)']
+        : ['rgba(180,60,30,0.45)', 'rgba(30,22,20,0.95)'];
+      const pos = (i * 23) % 80 + 10;
+      return `background: radial-gradient(circle at ${pos}% 30%, ${p[0]}, ${p[1]});`;
+    }
+
+    function renderChapters() {
+      const pills = ['All', 'Forza Ninetails', 'Rio Narro', 'Kiara Quall'];
+      document.getElementById('povPills').innerHTML = pills.map(p =>
+        `<button class="filter-pill ${povFilter === p ? 'active' : ''}" data-pov="${p}">${p}</button>`
+      ).join('');
+
+      const rows = povFilter === 'All' ? CHAPTERS : CHAPTERS.filter(c => c.pov === povFilter);
+      document.getElementById('chapterGrid').innerHTML = rows.map((c, i) => `
+        <a class="card" href="https://redsunrising.notion.site/${c.id}" target="_blank" rel="noreferrer">
+          <div class="card-thumb" style="${thumb(i, 'amber')}"><span>${c.year}</span></div>
+          <div class="card-body">
+            <div class="card-title" style="color:var(--amber);">${c.title}</div>
+            <div class="card-meta"><span class="tag tag-muted">${c.pov}</span><span>${c.date}</span></div>
+          </div>
+        </a>
+      `).join('');
+
+      document.querySelectorAll('[data-pov]').forEach(el => {
+        el.onclick = () => { povFilter = el.dataset.pov; renderChapters(); };
+      });
+    }
+
+    function renderCodices() {
+      document.getElementById('codexTabs').innerHTML = `
+        <button class="notion-tab-btn ${codexTab === 'somniantium' ? 'active' : ''}" data-codex="somniantium">🌙 Codex Somniantium (20 Reveries)</button>
+        <button class="notion-tab-btn ${codexTab === 'lucentium' ? 'active' : ''}" data-codex="lucentium">☀️ Codex Lucentium (3 Illuminations)</button>
+      `;
+
+      document.getElementById('codexContent').innerHTML = codexTab === 'somniantium'
+        ? `<div class="grid-4">${SOMNIANTIUM.map((s, i) => `
+            <a class="card" href="https://redsunrising.notion.site/${s.id}" target="_blank" rel="noreferrer">
+              <div class="card-thumb" style="${thumb(i, 'lunar')}"><span>${s.tag}</span></div>
+              <div class="card-body"><div class="card-title">${s.title}</div></div>
+            </a>
+          `).join('')}</div>`
+        : `<div class="grid-3">${LUCENTIUM.map((l, i) => `
+            <a class="card" href="https://redsunrising.notion.site/${l.id}" target="_blank" rel="noreferrer">
+              <div class="card-thumb" style="${thumb(i, 'solar')}"><span>${l.date}</span></div>
+              <div class="card-body"><div class="card-title">${l.title}</div></div>
+            </a>
+          `).join('')}</div>`;
+
+      document.querySelectorAll('[data-codex]').forEach(el => {
+        el.onclick = () => { codexTab = el.dataset.codex; renderCodices(); };
+      });
+    }
+
+    function renderLore() {
+      const tabs = [
+        ['characters', '👥 Characters'],
+        ['orgs', '🏦 Organizations'],
+        ['locations', '🗺️ Locations'],
+        ['events', '⚔️ Events'],
+        ['things', '🗝️ Things & Artifacts']
+      ];
+      document.getElementById('loreTabs').innerHTML = tabs.map(([id, label]) =>
+        `<button class="notion-tab-btn ${loreTab === id ? 'active' : ''}" data-lore="${id}">${label}</button>`
+      ).join('');
+
+      let html = '';
+      if (loreTab === 'characters') {
+        html = `<div class="grid-4">${LORE.characters.map(c =>
+          `<a class="card list-row" href="${c.url}" target="_blank" rel="noreferrer"><span>👤 ${c.name}</span></a>`
+        ).join('')}</div>`;
+      } else if (loreTab === 'orgs') {
+        html = `<div class="grid-2">${LORE.orgs.map(o =>
+          `<a class="card list-row" href="https://redsunrising.notion.site/${o.id}" target="_blank" rel="noreferrer"><span>🏦 ${o.name}</span><span class="tag ${o.meta === 'CLASSIFIED' ? 'tag-crimson' : 'tag-muted'}">${o.meta}</span></a>`
+        ).join('')}</div>`;
+      } else if (loreTab === 'locations') {
+        html = `<div class="grid-4">${LORE.locations.map(l =>
+          `<a class="card list-row" href="https://redsunrising.notion.site/${l.id}" target="_blank" rel="noreferrer"><span>🗺️ ${l.name}</span><span class="tag tag-muted">${l.meta}</span></a>`
+        ).join('')}</div>`;
+      } else if (loreTab === 'events') {
+        html = `<div class="grid-3">${LORE.events.map(e =>
+          `<a class="card list-row" href="https://redsunrising.notion.site/${e.id}" target="_blank" rel="noreferrer"><span>⚔️ ${e.name}</span><span class="tag tag-amber">${e.meta}</span></a>`
+        ).join('')}</div>`;
+      } else {
+        html = `<div class="grid-3">${LORE.things.map(t =>
+          `<a class="card list-row" href="https://redsunrising.notion.site/${t.id}" target="_blank" rel="noreferrer"><span>🗝️ ${t.name}</span><span class="tag tag-muted">${t.meta}</span></a>`
+        ).join('')}</div>`;
+      }
+      document.getElementById('loreContent').innerHTML = html;
+
+      document.querySelectorAll('[data-lore]').forEach(el => {
+        el.onclick = () => { loreTab = el.dataset.lore; renderLore(); };
+      });
+    }
+
+    renderChapters();
+    renderCodices();
+    renderLore();
+  </script>
+</body>
+</html>
