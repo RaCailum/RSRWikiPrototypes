@@ -1,10 +1,23 @@
 (() => {
-  const ALL = (window.RSR_CHAPTERS || []).map(ch => ({
-    ...ch,
-    imgSrc: ch.img ? `../${ch.img}` : null,
-    pov: (ch.pov || []).map(p => ({ ...p, imgSrc: p.img ? `../${p.img}` : null })),
-    featured: (ch.featured || []).map(f => ({ ...f, imgSrc: f.img ? `../${f.img}` : null }))
-  }));
+  const ALL = (window.RSR_CHAPTERS || [])
+    .filter(ch => !ch.story.startsWith('Who Templar Hunt'))
+    .map(ch => ({
+      ...ch,
+      imgSrc: ch.img ? `../${ch.img}` : null,
+      pov: (ch.pov || []).map(p => ({ ...p, imgSrc: p.img ? `../${p.img}` : null })),
+      featured: (ch.featured || []).map(f => ({ ...f, imgSrc: f.img ? `../${f.img}` : null }))
+    }));
+
+  const CODEX_INFO = {
+    'Codex Somniantium': {
+      icon: '🌙',
+      banner: '<strong>Codex Somniantium</strong> contains 20 dream-rhythmed fragments, Memory Recalls, and flash-forwards (including future-era moments) that <strong>may contain spoilers</strong> for <em>RSR - Bloodtiger</em>.'
+    },
+    'Codex Lucentium': {
+      icon: '☀️',
+      banner: '<strong>Codex Lucentium</strong> contains 9 side Illuminations—including undeciphered entries and later-arc regions like <em>The Indigo</em>—that <strong>may contain spoilers</strong> for <em>RSR - Bloodtiger</em>.'
+    }
+  };
 
   const ERA_META = [
     { id: 'all', label: 'All Eras' },
@@ -30,8 +43,8 @@
   const STORY_TABS = [
     { id: 'all', label: 'All Canon' },
     { id: 'RSR - Bloodtiger', label: 'RSR - Bloodtiger' },
-    { id: 'Codex Somniantium', label: 'Codex Somniantium' },
-    { id: 'Codex Lucentium', label: 'Codex Lucentium' },
+    { id: 'Codex Somniantium', label: 'Codex Somniantium', gated: true },
+    { id: 'Codex Lucentium', label: 'Codex Lucentium', gated: true },
     { id: 'Short Side Stories', label: 'Side Stories' }
   ];
 
@@ -44,8 +57,15 @@
     focusScope: 'all',    // 'all' (POV + Featured) | 'pov' (POV Lead Only)
     location: 'all',
     search: '',
-    legacyUnlocked: false,
-    legacyClicks: 0,
+    unlockedCodices: {
+      'Codex Somniantium': false,
+      'Codex Lucentium': false
+    },
+    codexClicks: {
+      'Codex Somniantium': 0,
+      'Codex Lucentium': 0
+    },
+    pendingCodex: null,
     modalId: null
   };
 
@@ -79,13 +99,15 @@
     modalNextBtn: document.getElementById('modalNextBtn'),
     modalCloseBtn: document.getElementById('modalCloseBtn'),
     spoilerBackdrop: document.getElementById('spoilerBackdrop'),
+    spoilerTitle: document.getElementById('spoilerTitle'),
+    spoilerBanner: document.getElementById('spoilerBanner'),
     spoilerCloseBtn: document.getElementById('spoilerCloseBtn'),
     spoilerCancelBtn: document.getElementById('spoilerCancelBtn'),
     spoilerConfirmBtn: document.getElementById('spoilerConfirmBtn')
   };
 
-  function isLegacy(ch) {
-    return ch.story.startsWith('Who Templar Hunt');
+  function isCodexLocked(storyName) {
+    return Object.prototype.hasOwnProperty.call(state.unlockedCodices, storyName) && !state.unlockedCodices[storyName];
   }
 
   function formatDate(d) {
@@ -104,10 +126,7 @@
   }
 
   function basePool() {
-    if (state.story === 'Who Templar Hunt (rev3)' && state.legacyUnlocked) {
-      return ALL.filter(ch => ch.story === 'Who Templar Hunt (rev3)');
-    }
-    return ALL.filter(ch => !isLegacy(ch));
+    return ALL.filter(ch => !isCodexLocked(ch.story));
   }
 
   function getFilteredSorted() {
@@ -169,38 +188,31 @@
     els.eraStrip.querySelectorAll('[data-era]').forEach(btn => {
       btn.onclick = () => {
         state.era = btn.dataset.era;
-        if (state.era !== 'all' && state.era !== 'undated' && state.order === 'story') {
-          // Keep user's current order, or let them browse smoothly
-        }
         render();
       };
     });
   }
 
   function renderStoryTabs() {
-    const canonPool = ALL.filter(ch => !isLegacy(ch));
-    const legacyCount = ALL.filter(ch => ch.story === 'Who Templar Hunt (rev3)').length;
-
-    const canonHtml = STORY_TABS.map(t => {
-      const count = t.id === 'all' ? canonPool.length : canonPool.filter(c => c.story === t.id).length;
+    const activePool = basePool();
+    els.storyTabs.innerHTML = STORY_TABS.map(t => {
+      if (t.gated && isCodexLocked(t.id)) {
+        const total = ALL.filter(c => c.story === t.id).length;
+        return `
+          <button class="story-tab is-locked" data-locked-codex="${t.id}" type="button" title="${t.label} — locked (contains potential spoilers)">
+            🔒 ${t.label}<span class="tab-count">${total}</span>
+          </button>
+        `;
+      }
+      const count = t.id === 'all' ? activePool.length : ALL.filter(c => c.story === t.id).length;
+      const prefix = t.gated ? `${CODEX_INFO[t.id].icon} ` : '';
       return `
         <button class="story-tab ${state.story === t.id ? 'is-active' : ''}" data-story="${t.id}" type="button">
-          ${t.label}<span class="tab-count">${count}</span>
+          ${prefix}${t.label}<span class="tab-count">${count}</span>
         </button>
       `;
     }).join('');
 
-    const legacyClass = state.legacyUnlocked
-      ? `story-tab is-unlocked ${state.story === 'Who Templar Hunt (rev3)' ? 'is-active' : ''}`
-      : 'story-tab is-locked';
-    const legacyIcon = state.legacyUnlocked ? '🟡' : '🔒';
-    const legacyHtml = `
-      <button id="legacyInlineTab" class="${legacyClass}" type="button" title="${state.legacyUnlocked ? 'Legacy draft (Non-Canon)' : 'Legacy draft — locked'}">
-        ${legacyIcon} Who Templar Hunt 3.0<span class="tab-count">${legacyCount}</span>
-      </button>
-    `;
-
-    els.storyTabs.innerHTML = canonHtml + legacyHtml;
     els.storyTabs.querySelectorAll('[data-story]').forEach(btn => {
       btn.onclick = () => {
         state.story = btn.dataset.story;
@@ -208,22 +220,19 @@
       };
     });
 
-    const legBtn = document.getElementById('legacyInlineTab');
-    legBtn.onclick = () => {
-      if (state.legacyUnlocked) {
-        state.story = 'Who Templar Hunt (rev3)';
-        render();
-        return;
-      }
-      state.legacyClicks += 1;
-      if (state.legacyClicks === 1) {
-        legBtn.classList.remove('shake');
-        void legBtn.offsetWidth;
-        legBtn.classList.add('shake');
-        return;
-      }
-      openSpoilerModal();
-    };
+    els.storyTabs.querySelectorAll('[data-locked-codex]').forEach(btn => {
+      btn.onclick = () => {
+        const codex = btn.dataset.lockedCodex;
+        state.codexClicks[codex] = (state.codexClicks[codex] || 0) + 1;
+        if (state.codexClicks[codex] === 1) {
+          btn.classList.remove('shake');
+          void btn.offsetWidth;
+          btn.classList.add('shake');
+          return;
+        }
+        openSpoilerModal(codex);
+      };
+    });
   }
 
   function renderCharacterPills() {
@@ -463,6 +472,22 @@
     state.modalId = null;
   }
 
+  function openSpoilerModal(codexName) {
+    state.pendingCodex = codexName;
+    const info = CODEX_INFO[codexName];
+    els.spoilerTitle.textContent = `Unlock ${codexName}?`;
+    els.spoilerBanner.innerHTML = info ? info.banner : 'This section may contain spoilers.';
+    els.spoilerConfirmBtn.textContent = `I Understand — Enable ${codexName}`;
+    els.spoilerBackdrop.hidden = false;
+    document.body.classList.add('modal-open');
+  }
+
+  function closeSpoilerModal() {
+    els.spoilerBackdrop.hidden = true;
+    document.body.classList.remove('modal-open');
+    state.pendingCodex = null;
+  }
+
   function render() {
     els.orderStoryBtn.classList.toggle('is-active', state.order === 'story');
     els.orderChronoBtn.classList.toggle('is-active', state.order === 'chrono');
@@ -478,12 +503,12 @@
 
     const items = getFilteredSorted();
     const pool = basePool();
-    els.statCanonCount.textContent = ALL.filter(c => !isLegacy(c)).length;
+    els.statCanonCount.textContent = pool.length;
     els.statShowingCount.textContent = items.length;
 
     const hasActiveFilter = state.story !== 'all' || state.era !== 'all' || state.character !== 'all' || state.location !== 'all' || state.search.trim() !== '';
     els.resetBtn.hidden = !hasActiveFilter;
-    els.resultsSummary.textContent = `Showing ${items.length} of ${pool.length} entries · Ordered by ${state.order === 'story' ? 'Story Version' : 'Chronological Version'}`;
+    els.resultsSummary.textContent = `Showing ${items.length} of ${pool.length} unlocked entries · Ordered by ${state.order === 'story' ? 'Story Version' : 'Chronological Version'}`;
 
     if (!items.length) {
       els.chaptersRoot.innerHTML = '';
@@ -509,16 +534,6 @@
     els.chaptersRoot.querySelectorAll('[data-open]').forEach(el => {
       el.onclick = () => openModal(el.dataset.open);
     });
-  }
-
-  function openSpoilerModal() {
-    els.spoilerBackdrop.hidden = false;
-    document.body.classList.add('modal-open');
-  }
-
-  function closeSpoilerModal() {
-    els.spoilerBackdrop.hidden = true;
-    document.body.classList.remove('modal-open');
   }
 
   function resetFilters() {
@@ -549,8 +564,10 @@
   els.spoilerCancelBtn.onclick = closeSpoilerModal;
   els.spoilerBackdrop.onclick = e => { if (e.target === els.spoilerBackdrop) closeSpoilerModal(); };
   els.spoilerConfirmBtn.onclick = () => {
-    state.legacyUnlocked = true;
-    state.story = 'Who Templar Hunt (rev3)';
+    if (state.pendingCodex) {
+      state.unlockedCodices[state.pendingCodex] = true;
+      state.story = state.pendingCodex;
+    }
     closeSpoilerModal();
     render();
   };

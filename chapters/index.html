@@ -9,7 +9,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@500;700&family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,400&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet" />
-  <link rel="stylesheet" href="styles.css" />
+  <link rel="stylesheet" href="styles.css?v=4" />
 </head>
 <body>
   <div class="cosmos-backdrop" aria-hidden="true">
@@ -86,8 +86,8 @@
         <div class="mono-label" style="margin-bottom:10px;">ARCHIVE TELEMETRY</div>
         <div class="stat-grid">
           <div class="stat-cell">
-            <strong id="statCanonCount">47</strong>
-            <span>Canon Entries</span>
+            <strong id="statCanonCount">18</strong>
+            <span>Unlocked Entries</span>
           </div>
           <div class="stat-cell">
             <strong>0012–0041</strong>
@@ -98,7 +98,7 @@
             <span>BT + Codices</span>
           </div>
           <div class="stat-cell">
-            <strong id="statShowingCount">47</strong>
+            <strong id="statShowingCount">18</strong>
             <span>Visible Now</span>
           </div>
         </div>
@@ -152,7 +152,7 @@
               <circle cx="11" cy="11" r="7"></circle>
               <path d="m20 20-3.5-3.5"></path>
             </svg>
-            <input id="searchInput" type="search" placeholder="Search chapter, character, location..." autocomplete="off" />
+            <input id="searchInput" type="search" placeholder="Search chapters, characters..." autocomplete="off" />
             <button id="clearSearchBtn" class="clear-search" type="button" aria-label="Clear search" hidden>✕</button>
           </label>
 
@@ -222,30 +222,30 @@
     </div>
   </div>
 
-  <!-- Spoiler / Legacy Warning Modal -->
+  <!-- Spoiler Warning Modal -->
   <div id="spoilerBackdrop" class="modal-backdrop" hidden>
     <div class="modal-dialog spoiler-dialog" role="dialog" aria-modal="true" aria-labelledby="spoilerTitle">
       <div class="modal-topbar">
-        <span class="mono-label" style="color:#fca5a5;">⚠ SPOILER &amp; LEGACY WARNING</span>
+        <span class="mono-label" style="color:#fca5a5;">⚠ SPOILER WARNING</span>
         <button id="spoilerCloseBtn" class="btn-ghost sm" type="button" aria-label="Close">✕</button>
       </div>
       <div class="modal-body">
-        <h2 id="spoilerTitle" class="modal-title" style="font-size:21px; margin-top:0;">Unlock Legacy Archive?</h2>
-        <div class="spoiler-banner">
-          <strong>Who Templar Hunt (rev3.0)</strong> is an older, non-canon revision of Part 1. It contains outdated plotlines and <strong>may contain spoilers</strong> for current <em>RSR - Bloodtiger</em> chapters.
+        <h2 id="spoilerTitle" class="modal-title" style="font-size:21px; margin-top:0;">Unlock Codex?</h2>
+        <div id="spoilerBanner" class="spoiler-banner">
+          This collection contains side fragments and later-arc lore that <strong>may contain spoilers</strong> for current <em>RSR - Bloodtiger</em> chapters.
         </div>
         <p style="margin:0; font-size:13px; color:var(--text-secondary);">
-          <em>All Canon</em> stays strictly limited to current versions. Enabling this only unlocks the separate <strong>Who Templar Hunt (rev3.0)</strong> tab.
+          Enabling this unlocks it in the tab bar and includes its entries in <em>All Canon</em>.
         </p>
         <div class="spoiler-actions">
           <button id="spoilerCancelBtn" class="btn-ghost" type="button">Keep Locked</button>
-          <button id="spoilerConfirmBtn" class="btn-primary" type="button">I Understand — Enable Legacy Tab</button>
+          <button id="spoilerConfirmBtn" class="btn-primary" type="button">I Understand — Enable</button>
         </div>
       </div>
     </div>
   </div>
 
-  <script src="data/chapters.js"></script>
-  <script src="app.js"></script>
+  <script src="data/chapters.js?v=4"></script>
+  <script src="app.js?v=4"></script>
 </body>
 </html>
