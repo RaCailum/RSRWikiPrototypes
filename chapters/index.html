@@ -1,0 +1,232 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Chapter Chronicle — Red Sun Rising Wiki</title>
+  <meta name="description" content="Explore every chapter, Reverie, and Illumination of Red Sun Rising by character focus, location, Story Version, or Chronological Version." />
+  <link rel="icon" type="image/webp" href="../assets/images/emblem.webp" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@500;700&family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,400&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <div class="cosmos-backdrop" aria-hidden="true">
+    <div class="red-sun-orb"></div>
+    <div class="nebula-violet"></div>
+    <div class="starfield"></div>
+    <div class="scanlines"></div>
+  </div>
+
+  <!-- Top Telemetry Bar -->
+  <header class="topbar">
+    <div class="topbar-inner">
+      <div class="brand-cluster">
+        <a class="brand-link" href="../index.html">
+          <img class="brand-emblem" src="../assets/images/emblem.webp" alt="Red Sun Rising Emblem" />
+          <span class="signal-pulse" aria-hidden="true"></span>
+          <span class="mono-label">RED SUN RISING <span class="sep">/</span> CHAPTER CHRONICLE</span>
+        </a>
+      </div>
+      <nav class="topbar-actions" aria-label="Chapter Chronicle navigation">
+        <a class="btn-ghost" href="../index.html">
+          <span aria-hidden="true">←</span>
+          <span>Story Portal</span>
+        </a>
+        <a class="btn-ghost hide-sm" href="../codex-somniantium/">
+          <span aria-hidden="true">🌙</span>
+          <span>Codex Somniantium</span>
+        </a>
+        <button id="randomBtn" class="btn-ghost" type="button" title="Jump to a random chapter">
+          <span aria-hidden="true">✦</span>
+          <span>Random</span>
+        </button>
+        <button id="guideToggleBtn" class="btn-ghost" type="button" aria-expanded="false" aria-controls="guideDrawer">
+          <span aria-hidden="true">◈</span>
+          <span>Reading Guide</span>
+        </button>
+      </nav>
+    </div>
+  </header>
+
+  <main class="page-shell">
+    <!-- Hero Banner -->
+    <section class="hero" aria-labelledby="pageTitle">
+      <div class="hero-content">
+        <p class="eyebrow">NARRATIVE &amp; TEMPORAL INDEX <span class="accent-star">✦</span></p>
+        <h1 id="pageTitle" class="hero-title">
+          The Chapter <span class="title-accent">Chronicle</span>
+        </h1>
+        <p class="hero-subtitle">
+          Browse every entry across <em>Part 1: Bloodtiger</em>, <em>Codex Somniantium</em>, <em>Codex Lucentium</em>, and <em>Short Side Stories</em>. Switch seamlessly between the <strong>Story Version</strong> (narrative sequence) and the <strong>Chronological Version</strong> (in-universe years 0012–0041), or filter by who the chapter focuses on.
+        </p>
+
+        <div class="hero-controls">
+          <div class="order-switch" role="group" aria-label="Reading order mode">
+            <button id="orderStoryBtn" class="order-btn is-active" data-order="story" type="button" aria-pressed="true">
+              <span class="order-icon">📖</span>
+              <span>
+                <strong>Story Version</strong>
+                <small>As written · Book &amp; Codex order</small>
+              </span>
+            </button>
+            <button id="orderChronoBtn" class="order-btn" data-order="chrono" type="button" aria-pressed="false">
+              <span class="order-icon">⏳</span>
+              <span>
+                <strong>Chronological Version</strong>
+                <small>In-universe timeline · Yr 0012 → 0041</small>
+              </span>
+            </button>
+          </div>
+        </div>
+      </div>
+
+      <div class="hero-stats-card">
+        <div class="mono-label" style="margin-bottom:10px;">ARCHIVE TELEMETRY</div>
+        <div class="stat-grid">
+          <div class="stat-cell">
+            <strong id="statCanonCount">47</strong>
+            <span>Canon Entries</span>
+          </div>
+          <div class="stat-cell">
+            <strong>0012–0041</strong>
+            <span>Spanning Years</span>
+          </div>
+          <div class="stat-cell">
+            <strong>16 + 29</strong>
+            <span>BT + Codices</span>
+          </div>
+          <div class="stat-cell">
+            <strong id="statShowingCount">47</strong>
+            <span>Visible Now</span>
+          </div>
+        </div>
+        <div class="hero-note">
+          <em>Tip:</em> In Chronological Version, notice how <strong>BT Chapter 10</strong> (0012) &amp; <strong>The Bore</strong> (0030) predate Chapter 1 (0041).
+        </div>
+      </div>
+    </section>
+
+    <!-- Collapsible Reading Guide -->
+    <section id="guideDrawer" class="guide-drawer" hidden>
+      <div class="guide-grid">
+        <article class="guide-card guide-story">
+          <div class="guide-head">
+            <span class="guide-pill">STORY VERSION</span>
+            <span class="mono-dim">RECOMMENDED FIRST READ</span>
+          </div>
+          <h3>Narrative Sequence</h3>
+          <p>Preserves the intended dramatic reveals, non-linear flashbacks, and parallel POV shifts across Forza Ninetails, Kiara Quall, and Rio Narro.</p>
+        </article>
+        <article class="guide-card guide-chrono">
+          <div class="guide-head">
+            <span class="guide-pill">CHRONOLOGICAL VERSION</span>
+            <span class="mono-dim">YEAR 0012 → 0041</span>
+          </div>
+          <h3>In-Universe Timeline</h3>
+          <p>Re-orders dated chapters from Rio’s earliest history on Caisteal (0012) through The Bore (0030), Tisiphone Tower (0031), Bethany (0032), Danje &amp; Silver Slayer (0040), and Tier (0041).</p>
+        </article>
+        <article class="guide-card guide-focus">
+          <div class="guide-head">
+            <span class="guide-pill">CHARACTER FOCUS</span>
+            <span class="mono-dim">POV VS FEATURED</span>
+          </div>
+          <h3>Follow One Arc</h3>
+          <p>Use <strong>POV Lead Only</strong> to read strictly through one protagonist’s eyes, or <strong>POV + Featured</strong> to catch every chapter and Codex entry where a character appears.</p>
+        </article>
+      </div>
+    </section>
+
+    <!-- Era Quick-Jump Strip -->
+    <nav class="era-strip" id="eraStrip" aria-label="In-universe era filter"></nav>
+
+    <!-- Filter & Control Deck -->
+    <section class="control-deck" aria-label="Chapter filters">
+      <div class="deck-top">
+        <div class="story-tabs" id="storyTabs" role="tablist" aria-label="Filter by story collection"></div>
+
+        <div class="deck-right">
+          <label class="search-box" for="searchInput">
+            <svg class="search-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" aria-hidden="true">
+              <circle cx="11" cy="11" r="7"></circle>
+              <path d="m20 20-3.5-3.5"></path>
+            </svg>
+            <input id="searchInput" type="search" placeholder="Search chapter, character, location..." autocomplete="off" />
+            <button id="clearSearchBtn" class="clear-search" type="button" aria-label="Clear search" hidden>✕</button>
+          </label>
+
+          <select id="locationSelect" class="select-control" aria-label="Filter by location">
+            <option value="all">All Locations</option>
+          </select>
+
+          <div class="view-switch" role="group" aria-label="Layout view">
+            <button id="viewGridBtn" class="view-btn is-active" data-view="grid" type="button" aria-pressed="true">Grid</button>
+            <button id="viewTimelineBtn" class="view-btn" data-view="timeline" type="button" aria-pressed="false">Timeline Spine</button>
+          </div>
+        </div>
+      </div>
+
+      <!-- Character Focus Bar -->
+      <div class="focus-bar">
+        <div class="focus-header">
+          <span class="mono-label">WHO IT FOCUSES ON</span>
+          <div class="scope-switch" role="group" aria-label="Character focus scope">
+            <button id="scopeAllBtn" class="scope-btn is-active" data-scope="all" type="button">POV + Featured</button>
+            <button id="scopePovBtn" class="scope-btn" data-scope="pov" type="button">POV Lead Only</button>
+          </div>
+          <label class="legacy-toggle">
+            <input id="legacyCheckbox" type="checkbox" />
+            <span>Include Legacy / Non-Canon (rev3 &amp; rev2.5)</span>
+          </label>
+        </div>
+        <div class="character-pills" id="characterPills"></div>
+      </div>
+
+      <div class="results-bar">
+        <span id="resultsSummary" class="mono-dim">Showing 47 chapters</span>
+        <button id="resetBtn" class="reset-link" type="button" hidden>Reset all filters</button>
+      </div>
+    </section>
+
+    <!-- Chapter Output Container -->
+    <section id="chaptersRoot" aria-live="polite"></section>
+
+    <section id="emptyState" class="empty-state" hidden>
+      <p class="mono-label">NO MATCHING ENTRIES</p>
+      <h3>No chapters match those filters.</h3>
+      <p>Try switching from POV Lead Only to POV + Featured, or clearing your character / era selection.</p>
+      <button id="emptyResetBtn" class="btn-primary" type="button">Reset Filters</button>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="footer-inner">
+      <span>CHAPTER CHRONICLE · RED SUN RISING WIKI</span>
+      <div class="footer-links">
+        <a href="../index.html">Story Portal</a>
+        <a href="../codex-somniantium/">Codex Somniantium</a>
+        <a href="https://redsunrising.notion.site/367a3313743280aba385e9b8f3f2ea22" target="_blank" rel="noreferrer">Open Chapter List in Notion ↗</a>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Inspector Modal -->
+  <div id="modalBackdrop" class="modal-backdrop" hidden>
+    <div class="modal-dialog" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
+      <div class="modal-topbar">
+        <span id="modalCrumb" class="mono-label">CHAPTER RECORD</span>
+        <div class="modal-nav">
+          <button id="modalPrevBtn" class="btn-ghost sm" type="button">← Prev</button>
+          <button id="modalNextBtn" class="btn-ghost sm" type="button">Next →</button>
+          <button id="modalCloseBtn" class="btn-ghost sm" type="button" aria-label="Close">✕</button>
+        </div>
+      </div>
+      <div id="modalBody" class="modal-body"></div>
+    </div>
+  </div>
+
+  <script src="data/chapters.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>

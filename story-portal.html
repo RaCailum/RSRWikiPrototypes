@@ -451,6 +451,7 @@
       </a>
     </div>
     <nav class="topbar-right">
+      <a class="topbar-link hide-mobile" href="chapters/">📑 Chapter Chronicle</a>
       <a class="topbar-link hide-mobile" href="https://redsunrising.notion.site/369a33137432808b806cf9ae105f2f1a" target="_blank" rel="noreferrer">🟩 RSR - Bloodtiger</a>
       <a class="topbar-link hide-mobile" href="codex-somniantium/">Codex Somniantium 🌙</a>
       <a class="topbar-link hide-mobile" href="https://redsunrising.notion.site/a67a331374328399926501ca70e51b8c" target="_blank" rel="noreferrer">🌌 Atlas</a>
@@ -591,8 +592,8 @@
     <footer class="footer-bar">
       <span>Red Sun Rising Wiki · Official Story Portal</span>
       <div class="footer-links">
+        <a href="chapters/">📑 Chapter Chronicle</a>
         <a href="https://redsunrising.notion.site/369a33137432802f81ffdbfb1555d937" target="_blank" rel="noreferrer">📕 Story List</a>
-        <a href="https://redsunrising.notion.site/367a3313743280aba385e9b8f3f2ea22" target="_blank" rel="noreferrer">📑 Chapter List</a>
         <a href="https://redsunrising.notion.site/5c2a331374328200824681d7cf6443be" target="_blank" rel="noreferrer">✍️ Weekly Updates</a>
         <a href="https://redsunrising.notion.site/368a33137432800cb59fe20627f47768" target="_blank" rel="noreferrer">📄 Special Pages</a>
         <a href="studio.html">🎨 Prototype Studio</a>
@@ -783,7 +784,7 @@
       document.getElementById('povPills').innerHTML = pills.map(p => {
         const ico = POV_ICONS[p] ? `<img class="avatar-xs" src="${POV_ICONS[p]}" alt="${p}" />` : '';
         return `<button class="filter-pill ${povFilter === p ? 'active' : ''}" data-pov="${p}">${ico}${p}</button>`;
-      }).join('');
+      }).join('') + `<a class="filter-pill" href="chapters/">Chapter Chronicle ↗</a>`;
 
       const rows = povFilter === 'All' ? CHAPTERS : CHAPTERS.filter(c => c.pov === povFilter);
       document.getElementById('chapterGrid').innerHTML = rows.map(c => {
