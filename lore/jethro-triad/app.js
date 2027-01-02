@@ -402,8 +402,8 @@
 
     if (codexCalloutCopy) {
       codexCalloutCopy.innerHTML = state.loreUnlocked
-        ? '<em>Codex Somniantium</em> hints at key events and inner thoughts through the antagonist’s eyes rather than giving tidy narrator tags. While Jethro drops his own name directly in <strong>Reverie VI</strong> and many fragments carry his or a Shard’s cadence, <strong>not every entry belongs to him</strong>—one or two belong to someone else entirely.'
-        : '<em>Codex Somniantium</em> never hands out clean character labels—its <strong>20 fragments</strong> drift through unnamed thoughts, impulses, and quiet observations from the darker edges of the story. Look closely and familiar Triad motifs surface on their own: sleep commands, borrowed steadiness, and the feeling of being steered—while leaving open whether every voice belongs to the same watcher.';
+        ? '<em>Codex Somniantium</em> hints at key events and inner thoughts through the antagonist’s eyes rather than giving tidy narrator tags. While Jethro drops his own name directly in <strong>Reverie VI</strong> and many fragments carry his or a Shard’s cadence, <strong>not every entry belongs to him</strong>—one or two belong to someone else entirely. Despite their dreamlike, fragmented form, <strong>the events depicted in the Codex Somniantium are canon</strong>.'
+        : '<em>Codex Somniantium</em> never hands out clean character labels—its <strong>20 fragments</strong> drift through unnamed thoughts, impulses, and quiet observations from the darker edges of the story. Look closely and familiar Triad motifs surface on their own: sleep commands, borrowed steadiness, and the feeling of being steered—while leaving open whether every voice belongs to the same watcher. Despite their dreamlike, fragmented form, <strong>the events depicted in the Codex Somniantium are canon</strong>.';
     }
 
     renderCodexSignals();
