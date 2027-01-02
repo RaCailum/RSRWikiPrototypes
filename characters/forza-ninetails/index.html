@@ -1,0 +1,582 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Forza Ninetails — Character Dossier · Red Sun Rising Wiki</title>
+  <meta name="description" content="Character dossier for Forza Ninetails (Pangolin 1 / Bloodtiger): Amber Krowen operative, Shadow of Jethro survivor, twin Varunium blade wielder, and Tier security lead." />
+  <link rel="icon" type="image/webp" href="../../assets/images/emblem.webp" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@500;600;700&family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,400;1,600&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="styles.css?v=2" />
+</head>
+<body data-theme-form="normal">
+  <div class="cosmos-backdrop" aria-hidden="true">
+    <div class="red-sun-orb"></div>
+    <div class="nebula-violet"></div>
+    <div class="form-aura"></div>
+    <div class="starfield"></div>
+    <div class="scanlines"></div>
+  </div>
+
+  <!-- Top Telemetry Bar -->
+  <header class="topbar">
+    <div class="topbar-inner">
+      <div class="brand-cluster">
+        <a class="brand-link" href="../../index.html">
+          <img class="brand-emblem" src="../../assets/images/emblem.webp" alt="Red Sun Rising Emblem" />
+          <span class="signal-pulse" aria-hidden="true"></span>
+          <span class="mono-label">RED SUN RISING <span class="sep">/</span> CHARACTER DOSSIER</span>
+        </a>
+      </div>
+      <nav class="topbar-actions" aria-label="Character dossier navigation">
+        <a class="btn-ghost" href="../../index.html">
+          <span aria-hidden="true">←</span>
+          <span>Story Portal</span>
+        </a>
+        <a class="btn-ghost hide-sm" href="../../chapters/">
+          <span aria-hidden="true">📖</span>
+          <span>Chapter Chronicle</span>
+        </a>
+        <a class="btn-ghost hide-md" href="../../codex-somniantium/">
+          <span aria-hidden="true">🌙</span>
+          <span>Codex Somniantium</span>
+        </a>
+        <button id="clearanceToggleBtn" class="btn-clearance is-safe" type="button" aria-pressed="false" title="Toggle Part 1 spoiler-gated lore">
+          <span class="clearance-icon" aria-hidden="true">🛡️</span>
+          <span class="clearance-label">Spoiler-Free</span>
+        </button>
+      </nav>
+    </div>
+  </header>
+
+  <main class="page-shell">
+    <!-- Hero Dossier Showcase -->
+    <section class="hero-stage" aria-labelledby="charTitle">
+      <div class="hero-dossier">
+        <div class="clearance-badges">
+          <span id="heroSpoilerPill" class="pill pill-safe">✅ Spoiler-Free File</span>
+          <span class="pill pill-amber">Amber Krowen · Lapine</span>
+          <span class="pill pill-mono">SAC 0010 · 9.17.10</span>
+          <span class="pill pill-mono">Callsign: Pangolin 1</span>
+        </div>
+
+        <h1 id="charTitle" class="hero-name">
+          Forza <span class="name-accent">Ninetails</span>
+        </h1>
+
+        <p class="hero-role">
+          Former <strong>Shrike</strong> close-quarters specialist · <strong>Asuya Co.</strong> Tier security lead (alias <em>“Liam”</em>) · Reluctant <strong class="crimson-text">Bloodtiger</strong> host
+        </p>
+
+        <p class="hero-lead">
+          Fast, precise, and unusually hard to put down. Shaped by black-ops work on Amber Krowe, sun-imperial weapons R&amp;D captivity, and an internal war against a parasitic <em>Shard of Jethro</em>, Forza fights to keep who he is from dissolving into what lives behind his eyes.
+        </p>
+
+        <div class="telemetry-strip" aria-label="Vital summary">
+          <div class="telemetry-cell">
+            <span class="telemetry-label">Homeworld</span>
+            <strong>Amber Krowe</strong>
+          </div>
+          <div class="telemetry-cell">
+            <span class="telemetry-label">Cover Alias</span>
+            <strong>“Liam” (Tier)</strong>
+          </div>
+          <div class="telemetry-cell">
+            <span class="telemetry-label">Signature Loadout</span>
+            <strong>Himmel &amp; Hölle</strong>
+          </div>
+          <div class="telemetry-cell">
+            <span class="telemetry-label">Canon Presence</span>
+            <strong>14+ Entries</strong>
+          </div>
+        </div>
+
+        <nav class="quick-nav" aria-label="Section shortcuts">
+          <a class="quick-pill is-active" href="#overview">Profile &amp; Morph</a>
+          <a class="quick-pill" href="#condition">Bloodtiger State</a>
+          <a class="quick-pill" href="#arsenal">Arsenal</a>
+          <a class="quick-pill" href="#relations">Relational Web</a>
+          <a class="quick-pill" href="#timeline">Life Arc</a>
+          <a class="quick-pill" href="#appearances">Chapters</a>
+        </nav>
+      </div>
+
+      <!-- Interactive Character Portrait Stage -->
+      <div class="portrait-stage">
+        <div class="portrait-frame">
+          <div class="frame-grid" aria-hidden="true"></div>
+          <div class="frame-ring" aria-hidden="true"></div>
+          <div class="frame-top-hud">
+            <span id="formHudTag" class="mono-label">FORM // BASELINE AMBER KROWEN</span>
+            <button id="expandPortraitBtn" class="btn-icon-mini" type="button" title="Inspect high-res artwork">⤢</button>
+          </div>
+
+          <div class="portrait-canvas">
+            <img
+              id="heroPortraitImg"
+              src="assets/forza-normal.webp"
+              alt="Forza Ninetails baseline Amber Krowen appearance with muted yellow and white fur"
+            />
+          </div>
+
+          <div class="portrait-caption-bar">
+            <div class="caption-meta">
+              <strong id="heroFormTitle">Baseline · Normal Coloration</strong>
+              <p id="heroFormDesc">Muted yellow &amp; white fur seen in pre-Birch flashbacks (Tisiphone Tower) and through Rio Narro’s POV prior to Jethro infection.</p>
+            </div>
+          </div>
+        </div>
+
+        <div class="form-switcher" role="tablist" aria-label="Character visual states">
+          <button class="form-btn is-active" type="button" role="tab" aria-selected="true" data-form="normal">
+            <span class="dot dot-amber"></span>
+            <span>Normal</span>
+          </button>
+          <button class="form-btn" type="button" role="tab" aria-selected="false" data-form="bloodtiger">
+            <span class="dot dot-crimson"></span>
+            <span>Bloodtiger</span>
+          </button>
+          <button class="form-btn" type="button" role="tab" aria-selected="false" data-form="gotanenks">
+            <span class="dot dot-gold"></span>
+            <span>Gotanenks</span>
+          </button>
+          <button class="form-btn" type="button" role="tab" aria-selected="false" data-form="shadow">
+            <span class="dot dot-violet"></span>
+            <span>Effigy</span>
+          </button>
+        </div>
+      </div>
+    </section>
+
+    <!-- Main Asymmetric Dossier Layout -->
+    <div class="dossier-layout">
+      <!-- Primary Content Column -->
+      <div class="dossier-main">
+        <!-- SECTION 1: Overview, Biology & Interactive Fur Morph -->
+        <section id="overview" class="dossier-section">
+          <div class="section-header">
+            <span class="section-kicker">01 // BIOMETRIC &amp; BEHAVIORAL FILE</span>
+            <h2>Overview, Lineage &amp; Visual Shift</h2>
+          </div>
+
+          <div class="callout-card callout-emerald">
+            <div class="callout-badge">NOTION BASELINE SUMMARY</div>
+            <p>
+              Forza Ninetails is an <strong>Amber Krowen</strong> (lapine / rabbit-like) former <strong>Shrike</strong> black-ops specialist whose adult life has been forged through covert operations on Amber Krowe, Sun Jin weapons R&amp;D captivity at <strong>RD10-003</strong>, and the ongoing psychic infection of a <strong>Shard of Jethro</strong>. Known in tactical circles for unnatural close-quarters speed and lethal precision, his defining internal crisis is the “Bloodtiger” pressure waiting behind his composure.
+            </p>
+          </div>
+
+          <div class="two-col-cards">
+            <article class="glass-card">
+              <div class="card-tag tag-amber">Species Lineage · Amber Krowen</div>
+              <h3>Native Stock of Amber Krowe</h3>
+              <p>
+                Amber Krowen make up ~90% of Amber Krowe’s ~32 billion inhabitants—the lapine-dominant majority (distinct from the 10% feline-hybrid Silver Krowen) from whose bureaucracy and civilization the <strong>Systems Alliance</strong> emerged.
+              </p>
+              <ul class="detail-list">
+                <li><strong>Physique:</strong> Lean, athletic reconnaissance and close-quarters build rather than heavy infantry bulk.</li>
+                <li><strong>Deep Root:</strong> Canon frames Krowen society as quietly cultivated across millennia by <strong>Tanuki</strong>.</li>
+                <li><strong>Visual Marker:</strong> Sharp blue eyes, white hair fringe, tall lapine ears, tactical layered harness &amp; dark scarf.</li>
+              </ul>
+            </article>
+
+            <article class="glass-card">
+              <div class="card-tag tag-slate">Psychology &amp; Temperament</div>
+              <h3>Mission Discipline vs. Cognitive Narrowing</h3>
+              <p>
+                Forza operates cleanest inside clear mission constraints—extract a squadmate, secure data, survive a kill box—and grows volatile in ambiguous social spaces where no clean tactical line exists.
+              </p>
+              <ul class="detail-list">
+                <li><strong>Pain Threshold:</strong> Exceptionally high tolerance for trauma, conditioning, and sustained combat fatigue.</li>
+                <li><strong>Pressure Response:</strong> Cognition narrows toward short-horizon survival when Jethro pressure spikes.</li>
+                <li><strong>Defining Virtue:</strong> Dogged, unexplainable <em>resistance</em>—refusing to disappear into the creature wearing his name.</li>
+              </ul>
+            </article>
+          </div>
+
+          <!-- Interactive Before/After Fur Coloration Comparator -->
+          <div class="compare-widget glass-card">
+            <div class="compare-header">
+              <div>
+                <span class="mono-label accent-crimson">ANOMALY // PERMANENT FUR ALTERATION</span>
+                <h3>Interactive Coloration Shift: Baseline → Bloodtiger</h3>
+                <p>Forza is the <strong>only observed Shard-infected person</strong> whose fur permanently shifts from muted yellow &amp; white to crimson red &amp; white—even when calm. Drag the divider below to inspect the exact physical shift.</p>
+              </div>
+              <div class="compare-presets">
+                <button class="chip-btn" type="button" data-compare="100">Full Normal</button>
+                <button class="chip-btn" type="button" data-compare="50">50 / 50 Split</button>
+                <button class="chip-btn" type="button" data-compare="0">Full Bloodtiger</button>
+              </div>
+            </div>
+
+            <div class="compare-stage" id="furCompareStage">
+              <img class="compare-img compare-base" src="assets/forza-bloodtiger.webp" alt="Post-infection Bloodtiger crimson red and white fur" />
+              <div class="compare-overlay" id="furCompareOverlay">
+                <img class="compare-img" src="assets/forza-normal.webp" alt="Pre-infection baseline muted yellow and white fur" />
+              </div>
+              <div class="compare-divider" id="furCompareDivider" aria-hidden="true">
+                <span class="divider-handle">⇄</span>
+              </div>
+              <span class="compare-badge badge-left">NORMAL · YELLOW &amp; WHITE</span>
+              <span class="compare-badge badge-right">BLOODTIGER · RED &amp; WHITE</span>
+              <input
+                id="furCompareRange"
+                class="compare-range"
+                type="range"
+                min="0"
+                max="100"
+                value="50"
+                aria-label="Compare Forza baseline fur vs Bloodtiger fur"
+              />
+            </div>
+          </div>
+        </section>
+
+        <!-- SECTION 2: Bloodtiger Condition & Shard of Jethro -->
+        <section id="condition" class="dossier-section">
+          <div class="section-header">
+            <span class="section-kicker">02 // PARASITIC PSYCHIC INFECTION</span>
+            <h2>The Bloodtiger State &amp; Shard Resistance</h2>
+          </div>
+
+          <div class="callout-card callout-crimson">
+            <div class="callout-badge">CANON RULE DISTINCTION</div>
+            <p>
+              A <strong>Shard of Jethro</strong> is <em>not</em> a physical object—it is a parasitic fragment of Jethro’s will living inside a host mind. <strong>“Bloodtiger”</strong> names the infected state itself, whether the bearer surrenders to predation or—like Forza—fights for every inch of agency. Shard-bearers cannot transmit shards to others; only a <strong>True Host</strong> propagates them.
+            </p>
+          </div>
+
+          <div class="hosts-grid">
+            <article class="host-card is-highlight">
+              <div class="host-top">
+                <img src="../../assets/images/chars/3003b680727b47e5a0f005571a2f2a04.webp" alt="Forza Ninetails" />
+                <div>
+                  <span class="host-role">Natural Resistor · Anomaly</span>
+                  <h4>Forza Ninetails</h4>
+                </div>
+              </div>
+              <p>The only known Shard-bearer capable of naturally resisting total collapse—even when separated from his anchor <strong>Shiinx</strong>. Only suffers rare lapses under severe duress.</p>
+              <div class="motif-pill">Dream Motif: <em>“Go back to sleep”</em> (resistance-forward)</div>
+            </article>
+
+            <article class="host-card">
+              <div class="host-top">
+                <img src="../../assets/images/chars/7acae7724f394eb78149658948e2273d.webp" alt="Kiara Quall" />
+                <div>
+                  <span class="host-role">Total Occupation · Foil</span>
+                  <h4>Kiara Quall</h4>
+                </div>
+              </div>
+              <p>Infected during the Esther Assault on Quall and immediately overwhelmed. Exhibits predatory calm, zero fur shift, and obsessive Shard-resonance fixation on Forza.</p>
+              <div class="motif-pill">Dream Motif: <em>“Don’t wake up”</em> (surrender-forward)</div>
+            </article>
+
+            <article class="host-card">
+              <div class="host-top">
+                <img src="../../assets/images/chars/aa3b5c4d2d134d7fb524324427a578a1.webp" alt="Majora" />
+                <div>
+                  <span class="host-role">Slow Cumulative Snap</span>
+                  <h4>Majora</h4>
+                </div>
+              </div>
+              <p>Endured gradual, suppressed buildup while anchoring <strong>Flarion</strong> before catastrophic psychological collapse triggered the First Battle of Eveny (SAC 0017).</p>
+              <div class="motif-pill">Pathology: Slow accumulation → sudden break</div>
+            </article>
+
+            <article class="host-card">
+              <div class="host-top">
+                <img src="../../assets/images/chars/eeabf29b0e854ee2ac09d1056df1bdfe.webp" alt="Akima Ciberling" />
+                <div>
+                  <span class="host-role">Volatile Compatibility</span>
+                  <h4>Akima Ciberling</h4>
+                </div>
+              </div>
+              <p>Briefly infected during <em>Sunset</em>; her existing violent instincts aligned so closely with Jethro’s impulses that her outward demeanor scarcely changed—catching Jethro’s notice.</p>
+              <div class="motif-pill">Pathology: Seamless pre-aligned appetite</div>
+            </article>
+          </div>
+
+          <!-- Deep Spoiler Box inside Section 2 -->
+          <div class="spoiler-block" data-spoiler-block>
+            <div class="spoiler-curtain">
+              <span class="spoiler-lock-icon">🔒</span>
+              <div>
+                <strong>Classified Appendix: Origin of Infection, Eveny Resonance &amp; Station Purge</strong>
+                <p>Contains major plot details from <em>RSR - Bloodtiger</em> (Battle at Birch, Second Battle of Eveny, and Sun Jin Station climax).</p>
+              </div>
+              <button class="btn-unlock-inline" type="button">Unlock Full Lore</button>
+            </div>
+            <div class="spoiler-payload">
+              <h4>How Forza Was Infected &amp; Purged in Part 1</h4>
+              <ul class="detail-list">
+                <li><strong>Origin — Battle at Birch (10.20.40):</strong> When Sun Jin armor and troops cornered Forza and Rio Narro in Birch, <strong>Flarion</strong> (Jethro’s active True Host) intervened and physically touched Forza to teleport him to safety on Tier. That direct contact unintentionally seeded the Shard into Forza.</li>
+                <li><strong>Proximity Excitation on Eveny (3.09.41):</strong> Inside Sanctus’s Grand Hall, Flarion’s imminent Jethro-forward arrival caused Forza’s Shard to become violently “excited,” triggering panic hallucinations just as Bezekira revealed where <em>Rainru</em> was hidden.</li>
+                <li><strong>The Nightfall Purge (3.10.41):</strong> At <em>Sun Jin Station</em>, after Kiara forced a blackout lapse with <em>“Go back to sleep!”</em>, dark-Forza prioritized Shiinx’s life and battered Kiara until Shiinx drove <strong>Rainru</strong> through both combatants at once—expelling both Shards into an amalgam horror that Forza and Kiara slayed together.</li>
+              </ul>
+            </div>
+          </div>
+        </section>
+
+        <!-- SECTION 3: Combat Doctrine & Signature Arsenal -->
+        <section id="arsenal" class="dossier-section">
+          <div class="section-header">
+            <span class="section-kicker">03 // COMBAT DOCTRINE &amp; RELIC HARDWARE</span>
+            <h2>Signature Arsenal &amp; Sōyō-Ryū Style</h2>
+          </div>
+
+          <div class="arsenal-tabs" role="tablist" aria-label="Weapon and armor systems">
+            <button class="arsenal-tab is-active" type="button" role="tab" aria-selected="true" data-weapon="blades">
+              ⚔️ Himmel &amp; Hölle
+            </button>
+            <button class="arsenal-tab" type="button" role="tab" aria-selected="false" data-weapon="gotanenks">
+              🛡️ Gotanenks Armor
+            </button>
+            <button class="arsenal-tab is-locked-tab" type="button" role="tab" aria-selected="false" data-weapon="rainru">
+              🔒 Rainru Constraint
+            </button>
+          </div>
+
+          <div id="arsenalPanel" class="arsenal-panel glass-card">
+            <!-- Populated dynamically by app.js -->
+          </div>
+        </section>
+
+        <!-- SECTION 4: Relational Web -->
+        <section id="relations" class="dossier-section">
+          <div class="section-header">
+            <span class="section-kicker">04 // INTERPERSONAL &amp; FACTIONS GRAPH</span>
+            <h2>Relational Web Across the Setting</h2>
+          </div>
+
+          <div class="relation-controls">
+            <div class="filter-pills" role="group" aria-label="Filter relationships">
+              <button class="filter-pill is-active" type="button" data-rel-filter="all">All Connections</button>
+              <button class="filter-pill" type="button" data-rel-filter="ally">Allies &amp; Anchors</button>
+              <button class="filter-pill" type="button" data-rel-filter="handler">Command &amp; Captors</button>
+              <button class="filter-pill" type="button" data-rel-filter="cosmic">Adversaries &amp; Cosmic</button>
+            </div>
+            <span class="mono-label subtle-note">Select any card to inspect full relationship notes</span>
+          </div>
+
+          <div id="relationGrid" class="relation-grid">
+            <!-- Cards rendered by app.js -->
+          </div>
+
+          <div id="relationInspector" class="relation-inspector glass-card" aria-live="polite">
+            <!-- Active relationship dossier rendered by app.js -->
+          </div>
+        </section>
+
+        <!-- SECTION 5: Chronological Life Arc & Events -->
+        <section id="timeline" class="dossier-section">
+          <div class="section-header">
+            <span class="section-kicker">05 // CHRONOLOGICAL RECORD (SAC 0010–0041)</span>
+            <h2>Timeline &amp; Canon Event Nodes</h2>
+          </div>
+
+          <div class="filter-pills era-pills" role="group" aria-label="Filter timeline by era">
+            <button class="filter-pill is-active" type="button" data-era="all">All Eras</button>
+            <button class="filter-pill" type="button" data-era="shrike">Shrike Era (0010–0038)</button>
+            <button class="filter-pill" type="button" data-era="captivity">RD10-003 &amp; Birch (0038–0040)</button>
+            <button class="filter-pill" type="button" data-era="tier">Tier &amp; Eveny (0041)</button>
+          </div>
+
+          <ol id="timelineTrack" class="timeline-track">
+            <!-- Populated dynamically by app.js -->
+          </ol>
+        </section>
+
+        <!-- SECTION 6: Story & Chapter Appearances -->
+        <section id="appearances" class="dossier-section">
+          <div class="section-header">
+            <span class="section-kicker">06 // READING ORDER &amp; APPEARANCES</span>
+            <h2>Featured &amp; POV Chapters</h2>
+          </div>
+
+          <div class="chapters-toolbar">
+            <div class="filter-pills" role="group" aria-label="Chapter filter">
+              <button class="filter-pill is-active" type="button" data-ch-filter="all">All Entries (14)</button>
+              <button class="filter-pill" type="button" data-ch-filter="pov">Forza POV Only (8)</button>
+              <button class="filter-pill" type="button" data-ch-filter="codex">Codex &amp; Side (5)</button>
+            </div>
+            <div class="sort-toggle">
+              <button id="chSortStory" class="chip-btn is-active" type="button" data-ch-sort="story">Story Order</button>
+              <button id="chSortChrono" class="chip-btn" type="button" data-ch-sort="chrono">Chronological Date</button>
+            </div>
+          </div>
+
+          <div id="appearancesGrid" class="appearances-grid">
+            <!-- Rendered by app.js -->
+          </div>
+        </section>
+      </div>
+
+      <!-- Sticky Right Rail: Wiki Data Slate -->
+      <aside class="infobox-rail" aria-label="Character quick dossier">
+        <div class="infobox-card glass-card">
+          <div class="infobox-head">
+            <img class="infobox-avatar" src="../../assets/images/chars/3003b680727b47e5a0f005571a2f2a04.webp" alt="Forza Ninetails icon" />
+            <div>
+              <span class="mono-label accent-amber">WIKI DATA SLATE</span>
+              <h3>Forza Ninetails</h3>
+            </div>
+          </div>
+
+          <dl class="infobox-dl">
+            <div>
+              <dt>Birthdate</dt>
+              <dd>9.17.10 <span class="muted">(SAC 0010)</span></dd>
+            </div>
+            <div>
+              <dt>Aliases</dt>
+              <dd>
+                <span class="tag-mini">Pangolin 1</span>
+                <span class="tag-mini">Bloodtiger</span>
+                <span class="tag-mini">“Liam”</span>
+              </dd>
+            </div>
+            <div>
+              <dt>Species</dt>
+              <dd>Krowen → Amber Krowen <span class="muted">(Lapine)</span></dd>
+            </div>
+            <div>
+              <dt>Home Planet</dt>
+              <dd>Amber Krowe <span class="muted">(Alliance HQ)</span></dd>
+            </div>
+            <div>
+              <dt>Fur Pattern</dt>
+              <dd>
+                <span class="swatch swatch-yellow"></span> Muted Yellow &amp; White<br />
+                <span class="swatch swatch-red"></span> Crimson Red &amp; White <span class="muted">(Post-Infection)</span>
+              </dd>
+            </div>
+            <div>
+              <dt>Organizations</dt>
+              <dd class="org-tags">
+                <span class="tag-mini">Shrike (Former)</span>
+                <span class="tag-mini">Asuya Co.</span>
+                <span class="tag-mini">Systems Alliance</span>
+              </dd>
+            </div>
+            <div>
+              <dt>Weapons</dt>
+              <dd>Himmel &amp; Hölle · Gotanenks Armor</dd>
+            </div>
+            <div>
+              <dt>Primary Stories</dt>
+              <dd>RSR - Bloodtiger · RSR Pt. 2 - Sunset · Codex Lucentium</dd>
+            </div>
+          </dl>
+
+          <div class="stat-bars">
+            <div class="mono-label" style="margin-bottom:8px;">FIELD PROFILE TELEMETRY</div>
+            <div class="bar-row">
+              <span>Speed &amp; CQC Lethality</span>
+              <div class="bar-track"><div class="bar-fill fill-amber" style="width:94%"></div></div>
+            </div>
+            <div class="bar-row">
+              <span>Shard Willpower Resistance</span>
+              <div class="bar-track"><div class="bar-fill fill-emerald" style="width:91%"></div></div>
+            </div>
+            <div class="bar-row">
+              <span>Pain &amp; Trauma Endurance</span>
+              <div class="bar-track"><div class="bar-fill fill-crimson" style="width:88%"></div></div>
+            </div>
+            <div class="bar-row">
+              <span>Social Ambiguity Comfort</span>
+              <div class="bar-track"><div class="bar-fill fill-violet" style="width:36%"></div></div>
+            </div>
+          </div>
+
+          <div class="gallery-strip">
+            <div class="mono-label" style="margin-bottom:8px;">OFFICIAL ART ARCHIVE</div>
+            <div class="thumb-grid">
+              <button class="gallery-thumb" type="button" data-gallery="0" title="Baseline Stance — Yellow & White">
+                <img src="assets/forza-stance.webp" alt="Forza arms crossed yellow and white" />
+              </button>
+              <button class="gallery-thumb" type="button" data-gallery="1" title="Bloodtiger Shift — Crimson & White">
+                <img src="assets/forza-stance-bt.webp" alt="Forza arms crossed crimson and white" />
+              </button>
+              <button class="gallery-thumb" type="button" data-gallery="2" title="Gotanenks Relic Cloak">
+                <img src="assets/forza-gotanenks.webp" alt="Forza in hooded Gotanenks Armor" />
+              </button>
+              <button class="gallery-thumb" type="button" data-gallery="3" title="Shadow Effigy with Hölle">
+                <img src="assets/forza-shadow.webp" alt="Shadow effigy of Forza holding glowing Hölle" />
+              </button>
+              <button class="gallery-thumb" type="button" data-gallery="4" title="Side Profile Study">
+                <img src="assets/forza-profile.webp" alt="Forza side profile" />
+              </button>
+              <button class="gallery-thumb" type="button" data-gallery="5" title="Normal Transparent Render">
+                <img src="assets/forza-normal.webp" alt="Forza transparent normal artwork" />
+              </button>
+            </div>
+          </div>
+
+          <div class="rail-footer-links">
+            <a class="btn-solid-link" href="https://www.notion.so/3003b680727b47e5a0f005571a2f2a04" target="_blank" rel="noopener noreferrer">
+              Open Original Notion Page ↗
+            </a>
+            <a class="btn-outline-link" href="../../chapters/">
+              Filter Forza in Chapter Chronicle →
+            </a>
+          </div>
+        </div>
+      </aside>
+    </div>
+  </main>
+
+  <footer class="site-footer">
+    <div class="footer-inner">
+      <p>Red Sun Rising Wiki · Character Dossier Prototype (<code>characters/forza-ninetails/</code>) · Sources synced from official Notion wiki records.</p>
+      <div class="footer-links">
+        <a href="../../index.html">Story Portal</a>
+        <a href="../../chapters/">Chapter Chronicle</a>
+        <a href="../../codex-somniantium/">Codex Somniantium</a>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Spoiler Warning Confirmation Dialog -->
+  <div id="spoilerModalBackdrop" class="modal-backdrop" hidden>
+    <div class="modal-dialog spoiler-dialog" role="dialog" aria-modal="true" aria-labelledby="spoilerModalTitle">
+      <div class="modal-header">
+        <div>
+          <span class="mono-label accent-crimson">CLEARANCE ESCALATION</span>
+          <h3 id="spoilerModalTitle">Unlock Deep Canon &amp; Bloodtiger Spoilers?</h3>
+        </div>
+        <button id="spoilerCancelX" class="modal-close" type="button" aria-label="Close">✕</button>
+      </div>
+      <p class="modal-copy">
+        Forza’s main Notion profile is intentionally kept <strong>Spoiler-Free</strong>. Unlocking full clearance reveals plot twists pulled across connected wiki pages—including <strong>Ukatan’s betrayal</strong>, <strong>Skithix’s capture</strong>, <strong>Flarion’s infection vector at Birch</strong>, and the <strong>Sun Jin Station finale</strong> of <em>RSR - Bloodtiger</em>.
+      </p>
+      <div class="modal-actions">
+        <button id="spoilerCancelBtn" class="btn-ghost" type="button">Keep Spoiler-Free</button>
+        <button id="spoilerConfirmBtn" class="btn-danger" type="button">I Understand — Unlock Full Lore</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Art Archive Lightbox Dialog -->
+  <div id="galleryModalBackdrop" class="modal-backdrop" hidden>
+    <div class="modal-dialog gallery-dialog" role="dialog" aria-modal="true" aria-labelledby="galleryModalTitle">
+      <div class="modal-header">
+        <div>
+          <span id="galleryModalKicker" class="mono-label accent-amber">ART ARCHIVE</span>
+          <h3 id="galleryModalTitle">Artwork Title</h3>
+        </div>
+        <button id="galleryCloseBtn" class="modal-close" type="button" aria-label="Close artwork viewer">✕</button>
+      </div>
+      <div class="gallery-stage">
+        <button id="galleryPrevBtn" class="gallery-nav" type="button" aria-label="Previous artwork">‹</button>
+        <img id="galleryModalImg" src="" alt="" />
+        <button id="galleryNextBtn" class="gallery-nav" type="button" aria-label="Next artwork">›</button>
+      </div>
+      <p id="galleryModalCaption" class="modal-copy"></p>
+    </div>
+  </div>
+
+  <script src="app.js?v=2"></script>
+</body>
+</html>
