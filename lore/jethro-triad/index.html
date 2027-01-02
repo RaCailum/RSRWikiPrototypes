@@ -9,7 +9,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@500;600;700&family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,400;1,600&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet" />
-  <link rel="stylesheet" href="styles.css?v=1" />
+  <link rel="stylesheet" href="styles.css?v=2" />
 </head>
 <body data-triad-focus="pairing">
   <div class="cosmos-backdrop" aria-hidden="true">
@@ -98,6 +98,7 @@
           <a class="quick-pill" href="#escalation">4-Stage Escalation</a>
           <a class="quick-pill" href="#propagation">Propagation &amp; Rules</a>
           <a class="quick-pill" href="#roster">Known Bearers</a>
+          <a class="quick-pill" href="#codex-signals">Codex Somniantium</a>
           <a class="quick-pill" href="#origins">Myth &amp; Blueprint</a>
         </nav>
       </div>
@@ -407,10 +408,41 @@
       </div>
     </section>
 
-    <!-- SECTION 5: Mythic Origins + Notion Editorial Blueprint -->
+    <!-- SECTION 5: Codex Somniantium — Voices From Inside the Dream -->
+    <section id="codex-signals" class="triad-section">
+      <div class="section-header">
+        <span class="section-kicker">05 // THE DREAM SIGNAL ARCHIVE</span>
+        <h2>Codex Somniantium: Hearing Jethro &amp; His Shards Speak</h2>
+      </div>
+
+      <div class="callout-card callout-violet">
+        <div class="callout-badge">WHO NARRATES THE 20 REVERIES?</div>
+        <p>
+          <em>Codex Somniantium</em> (literally <strong>“Codex of Dreams”</strong>) is not detached worldbuilding poetry. Across all <strong>20 entries</strong>, the narrator is almost always either <strong>Jethro himself</strong> or an active <strong>Shard of Jethro whispering from inside a Bloodtiger host</strong>—with only a <strong>handful of spoiler-guarded exceptions</strong> spoken by other obscured voices.
+        </p>
+      </div>
+
+      <div class="codex-bridge-bar">
+        <div class="filter-pills" role="group" aria-label="Filter Codex Somniantium narrator voices">
+          <button class="filter-pill is-active" type="button" data-codex-filter="all">All Triad Signals (8)</button>
+          <button class="filter-pill" type="button" data-codex-filter="shard">🩸 Shard Inside a Host (4)</button>
+          <button class="filter-pill" type="button" data-codex-filter="jethro">🌑 Jethro Prime (2)</button>
+          <button class="filter-pill" type="button" data-codex-filter="exception">🔒 Guarded Exceptions (2)</button>
+        </div>
+        <a class="notion-chip-link codex-portal-link" href="../../codex-somniantium/">
+          Open Full Codex Somniantium Archive (20 Reveries) →
+        </a>
+      </div>
+
+      <div id="codexSignalGrid" class="codex-signal-grid">
+        <!-- Rendered dynamically by app.js -->
+      </div>
+    </section>
+
+    <!-- SECTION 6: Mythic Origins + Notion Editorial Blueprint -->
     <section id="origins" class="triad-section">
       <div class="section-header">
-        <span class="section-kicker">05 // COSMOLOGY &amp; WIKI ARCHITECTURE</span>
+        <span class="section-kicker">06 // COSMOLOGY &amp; WIKI ARCHITECTURE</span>
         <h2>Deep Origin, Open Mysteries &amp; 3-Page Notion Split</h2>
       </div>
 
@@ -492,6 +524,7 @@
       <p>Red Sun Rising Wiki · <code>lore/jethro-triad/</code> Prototype · Built from Jethro, Shard of Jethro, and Bloodtiger Notion records.</p>
       <div class="footer-links">
         <a href="../../index.html">Story Portal</a>
+        <a href="../../codex-somniantium/">Codex Somniantium</a>
         <a href="../../characters/forza-ninetails/">Forza Dossier</a>
         <a href="../../chapters/">Chapter Chronicle</a>
       </div>
@@ -518,6 +551,6 @@
     </div>
   </div>
 
-  <script src="app.js?v=2"></script>
+  <script src="app.js?v=3"></script>
 </body>
 </html>

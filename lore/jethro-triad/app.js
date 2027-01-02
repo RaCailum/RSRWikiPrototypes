@@ -157,10 +157,98 @@
     }
   ];
 
+  const CODEX_SIGNALS = [
+    {
+      id: 'REVERIE II · MEMORY RECALL',
+      voice: 'shard',
+      voiceLabel: '🩸 Shard Inside a Host',
+      title: 'The Quiet Infection Enters',
+      quote: '“I came as a thought first. A pressure behind the eyes of something living… A quiet infection that learns how to sleep, to steer from the margins down in the deep! Go back to sleep.”',
+      note: 'Spoken directly from a Shard slipping behind a vessel’s eyes as warmth—tightening its grip to teach the rhythm and ending on the exact sleep command heard inside Forza.',
+      href: '../../codex-somniantium/#reverie-2',
+      linkLabel: 'Open Reverie II →'
+    },
+    {
+      id: 'REVERIE IX · TAXIS',
+      voice: 'shard',
+      voiceLabel: '🩸 Shard Inside a Host',
+      title: 'The Shear & The Bloodtiger',
+      quote: '“I came into being like ash deciding it was a star. Not a birth. A shear. I won. He became the animal. He became the Bloodtiger.”',
+      note: 'Defines what a Shard actually is in first person: not a separate creature born naturally, but a severed splinter winning instant control and turning its host into a Bloodtiger.',
+      href: '../../codex-somniantium/#reverie-9',
+      linkLabel: 'Open Reverie IX →'
+    },
+    {
+      id: 'REVERIE XI · XVII',
+      voice: 'shard',
+      voiceLabel: '🩸 Shard Inside a Host',
+      title: 'Inside Forza, Watching Shiinx',
+      quote: '“A no that has another heartbeat behind it. A wall made of being seen… Love is a door that swings the wrong way for me.”',
+      note: 'Captures a baffled Shard colliding with Forza’s anomalous refusal to snap—noticing Shiinx’s bond blocking the takeover while insisting <em>“He will remember that I always win.”</em>',
+      href: '../../codex-somniantium/#reverie-11',
+      linkLabel: 'Open Reverie XI →'
+    },
+    {
+      id: 'REVERIE XIII · TAXIS',
+      voice: 'shard',
+      voiceLabel: '🩸 Shard Inside a Host',
+      title: 'The Unmasked Weapon',
+      quote: '“The Bloodtiger is not a mask. It is your weapon. The Bloodtiger only taught the body how to stop pretending it wasn’t.”',
+      note: 'A Shard whispering straight to a vessel’s existing hunger—framing Bloodtiger transformation not as foreign hijacking, but as stripping away restraint.',
+      href: '../../codex-somniantium/#reverie-13',
+      linkLabel: 'Open Reverie XIII →'
+    },
+    {
+      id: 'REVERIE XVIII · STANDARD',
+      voice: 'jethro',
+      voiceLabel: '🌑 Jethro Prime',
+      title: 'The Patient Architect',
+      quote: '“He wears a face the void approves of. Ukatan. Ukatan has spent an eternity learning to wait. Good. So have I.”',
+      note: 'Jethro himself stepping above single Bloodtiger vessels to size up ancient cosmic players across eras.',
+      href: '../../codex-somniantium/#reverie-18',
+      linkLabel: 'Open Reverie XVIII →'
+    },
+    {
+      id: 'REVERIE VI · ENTAXIS',
+      voice: 'jethro',
+      voiceLabel: '🌑 Jethro Prime',
+      title: 'The Origin & Self-Naming',
+      primerTitle: 'Entaxis Signal (Full Lore Guarded)',
+      quote: '“You are Tanuki, the guardian of Varuna’s Red Matter… and I’ll call myself Jethro.”',
+      primerQuote: '“Light came first. Not dawn. Not flame…”',
+      note: 'Jethro’s central voice recalling the moment the Red-born spirit settled inside first True Host <strong>Tanuki</strong> and chose its own name.',
+      primerNote: 'Early origin log spoken by Jethro himself. Unlock <strong>Full Lore</strong> in the top bar to reveal who sheltered it and how the name “Jethro” was chosen.',
+      href: '../../codex-somniantium/#reverie-6',
+      linkLabel: 'Open Reverie VI →',
+      requiresUnlock: true
+    },
+    {
+      id: 'REVERIE VII · EXCEPTION',
+      voice: 'exception',
+      voiceLabel: '🔒 Guarded Exception',
+      title: 'Outside the Jethro Chorus',
+      quote: '“I found the red flame. Abandoned. Waiting. I took it. Bells ring. Deep. Long. Far. Calling.”',
+      note: 'One of the rare entries <strong>not</strong> narrated by Jethro or a Shard inside a Bloodtiger. Identifying who speaks here is an intentional story spoiler—so the voice stays redacted.',
+      href: '../../codex-somniantium/#reverie-7',
+      linkLabel: 'Inspect Reverie VII →'
+    },
+    {
+      id: 'REVERIE VIII · ANOMALY',
+      voice: 'exception',
+      voiceLabel: '🔒 Guarded Exception',
+      title: 'Lost & Non-Shard Exceptions',
+      quote: '“REVERIE VIII — DESTROYED. Signal unrecoverable from archive receiver.”',
+      note: 'Alongside destroyed signal logs, a small handful of the 20 Reveries break the Jethro/Shard pattern entirely—reserved for outside figures whose identities unlock later.',
+      href: '../../codex-somniantium/#reverie-8',
+      linkLabel: 'Inspect Reverie VIII →'
+    }
+  ];
+
   const state = {
     focus: 'pairing',
     stage: 0,
     caseFilter: 'all',
+    codexFilter: 'all',
     loreUnlocked: false
   };
 
@@ -168,6 +256,7 @@
   const diagramFocusTag = document.getElementById('diagramFocusTag');
   const simulatorViewport = document.getElementById('simulatorViewport');
   const caseGrid = document.getElementById('caseGrid');
+  const codexSignalGrid = document.getElementById('codexSignalGrid');
 
   const clearanceToggleBtn = document.getElementById('clearanceToggleBtn');
   const heroSpoilerBadge = document.getElementById('heroSpoilerBadge');
@@ -267,6 +356,39 @@
     `).join('');
   }
 
+  function renderCodexSignals() {
+    if (!codexSignalGrid) return;
+    const items = state.codexFilter === 'all'
+      ? CODEX_SIGNALS
+      : CODEX_SIGNALS.filter((sig) => sig.voice === state.codexFilter);
+
+    codexSignalGrid.innerHTML = items.map((sig) => {
+      const guarded = sig.requiresUnlock && !state.loreUnlocked;
+      const title = guarded ? sig.primerTitle : sig.title;
+      const quote = guarded ? sig.primerQuote : sig.quote;
+      const note = guarded ? sig.primerNote : sig.note;
+      const actionHtml = guarded
+        ? `<button class="btn-unlock-inline" type="button">Unlock Full Lore</button>`
+        : `<a class="signal-link" href="${sig.href}">${sig.linkLabel}</a>`;
+
+      return `
+        <article class="signal-card is-${sig.voice}">
+          <div class="signal-card-top">
+            <span class="signal-id">${sig.id}</span>
+            <span class="signal-voice-badge voice-${sig.voice}">${sig.voiceLabel}</span>
+          </div>
+          <h4>${title}</h4>
+          <blockquote class="signal-quote">${quote}</blockquote>
+          <p class="signal-note">${note}</p>
+          <div class="signal-foot">
+            <span style="color:var(--text-muted);">${guarded ? 'Book 1 Primer Safe' : 'Codex Archive Signal'}</span>
+            ${actionHtml}
+          </div>
+        </article>
+      `;
+    }).join('');
+  }
+
   function syncClearance() {
     document.body.classList.toggle('lore-unlocked', state.loreUnlocked);
     clearanceToggleBtn.classList.toggle('is-unlocked', state.loreUnlocked);
@@ -276,6 +398,7 @@
 
     heroSpoilerBadge.className = state.loreUnlocked ? 'pill pill-spoiler' : 'pill pill-safe';
     heroSpoilerBadge.textContent = state.loreUnlocked ? '🔓 Full Lore Unlocked' : '🛡️ Book 1 Primer';
+    renderCodexSignals();
   }
 
   function openModal() {
@@ -311,6 +434,14 @@
     });
   });
 
+  document.querySelectorAll('[data-codex-filter]').forEach((pill) => {
+    pill.addEventListener('click', () => {
+      state.codexFilter = pill.dataset.codexFilter;
+      document.querySelectorAll('[data-codex-filter]').forEach((p) => p.classList.toggle('is-active', p === pill));
+      renderCodexSignals();
+    });
+  });
+
   clearanceToggleBtn.addEventListener('click', () => {
     if (state.loreUnlocked) {
       state.loreUnlocked = false;
@@ -319,8 +450,10 @@
       openModal();
     }
   });
-  document.querySelectorAll('.btn-unlock-inline').forEach((btn) => {
-    btn.addEventListener('click', openModal);
+  document.addEventListener('click', (e) => {
+    if (e.target.closest('.btn-unlock-inline')) {
+      openModal();
+    }
   });
   spoilerConfirmBtn.addEventListener('click', () => {
     state.loreUnlocked = true;
@@ -340,4 +473,5 @@
   setTriadFocus('pairing');
   renderSimulator(0);
   renderCases();
+  renderCodexSignals();
 })();
