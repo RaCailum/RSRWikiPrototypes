@@ -160,87 +160,87 @@
   const CODEX_SIGNALS = [
     {
       id: 'REVERIE II · MEMORY RECALL',
-      voice: 'shard',
-      voiceLabel: '🩸 Shard Inside a Host',
-      title: 'The Quiet Infection Enters',
+      motif: 'sleep',
+      motifLabel: '🕯️ Sleep & Rhythm',
+      title: 'The Quiet Infection',
       quote: '“I came as a thought first. A pressure behind the eyes of something living… A quiet infection that learns how to sleep, to steer from the margins down in the deep! Go back to sleep.”',
-      note: 'Spoken directly from a Shard slipping behind a vessel’s eyes as warmth—tightening its grip to teach the rhythm and ending on the exact sleep command heard inside Forza.',
+      note: 'Drops straight into the cadence of something slipping behind a host’s eyes—echoing the exact <em>“Go back to sleep”</em> motif that dogs Forza without ever naming who speaks.',
       href: '../../codex-somniantium/#reverie-2',
-      linkLabel: 'Open Reverie II →'
+      linkLabel: 'Read Reverie II →'
     },
     {
       id: 'REVERIE IX · TAXIS',
-      voice: 'shard',
-      voiceLabel: '🩸 Shard Inside a Host',
+      motif: 'sleep',
+      motifLabel: '🕯️ Sleep & Rhythm',
       title: 'The Shear & The Bloodtiger',
       quote: '“I came into being like ash deciding it was a star. Not a birth. A shear. I won. He became the animal. He became the Bloodtiger.”',
-      note: 'Defines what a Shard actually is in first person: not a separate creature born naturally, but a severed splinter winning instant control and turning its host into a Bloodtiger.',
+      note: 'Sketches an event and a victory through the shadow’s own eyes—framing a Bloodtiger’s snap not from the victim’s side, but from the force that takes hold.',
       href: '../../codex-somniantium/#reverie-9',
-      linkLabel: 'Open Reverie IX →'
-    },
-    {
-      id: 'REVERIE XI · XVII',
-      voice: 'shard',
-      voiceLabel: '🩸 Shard Inside a Host',
-      title: 'Inside Forza, Watching Shiinx',
-      quote: '“A no that has another heartbeat behind it. A wall made of being seen… Love is a door that swings the wrong way for me.”',
-      note: 'Captures a baffled Shard colliding with Forza’s anomalous refusal to snap—noticing Shiinx’s bond blocking the takeover while insisting <em>“He will remember that I always win.”</em>',
-      href: '../../codex-somniantium/#reverie-11',
-      linkLabel: 'Open Reverie XI →'
+      linkLabel: 'Read Reverie IX →'
     },
     {
       id: 'REVERIE XIII · TAXIS',
-      voice: 'shard',
-      voiceLabel: '🩸 Shard Inside a Host',
-      title: 'The Unmasked Weapon',
+      motif: 'sleep',
+      motifLabel: '🕯️ Sleep & Rhythm',
+      title: 'Appetite & Weapon',
       quote: '“The Bloodtiger is not a mask. It is your weapon. The Bloodtiger only taught the body how to stop pretending it wasn’t.”',
-      note: 'A Shard whispering straight to a vessel’s existing hunger—framing Bloodtiger transformation not as foreign hijacking, but as stripping away restraint.',
+      note: 'Speaks in the persuasive logic of the predator—blurring where an outside whisper ends and the host’s own aggression begins.',
       href: '../../codex-somniantium/#reverie-13',
-      linkLabel: 'Open Reverie XIII →'
+      linkLabel: 'Read Reverie XIII →'
+    },
+    {
+      id: 'REVERIE XI · STANDARD',
+      motif: 'watcher',
+      motifLabel: '👁️ Watcher’s Lens',
+      title: 'Another Heartbeat Behind the No',
+      quote: '“A no that has another heartbeat behind it. A wall made of being seen. He will remember that I always win.”',
+      note: 'Reads like an unseen presence testing an unexpected refusal—hinting at someone resisting from within because of another bond.',
+      href: '../../codex-somniantium/#reverie-11',
+      linkLabel: 'Read Reverie XI →'
+    },
+    {
+      id: 'REVERIE XVII · STANDARD',
+      motif: 'watcher',
+      motifLabel: '👁️ Watcher’s Lens',
+      title: 'Before the Eyes Do',
+      quote: '“He recognizes her before the eyes do. Love is a door that swings the wrong way for me.”',
+      note: 'Observes quiet human attachment from the wrong side of the glass—dropping subtle clues about who is being watched without spelling out the narrator.',
+      href: '../../codex-somniantium/#reverie-17',
+      linkLabel: 'Read Reverie XVII →'
     },
     {
       id: 'REVERIE XVIII · STANDARD',
-      voice: 'jethro',
-      voiceLabel: '🌑 Jethro Prime',
-      title: 'The Patient Architect',
+      motif: 'watcher',
+      motifLabel: '👁️ Watcher’s Lens',
+      title: 'A Face the Void Approves Of',
       quote: '“He wears a face the void approves of. Ukatan. Ukatan has spent an eternity learning to wait. Good. So have I.”',
-      note: 'Jethro himself stepping above single Bloodtiger vessels to size up ancient cosmic players across eras.',
+      note: 'Pulls outward across epochs to measure ancient players—leaving the reader to weigh whether this voice matches the ones haunting smaller vessels.',
       href: '../../codex-somniantium/#reverie-18',
-      linkLabel: 'Open Reverie XVIII →'
+      linkLabel: 'Read Reverie XVIII →'
     },
     {
       id: 'REVERIE VI · ENTAXIS',
-      voice: 'jethro',
-      voiceLabel: '🌑 Jethro Prime',
-      title: 'The Origin & Self-Naming',
+      motif: 'origin',
+      motifLabel: '🔥 Ash & Flame',
+      title: 'Entaxis — Where the Name Surfaces',
       primerTitle: 'Entaxis Signal (Full Lore Guarded)',
       quote: '“You are Tanuki, the guardian of Varuna’s Red Matter… and I’ll call myself Jethro.”',
       primerQuote: '“Light came first. Not dawn. Not flame…”',
-      note: 'Jethro’s central voice recalling the moment the Red-born spirit settled inside first True Host <strong>Tanuki</strong> and chose its own name.',
-      primerNote: 'Early origin log spoken by Jethro himself. Unlock <strong>Full Lore</strong> in the top bar to reveal who sheltered it and how the name “Jethro” was chosen.',
+      note: 'One of the rare moments where the veil lifts and the speaker names himself <strong>Jethro</strong> outright—confirming whose shadow looms over much of the archive, though not all of it.',
+      primerNote: 'An early fragment guarded from Book 1 spoilers. Unlock <strong>Full Lore</strong> to see the rare entry where a voice in the Codex actually drops a name.',
       href: '../../codex-somniantium/#reverie-6',
-      linkLabel: 'Open Reverie VI →',
+      linkLabel: 'Read Reverie VI →',
       requiresUnlock: true
     },
     {
-      id: 'REVERIE VII · EXCEPTION',
-      voice: 'exception',
-      voiceLabel: '🔒 Guarded Exception',
-      title: 'Outside the Jethro Chorus',
+      id: 'REVERIE VII · STANDARD',
+      motif: 'origin',
+      motifLabel: '🔥 Ash & Flame',
+      title: 'Abandoned Flame & Distant Bells',
       quote: '“I found the red flame. Abandoned. Waiting. I took it. Bells ring. Deep. Long. Far. Calling.”',
-      note: 'One of the rare entries <strong>not</strong> narrated by Jethro or a Shard inside a Bloodtiger. Identifying who speaks here is an intentional story spoiler—so the voice stays redacted.',
+      note: 'Another sparse first-person memory amid falling ash and bells—left deliberately unattributed so readers must decide whether every “I” in the Codex is the same speaker.',
       href: '../../codex-somniantium/#reverie-7',
-      linkLabel: 'Inspect Reverie VII →'
-    },
-    {
-      id: 'REVERIE VIII · ANOMALY',
-      voice: 'exception',
-      voiceLabel: '🔒 Guarded Exception',
-      title: 'Lost & Non-Shard Exceptions',
-      quote: '“REVERIE VIII — DESTROYED. Signal unrecoverable from archive receiver.”',
-      note: 'Alongside destroyed signal logs, a small handful of the 20 Reveries break the Jethro/Shard pattern entirely—reserved for outside figures whose identities unlock later.',
-      href: '../../codex-somniantium/#reverie-8',
-      linkLabel: 'Inspect Reverie VIII →'
+      linkLabel: 'Read Reverie VII →'
     }
   ];
 
@@ -257,6 +257,7 @@
   const simulatorViewport = document.getElementById('simulatorViewport');
   const caseGrid = document.getElementById('caseGrid');
   const codexSignalGrid = document.getElementById('codexSignalGrid');
+  const codexCalloutCopy = document.getElementById('codexCalloutCopy');
 
   const clearanceToggleBtn = document.getElementById('clearanceToggleBtn');
   const heroSpoilerBadge = document.getElementById('heroSpoilerBadge');
@@ -360,7 +361,7 @@
     if (!codexSignalGrid) return;
     const items = state.codexFilter === 'all'
       ? CODEX_SIGNALS
-      : CODEX_SIGNALS.filter((sig) => sig.voice === state.codexFilter);
+      : CODEX_SIGNALS.filter((sig) => sig.motif === state.codexFilter);
 
     codexSignalGrid.innerHTML = items.map((sig) => {
       const guarded = sig.requiresUnlock && !state.loreUnlocked;
@@ -372,16 +373,16 @@
         : `<a class="signal-link" href="${sig.href}">${sig.linkLabel}</a>`;
 
       return `
-        <article class="signal-card is-${sig.voice}">
+        <article class="signal-card is-${sig.motif}">
           <div class="signal-card-top">
             <span class="signal-id">${sig.id}</span>
-            <span class="signal-voice-badge voice-${sig.voice}">${sig.voiceLabel}</span>
+            <span class="signal-voice-badge voice-${sig.motif}">${sig.motifLabel}</span>
           </div>
           <h4>${title}</h4>
           <blockquote class="signal-quote">${quote}</blockquote>
           <p class="signal-note">${note}</p>
           <div class="signal-foot">
-            <span style="color:var(--text-muted);">${guarded ? 'Book 1 Primer Safe' : 'Codex Archive Signal'}</span>
+            <span style="color:var(--text-muted);">${guarded ? 'Book 1 Primer Safe' : 'Codex Archive Echo'}</span>
             ${actionHtml}
           </div>
         </article>
@@ -398,6 +399,13 @@
 
     heroSpoilerBadge.className = state.loreUnlocked ? 'pill pill-spoiler' : 'pill pill-safe';
     heroSpoilerBadge.textContent = state.loreUnlocked ? '🔓 Full Lore Unlocked' : '🛡️ Book 1 Primer';
+
+    if (codexCalloutCopy) {
+      codexCalloutCopy.innerHTML = state.loreUnlocked
+        ? '<em>Codex Somniantium</em> hints at key events and inner thoughts through the antagonist’s eyes rather than giving tidy narrator tags. While Jethro drops his own name directly in <strong>Reverie VI</strong> and many fragments carry his or a Shard’s cadence, <strong>not every entry belongs to him</strong>—one or two belong to someone else entirely.'
+        : '<em>Codex Somniantium</em> never hands out clean character labels—its <strong>20 fragments</strong> drift through unnamed thoughts, impulses, and quiet observations from the darker edges of the story. Look closely and familiar Triad motifs surface on their own: sleep commands, borrowed steadiness, and the feeling of being steered—while leaving open whether every voice belongs to the same watcher.';
+    }
+
     renderCodexSignals();
   }
 
