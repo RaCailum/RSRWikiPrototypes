@@ -1203,6 +1203,14 @@ body.lore-unlocked .arsenal-tab.is-locked-tab {
   display: flex;
   flex-direction: column;
   gap: 16px;
+  max-height: calc(100vh - 88px);
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  scrollbar-width: none;
+  -ms-overflow-style: none;
+}
+.infobox-card::-webkit-scrollbar {
+  display: none;
 }
 .infobox-head {
   display: flex;
@@ -1450,6 +1458,7 @@ body.lore-unlocked .arsenal-tab.is-locked-tab {
 @media (max-width: 1080px) {
   .dossier-layout { grid-template-columns: minmax(0, 1fr); }
   .infobox-rail { position: static; order: -1; }
+  .infobox-card { max-height: none; overflow-y: visible; overscroll-behavior: auto; }
   .hero-stage { grid-template-columns: minmax(0, 1fr); }
 }
 @media (max-width: 720px) {
