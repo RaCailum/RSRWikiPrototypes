@@ -1,0 +1,523 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>The Jethro Triad — Jethro · Shard of Jethro · Bloodtiger | Red Sun Rising Wiki</title>
+  <meta name="description" content="Unified interactive lore atlas uniting the Jethro Triad: Jethro (Entity), Shard of Jethro (Metaphysical Infection), and Bloodtiger (Altered Living State)." />
+  <link rel="icon" type="image/webp" href="../../assets/images/emblem.webp" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@500;600;700&family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,400;1,600&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="styles.css?v=1" />
+</head>
+<body data-triad-focus="pairing">
+  <div class="cosmos-backdrop" aria-hidden="true">
+    <div class="red-sun-orb"></div>
+    <div class="nebula-violet"></div>
+    <div class="triad-aura"></div>
+    <img class="bg-sigil" src="assets/jethro-sigil.webp" alt="" />
+    <div class="starfield"></div>
+    <div class="scanlines"></div>
+  </div>
+
+  <!-- Top Telemetry Bar -->
+  <header class="topbar">
+    <div class="topbar-inner">
+      <div class="brand-cluster">
+        <a class="brand-link" href="../../index.html">
+          <img class="brand-emblem" src="../../assets/images/emblem.webp" alt="Red Sun Rising Emblem" />
+          <span class="signal-pulse" aria-hidden="true"></span>
+          <span class="mono-label">RED SUN RISING <span class="sep">/</span> THE JETHRO TRIAD</span>
+        </a>
+      </div>
+      <nav class="topbar-actions" aria-label="Triad navigation">
+        <a class="btn-ghost" href="../../index.html">
+          <span aria-hidden="true">←</span>
+          <span>Story Portal</span>
+        </a>
+        <a class="btn-ghost hide-sm" href="../../characters/forza-ninetails/">
+          <span aria-hidden="true">✦</span>
+          <span>Forza Dossier</span>
+        </a>
+        <a class="btn-ghost hide-md" href="../../chapters/">
+          <span aria-hidden="true">📖</span>
+          <span>Chapter Chronicle</span>
+        </a>
+        <button id="clearanceToggleBtn" class="btn-clearance is-safe" type="button" aria-pressed="false" title="Toggle deep spoiler & origin notes">
+          <span class="clearance-icon" aria-hidden="true">🛡️</span>
+          <span class="clearance-label">Book 1 Primer</span>
+        </button>
+      </nav>
+    </div>
+  </header>
+
+  <main class="page-shell">
+    <!-- Hero Thesis + Interactive Triad Constellation -->
+    <section class="hero-triad" aria-labelledby="triadTitle">
+      <div class="hero-intro">
+        <div class="triad-badges">
+          <span class="pill pill-violet">Character · Entity</span>
+          <span class="pill pill-plum">Thing · Condition</span>
+          <span class="pill pill-crimson">Thing · State</span>
+          <span id="heroSpoilerBadge" class="pill pill-safe">🛡️ Book 1 Primer</span>
+        </div>
+
+        <h1 id="triadTitle" class="hero-title">
+          The <span class="title-crimson">Bloodtiger</span> Triad
+        </h1>
+
+        <p class="hero-formula">
+          <strong>Jethro</strong> is the parasite. A <strong>Shard of Jethro</strong> is the psychic splinter. A <strong>Bloodtiger</strong> is the living mind forced to carry it.
+        </p>
+
+        <p class="hero-lead">
+          One character and two tightly interlocked concepts form the metaphysical backbone of <em>Red Sun Rising: Book 1 — Bloodtiger</em>. Select any pillar or bond inside the Triad constellation to trace how ancient cosmic will becomes an intimate, psychological civil war.
+        </p>
+
+        <div class="triad-focus-pills" role="tablist" aria-label="Triad element selector">
+          <button class="focus-pill is-active" type="button" role="tab" aria-selected="true" data-focus="pairing">
+            ⇄ Shard ↔ Bloodtiger Pairing
+          </button>
+          <button class="focus-pill" type="button" role="tab" aria-selected="false" data-focus="jethro">
+            🌑 I. Jethro (Character)
+          </button>
+          <button class="focus-pill" type="button" role="tab" aria-selected="false" data-focus="shard">
+            🩸 II. Shard of Jethro (Vector)
+          </button>
+          <button class="focus-pill" type="button" role="tab" aria-selected="false" data-focus="bloodtiger">
+            🧬 III. Bloodtiger (State)
+          </button>
+          <button class="focus-pill" type="button" role="tab" aria-selected="false" data-focus="resonance">
+            ⚡ Resonance Loop
+          </button>
+        </div>
+
+        <nav class="quick-nav" aria-label="Section jump links">
+          <a class="quick-pill" href="#pairing">The Core Pairing</a>
+          <a class="quick-pill" href="#escalation">4-Stage Escalation</a>
+          <a class="quick-pill" href="#propagation">Propagation &amp; Rules</a>
+          <a class="quick-pill" href="#roster">Known Bearers</a>
+          <a class="quick-pill" href="#origins">Myth &amp; Blueprint</a>
+        </nav>
+      </div>
+
+      <!-- Interactive SVG Triad Diagram + Active Lens Card -->
+      <div class="triad-stage">
+        <div class="triad-diagram-card">
+          <div class="diagram-hud">
+            <span class="mono-label accent-violet">TRIAD MAP // CLICK NODE OR EDGE</span>
+            <span id="diagramFocusTag" class="mono-label accent-crimson">LENS: SHARD ↔ BLOODTIGER</span>
+          </div>
+
+          <div class="svg-wrap">
+            <svg viewBox="0 0 520 350" class="triad-svg" role="img" aria-label="Interactive Triad diagram connecting Jethro, Shard of Jethro, and Bloodtiger">
+              <defs>
+                <radialGradient id="nodeViolet" cx="50%" cy="50%" r="50%">
+                  <stop offset="0%" stop-color="#a78bfa" stop-opacity="0.34" />
+                  <stop offset="100%" stop-color="#181226" stop-opacity="0.95" />
+                </radialGradient>
+                <radialGradient id="nodePlum" cx="50%" cy="50%" r="50%">
+                  <stop offset="0%" stop-color="#c084fc" stop-opacity="0.32" />
+                  <stop offset="100%" stop-color="#1b1224" stop-opacity="0.95" />
+                </radialGradient>
+                <radialGradient id="nodeCrimson" cx="50%" cy="50%" r="50%">
+                  <stop offset="0%" stop-color="#e24456" stop-opacity="0.36" />
+                  <stop offset="100%" stop-color="#221018" stop-opacity="0.95" />
+                </radialGradient>
+                <linearGradient id="edgeJethroShard" x1="260" y1="68" x2="115" y2="275" gradientUnits="userSpaceOnUse">
+                  <stop offset="0%" stop-color="#a78bfa" />
+                  <stop offset="100%" stop-color="#c084fc" />
+                </linearGradient>
+                <linearGradient id="edgeShardBt" x1="115" y1="275" x2="405" y2="275" gradientUnits="userSpaceOnUse">
+                  <stop offset="0%" stop-color="#c084fc" />
+                  <stop offset="50%" stop-color="#f472b6" />
+                  <stop offset="100%" stop-color="#e24456" />
+                </linearGradient>
+                <linearGradient id="edgeBtJethro" x1="405" y1="275" x2="260" y2="68" gradientUnits="userSpaceOnUse">
+                  <stop offset="0%" stop-color="#e24456" />
+                  <stop offset="100%" stop-color="#a78bfa" />
+                </linearGradient>
+              </defs>
+
+              <!-- Faint background orbit ring -->
+              <circle cx="260" cy="202" r="134" fill="none" stroke="rgba(255,255,255,0.05)" stroke-dasharray="4 6" />
+
+              <!-- Edge: Jethro -> Shard -->
+              <g class="triad-edge" data-focus="shard" tabindex="0" role="button" aria-label="Inspect Jethro to Shard connection">
+                <line x1="260" y1="74" x2="118" y2="268" stroke="url(#edgeJethroShard)" stroke-width="3" stroke-linecap="round" class="edge-line" />
+                <rect x="92" y="150" width="128" height="24" rx="12" class="edge-chip" />
+                <text x="156" y="166" text-anchor="middle" class="edge-label">True Host Buds Splinter</text>
+              </g>
+
+              <!-- Edge: Bloodtiger -> Jethro -->
+              <g class="triad-edge" data-focus="resonance" tabindex="0" role="button" aria-label="Inspect Bloodtiger to Jethro resonance loop">
+                <line x1="402" y1="268" x2="260" y2="74" stroke="url(#edgeBtJethro)" stroke-width="3" stroke-linecap="round" class="edge-line" />
+                <rect x="300" y="150" width="128" height="24" rx="12" class="edge-chip" />
+                <text x="364" y="166" text-anchor="middle" class="edge-label">Telemetry &amp; Whisper</text>
+              </g>
+
+              <!-- Edge: Shard <-> Bloodtiger (Hero Primary Pairing) -->
+              <g class="triad-edge is-highlighted" data-focus="pairing" tabindex="0" role="button" aria-label="Inspect Shard of Jethro and Bloodtiger pairing">
+                <line x1="122" y1="274" x2="398" y2="274" stroke="url(#edgeShardBt)" stroke-width="4.5" stroke-linecap="round" class="edge-line" />
+                <rect x="172" y="294" width="176" height="26" rx="13" class="edge-chip edge-chip-primary" />
+                <text x="260" y="311" text-anchor="middle" class="edge-label">Cause ⇄ Living Expression</text>
+              </g>
+
+              <!-- Node 1: Jethro -->
+              <g class="triad-node" data-focus="jethro" tabindex="0" role="button" aria-label="Select Jethro node">
+                <circle cx="260" cy="68" r="50" fill="url(#nodeViolet)" class="node-circle node-violet" />
+                <text x="260" y="54" text-anchor="middle" class="node-kicker">CHARACTER</text>
+                <text x="260" y="74" text-anchor="middle" class="node-name">JETHRO</text>
+                <text x="260" y="91" text-anchor="middle" class="node-sub">Shadow &amp; Sleep</text>
+              </g>
+
+              <!-- Node 2: Shard of Jethro -->
+              <g class="triad-node" data-focus="shard" tabindex="0" role="button" aria-label="Select Shard of Jethro node">
+                <circle cx="112" cy="274" r="54" fill="url(#nodePlum)" class="node-circle node-plum" />
+                <text x="112" y="256" text-anchor="middle" class="node-kicker">CONDITION</text>
+                <text x="112" y="275" text-anchor="middle" class="node-name">SHARD</text>
+                <text x="112" y="292" text-anchor="middle" class="node-sub">Psychic Splinter</text>
+              </g>
+
+              <!-- Node 3: Bloodtiger -->
+              <g class="triad-node" data-focus="bloodtiger" tabindex="0" role="button" aria-label="Select Bloodtiger node">
+                <circle cx="408" cy="274" r="56" fill="url(#nodeCrimson)" class="node-circle node-crimson" />
+                <text x="408" y="256" text-anchor="middle" class="node-kicker">STATE</text>
+                <text x="408" y="275" text-anchor="middle" class="node-name">BLOODTIGER</text>
+                <text x="408" y="292" text-anchor="middle" class="node-sub">Infected Bearer</text>
+              </g>
+            </svg>
+          </div>
+        </div>
+
+        <!-- Active Triad Lens Output Card -->
+        <div id="triadLensCard" class="triad-lens-card" aria-live="polite">
+          <!-- Populated dynamically by app.js -->
+        </div>
+      </div>
+    </section>
+
+    <!-- SECTION 1: Concise Story Pairing (Shard of Jethro <-> Bloodtiger) -->
+    <section id="pairing" class="triad-section">
+      <div class="section-header">
+        <span class="section-kicker">01 // SOLVING THE CENTRAL TERMINOLOGY PAIRING</span>
+        <h2>Why One Needs the Other: Shard of Jethro ↔ Bloodtiger</h2>
+      </div>
+
+      <div class="callout-card callout-crimson">
+        <div class="callout-badge">THE ONE-LINE READER DISTINCTION</div>
+        <p>
+          <strong>The Shard of Jethro is what enters you; Bloodtiger is what living with it makes you.</strong> Like a psychic parasite vs. its clinical condition, a person becomes a Bloodtiger the instant a Shard takes root—whether they wrestle that dark voice into silence like <strong>Forza Ninetails</strong> or surrender every guardrail to appetite like <strong>Kiara Quall</strong>.
+        </p>
+      </div>
+
+      <div class="pairing-grid">
+        <article class="glass-card pillar-plum">
+          <div class="pillar-header">
+            <span class="mono-label">THING · THE CONDITION (CAUSE)</span>
+            <h3>🩸 Shard of Jethro</h3>
+          </div>
+          <p>A disembodied splinter of Jethro’s consciousness operating inside another mind—never a rock, crystal, or physical talisman.</p>
+          <ul class="detail-list">
+            <li><strong>Two-Way Wire:</strong> What the infected person fears, remembers, or witnesses leaks directly back to Jethro and its True Host.</li>
+            <li><strong>Internal Pressure:</strong> Feeds nightmares, whispers across waking fatigue, and reframes cruelty or panic as survival.</li>
+            <li><strong>No Secondary Contagion:</strong> Carrying a Shard cannot infect someone else—even in blood-soaked combat.</li>
+          </ul>
+          <a class="notion-chip-link" href="https://redsunrising.notion.site/Shard-of-Jethro-36ca33137432809b8126c3019ba858dc" target="_blank" rel="noopener noreferrer">
+            Source: Shard of Jethro ↗
+          </a>
+        </article>
+
+        <div class="pairing-bridge" aria-hidden="true">
+          <div class="bridge-line"></div>
+          <div class="bridge-badge">
+            <span>CAUSE</span>
+            <strong>⇄</strong>
+            <span>STATE</span>
+          </div>
+          <div class="bridge-line"></div>
+        </div>
+
+        <article class="glass-card pillar-crimson">
+          <div class="pillar-header">
+            <span class="mono-label">THING · THE CONDITIONED SELF (EFFECT)</span>
+            <h3>🧬 Bloodtiger</h3>
+          </div>
+          <p>The person inhabited by a Shard—and the terrifying threshold when Jethro’s shadow-persona surfaces through them.</p>
+          <ul class="detail-list">
+            <li><strong>Permanent Baseline Status:</strong> Forza remains a Bloodtiger even on quiet mornings making coffee—because the Shard is still inside.</li>
+            <li><strong>Threshold of Eclipse:</strong> The “monstrous episode” is not a separate demon; it is the bearer’s restraint snapping under Shard pressure.</li>
+            <li><strong>Shard-Seekers:</strong> Unchecked Bloodtigers experience predatory fixation on fellow Shard-bearers—driving Kiara straight toward Forza.</li>
+          </ul>
+          <a class="notion-chip-link" href="https://redsunrising.notion.site/p/Bloodtiger-886c793708eb47babf7f483beb9c4ee6?pvs=24" target="_blank" rel="noopener noreferrer">
+            Source: Bloodtiger ↗
+          </a>
+        </article>
+      </div>
+    </section>
+
+    <!-- SECTION 2: Interactive 4-Stage Pressure Spectrum -->
+    <section id="escalation" class="triad-section">
+      <div class="section-header">
+        <span class="section-kicker">02 // PSYCHOLOGICAL ESCALATION SIMULATOR</span>
+        <h2>How a Mind Moves from Containment to Override</h2>
+      </div>
+
+      <div class="simulator-card glass-card">
+        <div class="stage-selector" role="tablist" aria-label="Bloodtiger escalation stages">
+          <button class="stage-btn is-active" type="button" role="tab" aria-selected="true" data-stage="0">
+            <span>01 · Anchored Bearer</span>
+            <small>Forza + Shiinx</small>
+          </button>
+          <button class="stage-btn" type="button" role="tab" aria-selected="false" data-stage="1">
+            <span>02 · Dream Intrusion</span>
+            <small>Nightmares &amp; Noise</small>
+          </button>
+          <button class="stage-btn" type="button" role="tab" aria-selected="false" data-stage="2">
+            <span>03 · Moral Inversion</span>
+            <small>Perception Distorts</small>
+          </button>
+          <button class="stage-btn" type="button" role="tab" aria-selected="false" data-stage="3">
+            <span>04 · Identity Eclipse</span>
+            <small>Kiara / BT Lapse / Tanuki War</small>
+          </button>
+        </div>
+
+        <div id="simulatorViewport" class="simulator-viewport" aria-live="polite">
+          <!-- Populated dynamically by app.js -->
+        </div>
+      </div>
+
+      <!-- Sleep Motif Dual Comparison -->
+      <div class="motif-duo">
+        <article class="glass-card motif-card motif-amber">
+          <div class="motif-card-head">
+            <img src="../../assets/images/chars/3003b680727b47e5a0f005571a2f2a04.webp" alt="Forza Ninetails" />
+            <div>
+              <span class="mono-label accent-amber">RESISTANCE-FORWARD MOTIF</span>
+              <h3>Forza: <em>“Go back to sleep.”</em></h3>
+            </div>
+          </div>
+          <p>
+            Jethro hammers at the door of Forza’s waking consciousness—demanding he lay down agency, stop resisting, and yield the controls. Forza’s defining mystery is how long he stays awake—aided by <strong>Shiinx</strong> refusing to reduce him to a weapon: <em>“Just be yourself.”</em>
+          </p>
+        </article>
+
+        <article class="glass-card motif-card motif-crimson">
+          <div class="motif-card-head">
+            <img src="../../assets/images/chars/7acae7724f394eb78149658948e2273d.webp" alt="Kiara Quall" />
+            <div>
+              <span class="mono-label accent-crimson">SURRENDER-FORWARD MOTIF</span>
+              <h3>Kiara: <em>“Don’t wake up.”</em></h3>
+            </div>
+          </div>
+          <p>
+            Already overwhelmed from the instant her Shard took root, Kiara’s internal language flips toward soothing surrender—urging her never to resurface from the hunger. Her command poise fuses seamlessly into clinical, predatory calm.
+          </p>
+        </article>
+      </div>
+    </section>
+
+    <!-- SECTION 3: Propagation Architecture & Canon Firewall -->
+    <section id="propagation" class="triad-section">
+      <div class="section-header">
+        <span class="section-kicker">03 // CANONICAL TRANSMISSION FIREWALL</span>
+        <h2>True Host vs. Shard-Bearers: Who Can Spread It?</h2>
+      </div>
+
+      <div class="propagation-layout">
+        <div class="prop-chain glass-card">
+          <div class="prop-row prop-origin">
+            <div class="prop-node">
+              <img src="../../assets/images/chars/e4020b85825b46bca338e05971e1e4d8.webp" alt="Tanuki" />
+              <div>
+                <span class="mono-label accent-violet">MYTH ERA · 1ST TRUE HOST</span>
+                <h4>Tanuki → Flarion (Current True Host)</h4>
+                <p>Jethro first corrupted <strong>Tanuki</strong>, fueling eons of war and mutated Bloodtiger armies until Bezekira &amp; Flarion intervened—causing Jethro to jump into <strong>Flarion</strong> as his stronger modern vessel.</p>
+              </div>
+            </div>
+          </div>
+
+          <div class="prop-arrow" aria-hidden="true">▼ Only the True Host can bud off new Shards ▼</div>
+
+          <div class="prop-targets">
+            <div class="prop-mini">
+              <img src="../../assets/images/chars/aa3b5c4d2d134d7fb524324427a578a1.webp" alt="Majora" />
+              <div>
+                <strong>Majora</strong>
+                <span>Slow exposure buffer around Flarion → SAC 0017 Break</span>
+              </div>
+            </div>
+            <div class="prop-mini">
+              <img src="../../assets/images/chars/7acae7724f394eb78149658948e2273d.webp" alt="Kiara Quall" />
+              <div>
+                <strong>Kiara Quall</strong>
+                <span>Mid-air rescue during Esther Assault on Quall → Instant Fall</span>
+              </div>
+            </div>
+            <div class="prop-mini">
+              <img src="../../assets/images/chars/3003b680727b47e5a0f005571a2f2a04.webp" alt="Forza Ninetails" />
+              <div>
+                <strong>Forza Ninetails</strong>
+                <span>Battle at Birch teleportation contact → Resisted + Fur Shifted</span>
+              </div>
+            </div>
+            <div class="prop-mini">
+              <img src="../../assets/images/chars/eeabf29b0e854ee2ac09d1056df1bdfe.webp" alt="Akima Ciberling" />
+              <div>
+                <strong>Akima Ciberling</strong>
+                <span>Brief <em>Sunset</em> Shard exposure → Pre-aligned appetite</span>
+              </div>
+            </div>
+          </div>
+
+          <div class="prop-firewall">
+            <span class="firewall-badge">REV3.1 HARD FIREWALL</span>
+            <p><strong>Shard-Bearers are Dead Ends for Contagion:</strong> Neither Forza nor Kiara can create new Shards. Direct physical contact with Flarion or an infected host is also no longer an automatic guaranteed transfer—replacing older superseded REV2.5 assumptions.</p>
+          </div>
+        </div>
+
+        <aside class="prop-art-card glass-card">
+          <img src="assets/bloodtiger-ocean.webp" alt="An Amber Krowen Bloodtiger at the Red Ocean" />
+          <div class="prop-art-caption">
+            <span class="mono-label accent-crimson">PHENOMENOLOGY ARCHIVE</span>
+            <h4>An Amber Krowen Bloodtiger at the Red Ocean</h4>
+            <p>Unlike other Shard-bearers, Forza’s infection inscribed itself visibly into his biology—permanently shifting his coat from muted yellow to crimson &amp; white.</p>
+          </div>
+        </aside>
+      </div>
+    </section>
+
+    <!-- SECTION 4: Interactive Casebook of Known Bloodtigers -->
+    <section id="roster" class="triad-section">
+      <div class="section-header">
+        <span class="section-kicker">04 // COMPARATIVE CASEBOOK</span>
+        <h2>Known Vessels, Shard-Bearers &amp; Outcomes</h2>
+      </div>
+
+      <div class="filter-pills" role="group" aria-label="Filter casebook entries">
+        <button class="filter-pill is-active" type="button" data-case-filter="all">All Cases (6)</button>
+        <button class="filter-pill" type="button" data-case-filter="shard">Shard-Bearers (4)</button>
+        <button class="filter-pill" type="button" data-case-filter="host">True Hosts (2)</button>
+      </div>
+
+      <div id="caseGrid" class="case-grid">
+        <!-- Rendered by app.js -->
+      </div>
+    </section>
+
+    <!-- SECTION 5: Mythic Origins + Notion Editorial Blueprint -->
+    <section id="origins" class="triad-section">
+      <div class="section-header">
+        <span class="section-kicker">05 // COSMOLOGY &amp; WIKI ARCHITECTURE</span>
+        <h2>Deep Origin, Open Mysteries &amp; 3-Page Notion Split</h2>
+      </div>
+
+      <div class="origin-hero glass-card">
+        <div class="origin-copy">
+          <span class="mono-label accent-violet">MYTHIC PROFILE // LORD OF SLEEP &amp; SHADOW</span>
+          <h3>Jethro’s True Form &amp; Entaxis Origin</h3>
+          <p>
+            No flesh of its own exists. Across Templar folklore, Jethro manifests in the dreams of haunted minds as a colossus clad in shadow—a horned black dragon with antler-like crests. Early chapters keep Jethro felt before seen: a weight behind an impulse, an inexplicable dread around True Host <strong>Flarion</strong>.
+          </p>
+          <div class="mysteries-box">
+            <strong>Open Canonical Mysteries (Left Unanswered in Book 1):</strong>
+            <ul class="detail-list">
+              <li>Why is <strong>Forza Ninetails</strong> able to resist Shard domination better than every recorded predecessor—even to Neverborn elders?</li>
+              <li>Why did only Forza undergo a permanent fur pigment mutation (yellow → red) while Kiara, Majora, and Akima kept their natural colors?</li>
+              <li>How exactly does human/Krowen affection (like <strong>Shiinx</strong> or <strong>Majora</strong>) biologically/psychically damp Shard amplification?</li>
+            </ul>
+          </div>
+
+          <!-- Book 1 Spoiler Appendix -->
+          <div class="spoiler-block" data-spoiler-block>
+            <div class="spoiler-curtain">
+              <span class="spoiler-lock-icon">🔒</span>
+              <div>
+                <strong>Full Lore Layer: Entaxis Naming &amp; Station Purification</strong>
+                <p>Unlocks details from <em>Reverie VI - Entaxis</em>, Tanuki’s forging of <em>Rainru</em>, and the Part 1 climax.</p>
+              </div>
+              <button class="btn-unlock-inline" type="button">Unlock Full Lore</button>
+            </div>
+            <div class="spoiler-payload">
+              <ul class="detail-list">
+                <li><strong>Reverie VI — Entaxis:</strong> The Red-born spirit later named Jethro originally took refuge inside the living mountain <strong>Tanuki</strong>, only choosing the name “Jethro” after eons of maturing inside him.</li>
+                <li><strong>Tanuki’s Failsafe (Rainru &amp; Delrain):</strong> After being severed from Jethro’s control, a guilt-stricken Tanuki blended Red Matter essence with richest Magnum Varunium to forge <strong>Rainru</strong>—explicitly designed to purge Shard corruption.</li>
+                <li><strong>Sun Jin Station Climax:</strong> When Kiara forces Forza to snap with <em>“Go back to sleep!”</em>, dark-Forza turns violently against her to protect Shiinx—allowing Shiinx to impale both bearers simultaneously with Rainru and force both Shards out into a combined regenerative monster they destroy together.</li>
+              </ul>
+            </div>
+          </div>
+        </div>
+
+        <figure class="origin-art">
+          <img src="assets/jethro-dragon.webp" alt="Legendary horned black dragon depiction of Jethro" />
+          <figcaption>Folklore depiction of Jethro haunting nightmares—massive black scales, antler-like horns, and violet corruption flame.</figcaption>
+        </figure>
+      </div>
+
+      <!-- Practical Notion 3-Page Division Recommendation -->
+      <div class="blueprint-box">
+        <div class="blueprint-head">
+          <span class="mono-label accent-amber">EDITORIAL SOLUTION // ZERO-REDUNDANCY NOTION STRUCTURE</span>
+          <h3>How These 3 Notion Pages Lock Together Without Repeating Text</h3>
+          <p>To keep the triad crystal clear for readers without copying the same Forza/Kiara/Majora bullets across every page, give each Notion page one distinct job and link across them using this handoff:</p>
+        </div>
+        <div class="blueprint-cards">
+          <article class="glass-card bp-card bp-violet">
+            <span class="bp-step">PAGE 01 // WHO</span>
+            <h4>🌑 Jethro <small>(Character)</small></h4>
+            <p><strong>Owns:</strong> The entity itself—its consciousness, Entaxis origin, antlered dragon myth, sleep motifs, what it wants, and the <strong>True Host lineage</strong> (<em>Tanuki → Flarion</em>).</p>
+            <div class="bp-handoff">Handoff: Links to <em>Shard of Jethro</em> as "How Jethro reaches other minds."</div>
+          </article>
+          <article class="glass-card bp-card bp-plum">
+            <span class="bp-step">PAGE 02 // HOW</span>
+            <h4>🩸 Shard of Jethro <small>(Thing · Mechanism)</small></h4>
+            <p><strong>Owns:</strong> The metaphysical mechanics—what a splinter is (non-physical), how a True Host seeds it, the <strong>REV3.1 contagion firewall</strong>, the 4 psychic pressures (Intrusion → Inversion), and <em>Why Grounding Works</em>.</p>
+            <div class="bp-handoff">Handoff: Links to <em>Bloodtiger</em> as "What an infected bearer becomes."</div>
+          </article>
+          <article class="glass-card bp-card bp-crimson">
+            <span class="bp-step">PAGE 03 // WHAT HAPPENS TO THEM</span>
+            <h4>🧬 Bloodtiger <small>(Thing · State &amp; Roster)</small></h4>
+            <p><strong>Owns:</strong> The outward lived state—<strong>Controlled vs. Overridden threshold</strong> (solving the "is he always a Bloodtiger?" ambiguity), Forza’s unique crimson fur anomaly, the <strong>Known Bloodtigers roster</strong>, and Tanuki’s mutated war-army.</p>
+            <div class="bp-handoff">Handoff: Links back to <em>Jethro</em> &amp; <em>Shard</em> as root entity &amp; active vector.</div>
+          </article>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="footer-inner">
+      <p>Red Sun Rising Wiki · <code>lore/jethro-triad/</code> Prototype · Built from Jethro, Shard of Jethro, and Bloodtiger Notion records.</p>
+      <div class="footer-links">
+        <a href="../../index.html">Story Portal</a>
+        <a href="../../characters/forza-ninetails/">Forza Dossier</a>
+        <a href="../../chapters/">Chapter Chronicle</a>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Spoiler Modal -->
+  <div id="spoilerModalBackdrop" class="modal-backdrop" hidden>
+    <div class="modal-dialog" role="dialog" aria-modal="true" aria-labelledby="spoilerModalTitle">
+      <div class="modal-header">
+        <div>
+          <span class="mono-label accent-crimson">CLEARANCE ESCALATION</span>
+          <h3 id="spoilerModalTitle">Unlock Full Origin &amp; Book 1 Climax Lore?</h3>
+        </div>
+        <button id="spoilerCancelX" class="modal-close" type="button" aria-label="Close">✕</button>
+      </div>
+      <p class="modal-copy">
+        Switching out of <strong>Book 1 Primer</strong> reveals late-book details including <em>Reverie VI - Entaxis</em>, Tanuki’s forging of <strong>Rainru</strong>, and how Forza &amp; Kiara’s Shards are purged at <strong>Sun Jin Station</strong>.
+      </p>
+      <div class="modal-actions">
+        <button id="spoilerCancelBtn" class="btn-ghost" type="button">Keep Primer Safe</button>
+        <button id="spoilerConfirmBtn" class="btn-danger" type="button">Unlock Full Lore</button>
+      </div>
+    </div>
+  </div>
+
+  <script src="app.js?v=1"></script>
+</body>
+</html>
