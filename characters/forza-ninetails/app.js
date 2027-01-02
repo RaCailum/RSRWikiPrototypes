@@ -142,7 +142,7 @@
       group: 'ally',
       img: '../../assets/images/chars/bafa7b816c3e430186e5fb9d51b0c694.webp',
       tags: ['Asuya Co.', 'Bethian', 'Tier Cell', 'Partner'],
-      surface: 'Forza’s present-day anchor, commander, and confidante on Tier. After recovering Forza naked and half-feral in Tier’s mountains, she chose medical care over execution, hid his identity behind the alias <strong>“Liam”</strong> in Alliance reports, and anchored his humanity with the steady reminder: <em>“Just be yourself.”</em>',
+      surface: 'Forza’s present-day anchor, commander, and confidante on Tier. When Forza first arrived on Tier, he was a speechless, black-stained feral hunting machine—until meeting Shiinx caused him to tame down, the black stain oozing off his body to uncover his red-and-white coat. She hid him behind the alias <strong>“Liam”</strong>, though how he keeps control even away from her goes unexplained throughout Book 1.',
       deep: 'At the climax of <em>Sun Jin Station</em>, Shiinx acts decisively rather than passively—holding rifle cover against Kiara and physically driving <strong>Rainru</strong> through both Forza and Kiara at the collision point to sever the Shard. Afterward, she and Forza clash gently over duty vs. survival when Forza insists on faking the cell’s deaths to cut Ukatan out of comms. Later lore notes Shiinx raises Forza’s daughter Shina on Eveny and relentlessly hunts the echo-world mystery of “Siamese” 20 years on.'
     },
     {
@@ -172,7 +172,7 @@
       group: 'cosmic',
       img: '../../assets/images/chars/7acae7724f394eb78149658948e2273d.webp',
       tags: ['Quallian', 'Shard-Bearer', 'Antagonist → Ally'],
-      surface: 'An armored Quallian war-commander carrying the exact same Jethro-linked darkness. Where Forza embodies episodic containment and resistance, Kiara represents complete Shard surrender and obsessive hunt.',
+      surface: 'An armored Quallian war-commander carrying the exact same Jethro-linked darkness. Following the universal Shard pattern, she snapped instantaneously into an obedient, rabid fighting machine upon infection—contrasting Forza’s mysterious Book 1 restraint.',
       deep: 'After slaying Chambers and Rafaya inside the Kovar freighter wreck, Kiara relentlessly stalks Forza to <em>Sun Jin Station</em>, demanding he unleash his Bloodtiger side. Following the Rainru purge—and Forza’s offer of forgiveness paired with the truth of her parentage (Flarion &amp; Majora)—Forza leaves Rainru in her hands and travels with her to Eveny, shifting Kiara toward protagonist status in <em>Pt. 2: Sunset</em>.'
     },
     {
@@ -232,8 +232,8 @@
       group: 'cosmic',
       img: '../../assets/images/chars/40439d9e2a2e4b068bf1626c09814caa.webp',
       tags: ['Parasite', 'Origin: Red Matter', 'Antagonist'],
-      surface: 'The bodiless, parasitic intelligence pressing through nightmares and adrenaline spikes inside Forza’s skull—framing surrender as mercy with the whispered command: <em>“Go back to sleep.”</em>',
-      deep: 'Born as a Red-born spirit that sheltered inside Tanuki eons ago, Jethro uses distributed Shards to test hosts and weaponize grief. What Forza learns to resist proves baffling even to Neverborn elders.'
+      surface: 'The bodiless, parasitic intelligence whose Shards turn almost all infected minds into rabid, obedient fighting machines immediately. Inside Forza’s mind, it urges surrender with <em>“Go back to sleep.”</em>—yet how Forza resists total takeover away from Shiinx remains unexplained across Book 1.',
+      deep: 'Born as a Red-born spirit that sheltered inside Tanuki eons ago, Jethro usually dominates every Shard-bearer on impact (only Majora’s infection crept in slowly while Flarion was suppressed). Why Forza’s will holds out is saved for later stories.'
     },
     {
       id: 'bezekira',
@@ -309,8 +309,17 @@
       title: 'Battle at Birch & Shard Infection',
       crimson: true,
       spoiler: true,
-      desc: 'Sun Jin armor traps Rio and Forza in Birch. <strong>Flarion</strong> intervenes to teleport Forza off-world to Tier, inadvertently transferring a <strong>Shard of Jethro</strong> through direct contact—turning Forza’s fur permanently crimson red &amp; white.',
-      tags: ['Birch', 'Flarion', 'Shard Transmission']
+      desc: 'Sun Jin armor traps Rio and Forza in Birch. <strong>Flarion</strong> intervenes to teleport Forza off-world to Tier, inadvertently transferring a <strong>Shard of Jethro</strong> through contact—first revealing Forza’s crimson-and-white fur shift as he vanishes.',
+      tags: ['Birch', 'Flarion', 'Red-White Shift']
+    },
+    {
+      date: 'Late 0040',
+      era: 'tier',
+      title: 'Tier Arrival: Black-Stained Beast → Shedding Before Shiinx',
+      crimson: true,
+      spoiler: false,
+      desc: 'Arriving on Tier just like other Shard-infected victims—a speechless, black-stained wild hunting monster—Forza slaughters a mountain outpost until meeting <strong>Shiinx</strong>, when he calms enough for the living black stain to ooze off his body and uncover his red-and-white coat.',
+      tags: ['Tier', 'Shiinx', 'Shedding']
     },
     {
       date: '0041-02-27 / 28',

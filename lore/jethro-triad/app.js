@@ -5,8 +5,8 @@
       pillText: 'Core Pairing · Book 1 Backbone',
       pillClass: 'pill-crimson',
       title: 'The Core Distinction: Shard of Jethro ⇄ Bloodtiger',
-      body: 'Think of the pair like <strong>Infection vs. Altered State</strong>. The <strong>Shard</strong> is the invisible psychic splinter of Jethro living inside a mind. The <strong>Bloodtiger</strong> is the person living under that weight—still a Bloodtiger on calm days like Forza, and terrifyingly dangerous when restraint snaps into override.',
-      rule: 'Critical Book 1 Rule: Losing control is a flare-up, not a separate entity—you do not stop being a Bloodtiger when calm.',
+      body: 'Think of the pair like <strong>Infection vs. Altered State</strong>. Historically, <strong>almost everyone</strong> given a Shard snaps instantly into a rabid, obedient fighting machine. Only <strong>Majora</strong> absorbed it slowly (from suppressed Flarion), and only <strong>Forza</strong> came back from Tier’s speechless black-stained frenzy to hold restraint.',
+      rule: 'Critical Book 1 Rule: Forza remains a Bloodtiger even when grounded away from Shiinx—and why he can resist is never revealed in Book 1.',
       links: [
         { label: 'Shard of Jethro ↗', url: 'https://redsunrising.notion.site/Shard-of-Jethro-36ca33137432809b8126c3019ba858dc' },
         { label: 'Bloodtiger ↗', url: 'https://redsunrising.notion.site/p/Bloodtiger-886c793708eb47babf7f483beb9c4ee6?pvs=24' }
@@ -27,8 +27,8 @@
       hud: 'LENS: II. SHARD OF JETHRO (THING)',
       pillText: 'Thing · Metaphysical Vector',
       pillClass: 'pill-plum',
-      title: 'Shard of Jethro — The Psychic Splinter',
-      body: 'Never a physical stone or artifact. A Shard is a distributed fragment of Jethro’s mind lodged inside a victim’s psyche. It transmits what the host knows back to Jethro while applying relentless emotional amplification, nightmares, and identity drift.',
+      title: 'Shard of Jethro — Instant Rabid Hijack',
+      body: 'Never a physical stone or artifact. A Shard is a psychic splinter of Jethro’s will that almost always turns victims into rabid, obedient killers the moment it lands—only leaking slowly in Majora’s rare case while Jethro inside Flarion stayed suppressed.',
       rule: 'Transmission Firewall: Shard-bearers cannot spread Shards to third parties—even by blood or combat.',
       links: [
         { label: 'Open Shard of Jethro on Notion ↗', url: 'https://redsunrising.notion.site/Shard-of-Jethro-36ca33137432809b8126c3019ba858dc' }
@@ -38,9 +38,9 @@
       hud: 'LENS: III. BLOODTIGER (THING)',
       pillText: 'Thing · Lived Condition & State',
       pillClass: 'pill-crimson',
-      title: 'Bloodtiger — Living With (or Lost To) the Beast',
-      body: 'Named in waking nightmares by Jethro himself. Describes anyone infected by a Shard across the full spectrum—from Forza’s high-willpower containment (crimson fur anomaly) to Kiara’s hunger-state occupation and Tanuki’s ancient mutated war-hordes.',
-      rule: 'Spectrum State: Agency determines how a Bloodtiger acts, not whether the word Bloodtiger applies.',
+      title: 'Bloodtiger — From Feral Beast to Forza’s Anomaly',
+      body: 'Named in nightmares by Jethro. Historically means a rabid war-beast obeying Jethro’s will. Forza initially arrived on Tier matching that exact rule—a naked, speechless, black-stained wild killer—before meeting Shiinx shed the black ooze and uncovered his white-and-red coat.',
+      rule: 'Book 1 Mystery: Forza still keeps control even when away from Shiinx; the true reason is saved for later stories.',
       links: [
         { label: 'Open Bloodtiger on Notion ↗', url: 'https://redsunrising.notion.site/p/Bloodtiger-886c793708eb47babf7f483beb9c4ee6?pvs=24' }
       ]
@@ -50,8 +50,8 @@
       pillText: 'Feedback Loop · Jethro ↔ Bearers',
       pillClass: 'pill-violet',
       title: 'Resonance, Sleep Whisper & Shared Sightline',
-      body: 'Because every Shard remains linked to central Jethro, what a Bloodtiger knows can bleed upward—while True Host proximity spikes psychic pressure ("excitation"). Infected hosts also feel drawn toward each other, fueling Kiara’s obsession with Forza.',
-      rule: 'Stabilizer Counter-Force: Deep attachment and grounding (Shiinx, Majora) change internal terrain without curing the Shard.',
+      body: 'Because every Shard remains linked to central Jethro, what a Bloodtiger knows bleeds upward—while proximity to True Host Flarion spikes psychic panic ("excitation"). Unchecked Bloodtigers like Kiara also lock onto fellow Shard-bearers as prey.',
+      rule: 'Stabilizer Effect: Shiinx tames Forza’s Tier arrival enough for the black stain to shed—though Forza’s solo resistance later goes far beyond her presence.',
       links: [
         { label: 'Jethro ↗', url: 'https://redsunrising.notion.site/Jethro-40439d9e2a2e4b068bf1626c09814caa' },
         { label: 'Shard of Jethro ↗', url: 'https://redsunrising.notion.site/Shard-of-Jethro-36ca33137432809b8126c3019ba858dc' }
@@ -61,47 +61,47 @@
 
   const STAGES = [
     {
-      title: '01 · Anchored Bearer (Contained Bloodtiger)',
-      kicker: 'BASELINE // HIGH AGENCY · LOW SURRENDER',
-      summary: 'The Shard rests inside the mind like an unwelcome tenant. Through willpower, routine, and human anchors (such as Shiinx’s steady “Just be yourself”), the host keeps ordinary empathy, mission focus, and moral restraint intact—even if biological scars like Forza’s crimson fur remain visible.',
-      forzaVsKiara: '<strong>Forza Ninetails:</strong> Lives here 95% of the time—making coffee, protecting teammates, and carrying Hölle under disciplined self-control.',
+      title: '01 · Instant Feral Conversion (The Historical Rule)',
+      kicker: 'DEFAULT OUTCOME // ALMOST ALL VICTIMS SNAP IMMEDIATELY',
+      summary: 'When Jethro seeds a Shard into an ordinary victim, there is no slow corruption arc: almost every known host loses speech and humanity at once, becoming a rabid, obedient fighting and hunting machine bent to Jethro’s will.',
+      forzaVsKiara: '<strong>Kiara &amp; Tanuki’s Warband:</strong> Instantly dominated upon contact—driven by hunger, Shard convergence, and unhesitating lethality.',
       metrics: [
-        { label: 'Host Willpower / Agency', val: 92, cls: 'fill-emerald' },
-        { label: 'Shard Override Pressure', val: 24, cls: 'fill-crimson' },
-        { label: 'Jethro Whisper Intrusion', val: 30, cls: 'fill-violet' }
+        { label: 'Host Willpower / Agency', val: 6, cls: 'fill-emerald' },
+        { label: 'Shard Feral Override', val: 98, cls: 'fill-crimson' },
+        { label: 'Obedience to Jethro’s Will', val: 96, cls: 'fill-violet' }
       ]
     },
     {
-      title: '02 · Dream Intrusion & Proximity Excitation',
-      kicker: 'ESCALATION // NIGHTMARES BLEED INTO WAKING THOUGHT',
-      summary: 'Sleep blurs into combat readiness. Unfamiliar violent impulses surface as phantom thoughts ("go back to sleep"), and grief or exhaustion widen the cracks. Proximity to Jethro’s True Host (Flarion) triggers sudden dread, panic hallucinations, and involuntary Shard flare-ups.',
-      forzaVsKiara: '<strong>Eveny Hall:</strong> Simply sensing Flarion nearby spikes Forza’s Shard pressure uncontrollably—accidentally tipping off Rainru’s hiding place.',
+      title: '02 · Forza on Tier: Black-Stained Beast → Shedding',
+      kicker: 'TIER ARRIVAL // FROM WILD SPEAR-MONSTER TO CRIMSON &amp; WHITE',
+      summary: 'Infected at the Battle at Birch (where his red-and-white shift began), Forza initially landed on Tier acting just like everyone else: naked, speechless, stained head-to-toe in living black tar, slaughtering a mountain outpost. Only upon encountering <strong>Shiinx</strong> did he tame down—the black oozing off his body to reveal his permanent red-and-white fur.',
+      forzaVsKiara: '<strong>Turning Point:</strong> Shiinx expects a lethal anomaly, only to watch the shadow layer physically drip away into an exhausted, human-voiced Forza.',
       metrics: [
-        { label: 'Host Willpower / Agency', val: 64, cls: 'fill-emerald' },
-        { label: 'Shard Override Pressure', val: 58, cls: 'fill-crimson' },
-        { label: 'Jethro Whisper Intrusion', val: 72, cls: 'fill-violet' }
+        { label: 'Host Willpower / Agency', val: 48, cls: 'fill-emerald' },
+        { label: 'Black Stain &amp; Feral Surface', val: 52, cls: 'fill-crimson' },
+        { label: 'Jethro Whisper Intrusion', val: 78, cls: 'fill-violet' }
       ]
     },
     {
-      title: '03 · Perception Distortion & Moral Inversion',
-      kicker: 'CRISIS // CRUCIAL BOUNDARIES INVERT',
-      summary: 'Neutral warnings start sounding like betrayals; allies feel like jailers. Under Jethro’s logic distortion, aggression disguises itself as virtue: <em>revenge becomes justice, cruelty becomes mercy, domination becomes protection, and surrender becomes relief.</em>',
-      forzaVsKiara: '<strong>Majora’s Collapse:</strong> After eons holding back buildup around Flarion, Majora grows convinced the Neverborn mean to murder her child Kiara—sparking SAC 0017 war.',
+      title: '03 · Unexplained Restraint (Even Away From Shiinx)',
+      kicker: 'BOOK 1 ANOMALY // ANSWER DEFERRED TO LATER STORIES',
+      summary: 'Even after leaving Shiinx’s side—and even when Flarion’s proximity at Eveny excites his Shard into panic—Forza keeps holding the line against total takeover, suffering only rare acute lapses (BT Ch. 6 &amp; Station climax). Why he can resist where every predecessor snapped immediately is <strong>never revealed in Book 1</strong>.',
+      forzaVsKiara: '<strong>Neverborn Mystery:</strong> Even Neverborn elders cannot explain how Forza stays awake inside <em>“Go back to sleep.”</em>',
       metrics: [
-        { label: 'Host Willpower / Agency', val: 35, cls: 'fill-emerald' },
-        { label: 'Shard Override Pressure', val: 82, cls: 'fill-crimson' },
-        { label: 'Jethro Whisper Intrusion', val: 89, cls: 'fill-violet' }
+        { label: 'Host Willpower / Agency', val: 89, cls: 'fill-emerald' },
+        { label: 'Shard Override Pressure', val: 28, cls: 'fill-crimson' },
+        { label: 'Jethro Control Achieved', val: 14, cls: 'fill-violet' }
       ]
     },
     {
-      title: '04 · Identity Eclipse (Full Predatory Expression)',
-      kicker: 'THRESHOLD BREACHED // OVERRIDE OR ANCIENT MUTATION',
-      summary: 'The bearer’s ordinary self yields the controls. In modern single-Shard bearers like Kiara Quall (or Forza’s rare blackout lapses), behavior narrows into chilling predatory hunt and Shard convergence. In Tanuki’s uncurbed ancient war, total surrender warped legions of Bloodtigers into twisted monstrous beasts.',
-      forzaVsKiara: '<strong>Station vs. Antiquity:</strong> Kiara hunts with cold clarity; dark-Forza snaps in BT Ch. 6 & Sun Jin Station; Tanuki’s ancient army loses humanity altogether.',
+      title: '04 · Majora: The Sole Slow-Seepage Exception',
+      kicker: 'SUPPRESSED TRUE HOST // GRADUAL BUILDUP TO SAC 0017',
+      summary: 'Across all recorded history, <strong>Majora</strong> is the single exception to instant conversion—not through innate immunity, but because her companionship actively kept Jethro suppressed inside True Host <strong>Flarion</strong>. Over immense epochs, tiny traces seeped in anyway until paranoia and panic finally broke her in SAC 0017.',
+      forzaVsKiara: '<strong>First Battle of Eveny:</strong> Convinced the Neverborn would harm infant Kiara, Majora snaps catastrophically until sealed via Rainru.',
       metrics: [
-        { label: 'Host Willpower / Agency', val: 8, cls: 'fill-emerald' },
-        { label: 'Shard Override Pressure', val: 98, cls: 'fill-crimson' },
-        { label: 'Jethro Whisper Intrusion', val: 100, cls: 'fill-violet' }
+        { label: 'Host Willpower / Agency', val: 18, cls: 'fill-emerald' },
+        { label: 'Accumulated Shard Load', val: 92, cls: 'fill-crimson' },
+        { label: 'Obedience / Paranoia Spike', val: 90, cls: 'fill-violet' }
       ]
     }
   ];
@@ -110,34 +110,34 @@
     {
       name: 'Forza Ninetails',
       type: 'shard',
-      badge: 'SHARD-BEARER · ANOMALY',
+      badge: 'SHARD-BEARER · UNIQUE ANOMALY',
       img: '../../characters/forza-ninetails/assets/forza-bloodtiger.webp',
-      desc: 'The sole known Bloodtiger able to resist total Shard domination naturally—even when separated from his anchor Shiinx. Also uniquely suffers a permanent pigment mutation from muted yellow to crimson & white fur.',
-      foot: 'Status: Contained · "Go back to sleep"'
+      desc: 'Infected at Battle at Birch; first arrived on Tier as a speechless, black-stained feral monster until meeting Shiinx caused the black tar to ooze off, revealing permanent red &amp; white fur. Holds control even away from Shiinx—for reasons unrevealed until after Book 1.',
+      foot: 'Status: Contained · Mystery Untold in Bk. 1'
     },
     {
       name: 'Kiara Quall',
       type: 'shard',
-      badge: 'SHARD-BEARER · OCCUPIED',
+      badge: 'SHARD-BEARER · INSTANT FERAL RULE',
       img: 'assets/bloodtiger-kiara.webp',
-      desc: 'Infected mid-fall by Flarion during the Esther Assault on Quall and overwhelmed immediately. Embodies surgical predatory calm and obsessive hunger to converge on Forza as her fellow Shard-bearer.',
-      foot: 'Status: Immediate Fall · "Don’t wake up"'
+      desc: 'Follows the universal Shard pattern: snapped immediately into a rabid, obedient fighting machine under Jethro’s will during the Esther Assault on Quall, merging tactical poise with relentless pursuit of Forza.',
+      foot: 'Status: Instant Fall · "Don’t wake up"'
     },
     {
       name: 'Akima Ciberling',
       type: 'shard',
-      badge: 'SHARD-BEARER · COMPATIBLE',
+      badge: 'SHARD-BEARER · INSTANT ALIGNMENT',
       img: 'assets/bloodtiger-akima.webp',
-      desc: 'Briefly carries a Shard during <em>Sunset</em>. Though it takes hold instantly, scarcely anything about her personality shifts—her existing malice aligns so seamlessly with Jethro that Jethro takes special notice.',
-      foot: 'Status: Brief / Unchanged Nature'
+      desc: 'Briefly catches a Shard during <em>Sunset</em>. Like all standard victims it seizes hold at once—yet her existing cruelty already matches Jethro’s frequency so cleanly that her outward demeanor scarcely shifts.',
+      foot: 'Status: Instant Hold · Unchanged Cruelty'
     },
     {
       name: 'Majora',
       type: 'shard',
-      badge: 'SHARD-BEARER · SLOW BUILD',
+      badge: 'SHARD-BEARER · SOLE SLOW EXCEPTION',
       img: '../../assets/images/chars/aa3b5c4d2d134d7fb524324427a578a1.webp',
-      desc: 'Served as Flarion’s stabilizing anchor across vast epochs, absorbing minuscule suppressed pressure over lifetimes until accumulated stress broke containment at the First Battle of Eveny (SAC 0017).',
-      foot: 'Status: Sealed via Rainru (SAC 0017)'
+      desc: 'The only infected victim who did not go rabid instantly: because she kept Jethro suppressed inside Flarion, the Shard could only seep in trace by trace across epochs before finally snapping her at the First Battle of Eveny (SAC 0017).',
+      foot: 'Status: Slow Seepage → Sealed (SAC 0017)'
     },
     {
       name: 'Flarion',
@@ -152,7 +152,7 @@
       type: 'host',
       badge: '1ST TRUE HOST · MYTH ERA',
       img: '../../assets/images/chars/e4020b85825b46bca338e05971e1e4d8.webp',
-      desc: 'Living mountain who sheltered the Red-born spirit before millennia of erosion broke him into Jethro’s first rampage—sweeping across stars behind mutated, mindless Bloodtigers before forgiving guilt led him to forge Rainru.',
+      desc: 'Living mountain who sheltered the Red-born spirit before breaking into Jethro’s first rampage—marching behind hordes of victims who all went instantly rabid and feral under Jethro’s command before guilt led Tanuki to forge Rainru.',
       foot: 'Status: Purged / Later Sacrificed (0031)'
     }
   ];
